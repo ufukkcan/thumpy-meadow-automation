@@ -1,56 +1,58 @@
 {
   "status": "choosing",
-  "batch": "fd05f12a",
+  "batch": "93366f8f",
   "ideas": [
     {
       "working_title": "Christmas Gift Mix-Up! Holiday Songs for Kids",
-      "summary": "Noel gecesi hediyeler karışır, Dino ve arkadaşları karda birbirlerinin armağanlarını bulmak için koşuşturur.",
+      "summary": "Noel gecesi hediyeler karışır, Dino ve arkadaşları doğru hediyeyi doğru sahibine ulaştırmak için koşturmacaya girer.",
       "stories": [
-        "Kitten's Gift Is Missing! (ev içi oturma odası; Noel sabahı kitten'ın hediyesi yok, diğerleri aramaya çıkar)",
-        "The Ribbon Blew Away! (karlı tepe; kar fırtınası kurdeleyi uçurur, hediye paketi açılır)",
-        "Wrong Gift Under the Tree! (ev içi oturma odası; Noel ağacının altındaki hediyeler karışmış, herkes yanlış kutuyu açar)",
-        "Sled Delivery Crash! (karlı tepe; hediyeleri kızakla taşırken kızak devrilir, her şey kara saçılır)"
+        "Kitten's Gift Got Wet! (kar/ev içi – Kitten'ın hediye paketi kar suyuyla ıslanıp açılır, ne olduğu görünür)",
+        "Chick Can't Reach the Tree! (karlı tepe/çam ağaçları – Chick hediyesini Noel ağacının altına bırakmak ister ama ağaç çok yüksek)",
+        "Piglet Sits on the Present! (ahır/çiftlik – Piglet yanlışlıkla oturur, kutu ezilir)",
+        "Duck Hides the Wrong Gift! (göl/karlı kıyı – Duck herkesi şaşırtmak isterken kendi hediyesini saklar ve kargaşa çıkar)"
       ],
       "cast": [
         "kitten",
+        "chick",
+        "piglet",
+        "duck"
+      ],
+      "format": "story"
+    },
+    {
+      "working_title": "Snowstorm Scarf Hunt! Winter Kids Song",
+      "summary": "Fırtınalı bir kış gününde Dino ve dostları üşüyen arkadaşlarına atkı, eldiven ve sıcak kakao bulmak için karlı mekanlarda yardımlaşır.",
+      "stories": [
+        "Lamb Lost Her Scarf! (karlı tepe – rüzgar Lamb'ın atkısını uçurur, Lamb titremeye başlar)",
+        "Bunny's Gloves Are Gone! (orman/mantarlar – Bunny eldivenlerini nereye koyduğunu hatırlamaz, elleri üşür)",
+        "Puppy Spills the Cocoa! (ev içi – Puppy sıcak kakaoyu taşırken düşürür, bardak boşalır)",
+        "Chick Is Too Cold to Sing! (çiftlik/ahır – Chick üşüdüğü için sesi çıkmaz, Noel şarkısını söyleyemez)"
+      ],
+      "cast": [
+        "lamb",
+        "bunny",
         "puppy",
-        "lamb"
+        "chick"
       ],
       "format": "story"
     },
     {
-      "working_title": "Snowman Needs Help! Winter Friends Song",
-      "summary": "Kardan adam çöküyor, donuyor ya da parçalanıyor; Dino ve dostları onu kurtarıp yeniden inşa etmek için birlikte çalışır.",
+      "working_title": "Frozen Farm Fix! Christmas Animal Song",
+      "summary": "Çiftlikte her şey donup kalmıştır; Dino ve ekibi hayvanların rutinlerini (yemek, hareket, ısınma) yeniden çalıştırmak için seferber olur.",
       "stories": [
-        "The Snowman's Nose Fell Off! (karlı tepe; havuç burun kaybolur, Dino ve arkadaşları onu kar altında arar)",
-        "Snowman Is Too Cold! (karlı tepe; kar fırtınasında kardan adam erir, atkı ve eldivenle onu korumaya çalışırlar)",
-        "Snowman Won't Stand Up! (karlı tepe; kardan adam her yapılışta devrilir, birlikte onu dengelemek için plan kurarlar)",
-        "Snowman's Hat Flew Away! (orman; rüzgar şapkayı ormana uçurur, chick onu bulmaya gider ama kaybolur)"
+        "Cow's Barn Door Is Frozen Shut! (çiftlik/ahır – Cow içeri giremez, kapı buz tutmuştur)",
+        "Duck's Pond Is All Ice! (göl/karlı kıyı – Duck yüzmek ister ama göl tamamen donmuştur)",
+        "Piglet Can't Find the Corn! (çiftlik/silo – yem kovası karla dolmuştur, Piglet aç beklemektedir)",
+        "The Christmas Tractor Won't Start! (çiftlik – hediye yüklü traktör soğuktan çalışmaz, herkes mahsur kalır)"
       ],
       "cast": [
-        "chick",
+        "cow",
         "duck",
-        "piglet"
-      ],
-      "format": "story"
-    },
-    {
-      "working_title": "Frozen Pond Trouble! Animal Rescue Song",
-      "summary": "Gölet donunca farklı hayvanlar sırayla başına iş açar; Dino her seferinde yardıma koşar.",
-      "stories": [
-        "Duck Can't Find the Pond! (karlı tepe; kar göletin üstünü kaplamış, Duck nerede olduğunu bulamıyor)",
-        "Chick Slides Too Far! (karlı tepe / gölet; donmuş gölette kayarak uzağa sürüklenen Chick panikler)",
-        "The Ice Is Too Slippery! (gölet; Piglet dans etmek ister ama sürekli kayıp düşer, dans edemez)",
-        "Lamb's Scarf Stuck in Ice! (gölet; atkı buz tutmuş, Lamb soğuktan titrerken Dino atkıyı kurtarmaya çalışır)"
-      ],
-      "cast": [
-        "duck",
-        "chick",
         "piglet",
         "lamb"
       ],
       "format": "story"
     }
   ],
-  "trigger_date": "2026-11-26"
+  "trigger_date": "2026-11-28"
 }
