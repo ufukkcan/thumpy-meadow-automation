@@ -90,6 +90,13 @@
       "day_type": "weekday",
       "slot": "15:30",
       "views_48h": null
+    },
+    {
+      "video_id": "H3lHAlDPNyc",
+      "publish_at": "2026-11-28T14:09:00Z",
+      "day_type": "weekend",
+      "slot": "asap",
+      "views_48h": null
     }
   ]
 }

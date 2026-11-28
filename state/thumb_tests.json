@@ -78,5 +78,15 @@
     "current": "A",
     "publish_at": "2026-11-25T18:00:00Z",
     "status": "waiting_scope"
+  },
+  "H3lHAlDPNyc": {
+    "files": [
+      "state/thumbs/H3lHAlDPNyc_A.jpg",
+      "state/thumbs/H3lHAlDPNyc_B.jpg",
+      "state/thumbs/H3lHAlDPNyc_C.jpg"
+    ],
+    "current": "A",
+    "publish_at": "2026-11-28T14:09:00Z",
+    "status": "waiting_scope"
   }
 }
