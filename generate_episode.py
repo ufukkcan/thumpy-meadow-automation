@@ -503,6 +503,13 @@ def story_as_text(ep: dict, est_minutes: float) -> str:
         if tr:
             when = f"{tr[2] + 1}. kitada" if tr[2] < len(st["verses"]) else "sonda"
             out.append(f"  [sorunda: {tr[0]} ({tr[1]}), {when} kurtulur]")
+            if ep.get("format") == "trip" and tr[0] in story_engine.SOUND:
+                says = animal_sounds.SOURCES[story_engine.SOUND[tr[0]]]["says"]
+                out.append(f"  [ses tahmini: {tr[0]} once gizli -> gercek ses x2 -> 'Who says {says}?' -> "
+                           f"tahmin arasi -> 'It's {show.article(tr[0])} {tr[0]}!']")
+            if st.get("swapped_from"):
+                out.append(f"  [DIKKAT: Claude '{st['swapped_from']}' secmisti -> '{tr[0]}' yapildi (ses kaydi/tekrar);"
+                           f" metindeki ad degistirildi]")
         for b in st.get("hook", []):
             out.append(f"- {b['who']}: {b['say']}" if b.get("say") else f"- {b['who']}: [gercek ses]")
         pat = vocal_break.pattern(st["melody"])
@@ -833,7 +840,8 @@ def normalize_story_episode(raw: dict, cast_hint: list[str] | None = None) -> di
             until = tr.get("until")
             until = until - 1 if isinstance(until, int) and 1 < until <= len(verses) else None
             look = tr.get("look") if tr.get("look") in story_engine.TROUBLE_LOOKS else "scared"
-            out["trouble"] = {"who": tr["who"], "look": "scared" if look == "stuck" and place == "home" else look}
+            out["trouble"] = {"who": tr["who"], "look": look}   # ev ici stuck -> scared: trouble_of (yolculukta
+            #                                                       mekan sonradan disariya tasinir, stuck korunur)
             if until is not None:
                 out["trouble"]["until"] = until
         nx = _line(st.get("next"), "", max_words=9)
@@ -977,6 +985,101 @@ def generate_story_script(idea: dict) -> dict:
     _drop_unknown_story_words(ep)
     ep["song_issues"] = story_song_issues(ep)
     return ep
+
+
+TRIP_RULES = """
+YOLCULUK BICIMI (traktor; ZORUNLU, yukaridaki kurallarla birlikte):
+Dino kirmizi traktoruyla duraktan duraga gider; her hikaye = bir DURAK. Arkadaslar romorka biner.
+- place SADECE: farm, meadow, pond, snow, forest (ev ici ve gece YOK). Her durak FARKLI mekan.
+- Her durakta TEK sorundaki hayvan (trouble.who) ve her durakta FARKLI hayvan. cast: o hayvan (+ en fazla 1).
+- trouble.who SADECE: cow, duck, puppy, kitten, lamb, chick (gercek ses kaydi olanlar; piglet ve bunny YOK).
+- SES TAHMINI (her durak): sorundaki hayvan once GIZLIDIR; cocuk onu gercek sesinden tahmin eder. Ses ipucunu,
+  "Who says moo?" sorusunu, tahmin arasini ve "It's a cow!" cumlesini KOD ekler: bunlari YAZMA, "sound": true
+  KULLANMA. Gizlenme nedeni sorunun kendisi: stuck = kara/camura tamamen gomulmus; scared = korkup calinin
+  arkasina saklanmis; sad = uzgun, calinin arkasinda. Sozler ve konusmalar hayvan ortaya CIKTIKTAN sonrasini anlatir.
+- trouble zorunlu. Traktor yardim eder: halatla CEKER, ITER ya da TASIR. Sozlerde "tractor" gecsin ve traktor
+  sesi taklidi olsun ("putt putt", "beep beep").
+- hook: ortaya cikan hayvanin yardim cagrisi (or. "Help! I am stuck in the snow!").
+- trouble.until = traktorun hayvani kurtardigi kita (1'den). Sonraki kita: hayvan romorka biner, hep birlikte
+  surerek kutlama; sayma kullan ("one friend riding", "two friends riding" ...; durak sirasi kadar).
+- ending: kisa sevinc cumlesi. next: siradaki duraga SESLE merak (or. "Listen! What is that sound?").
+- Noel bolumunde: traktor arkadaslara Noel hediyesi goturuyor; Jingle Bells ilk durakta.
+"""
+GUESS_ANIMALS = tuple(story_engine.SOUND)       # H16/K-27: gercek ses kaydi olan karakterler
+OUTDOOR = ("farm", "meadow", "pond", "snow", "forest")
+TRIP_TEST_IDEA = {"working_title": "Dino's Christmas Tractor", "format": "story",
+                  "theme": "Dino drives his little red tractor through the snowy countryside to bring Christmas "
+                           "gifts; at each stop a hidden friend in trouble makes its real animal sound, kids guess "
+                           "who it is, the tractor helps and the friend hops on.",
+                  "cast": ["chick", "puppy", "lamb", "duck"]}
+
+
+def generate_trip_script(idea: dict) -> dict:
+    """H14: traktor yolculugu bolumu (tripshow.py). Hikaye senaryosu + yolculuk kurallari; normalize sonrasi
+    mekan disarida, her durakta farkli sorundaki hayvan."""
+    raw = _ask(STORY_SCRIPT_PROMPT.format(idea=json.dumps(idea, ensure_ascii=False), library=_story_library(),
+                                          safety=STORY_SAFETY + TRIP_RULES, n=N_STORIES,
+                                          langs=", ".join(LANGS.values())),
+               max_tokens=16000)
+    ep = normalize_story_episode(raw, cast_hint=[c for c in idea.get("cast", []) if c in critters.SPEC])
+    ep["format"] = "trip"
+    used = set()
+    for k, st in enumerate(ep["stories"]):
+        if st["place"] not in OUTDOOR:
+            st["place"] = ("farm", "meadow", "forest", "pond")[k % 4]
+        tr = story_engine.trouble_of(st, ["dino"] + st["cast"])
+        who, look, until = tr if tr else (st["cast"][0], "scared", len(st["verses"]))
+        if who not in GUESS_ANIMALS or who in used:    # sesi olan + her durakta farkli hayvan (once kadro disi)
+            syl = songs.count_syllables(who)            # ayni hece sayisi -> sarki olcusu bozulmaz
+            free = sorted((c for c in GUESS_ANIMALS if c not in used and c != who),
+                          key=lambda c: (c in st["cast"], abs(songs.count_syllables(c) - syl)))
+            new = free[0] if free else None
+            if new:
+                _swap_animal(st, who, new)
+                who = new
+        used.add(who)
+        st["trouble"] = {"who": who, "look": look, "until": until}
+        st["hook"] = [b for b in st["hook"] if not b.get("sound")] or \
+            [{"who": who, "say": "Help! Please help me!", "feel": "scared", "do": "look"}]
+    issues = story_song_issues(ep)
+    for _ in range(2):
+        if not issues:
+            break
+        try:
+            _fix_story_songs(ep, issues)
+        except Exception as exc:
+            print(f"Sarki duzeltme turu basarisiz: {exc}", flush=True)
+            break
+        issues = story_song_issues(ep)
+    _drop_unknown_story_words(ep)
+    ep["song_issues"] = story_song_issues(ep)
+    return ep
+
+
+def _swap_animal(st: dict, old: str, new: str) -> None:
+    """Duraktaki hayvani degistirir: kadro, konusmaci, odak ve tum metinlerde adi (bas harf korunur).
+    Hece degisirse story_song_issues yakalar; sonuc onay metninde gorunur (insan onayi)."""
+    pat = re.compile(rf"\b{re.escape(old)}\b", re.I)
+
+    def sub(text):
+        return pat.sub(lambda m: new.capitalize() if m.group(0)[0].isupper() else new, text)
+    st["cast"] = list(dict.fromkeys(new if c == old else c for c in st["cast"]))
+    if new not in st["cast"]:
+        st["cast"] = [new] + st["cast"][:2]
+    beats = st.get("hook", []) + [st.get("ending") or {}] + [b for v in st["verses"] for b in v.get("talk", [])]
+    for b in beats:
+        if b.get("who") == old:
+            b["who"] = new
+        if b.get("say"):
+            b["say"] = sub(b["say"])
+    for v in st["verses"]:
+        if v.get("focus") == old:
+            v["focus"] = new
+        v["lines"] = [sub(x) for x in v["lines"]]
+    for key in ("name", "song_title", "next"):
+        if st.get(key):
+            st[key] = sub(st[key])
+    st["swapped_from"] = old
 
 
 def remember_story_episode(ep: dict) -> None:

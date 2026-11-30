@@ -921,8 +921,11 @@ _BUSH = ((-0.62, 0.05, 0.42), (-0.30, -0.25, 0.48), (0.10, -0.38, 0.52), (0.45, 
          (0.68, 0.08, 0.38), (0.0, 0.05, 0.60))
 
 
-def bush(c, x, y, s=1.0, wiggle=0.0, t=0.0):
-    """x, y: tabanin ortasi (zemin). wiggle 0..1: sallanma siddeti. Yukseklik ~220*s."""
+def bush(c, x, y, s=1.0, wiggle=0.0, t=0.0, cols=None, hi=None):
+    """x, y: tabanin ortasi (zemin). wiggle 0..1: sallanma siddeti. Yukseklik ~220*s.
+    cols/hi: dolgu gecisi + parlama rengi (varsayilan yesil yaprak; karli mekanda karli cali)."""
+    cols = cols or [rgb(125, 215, 105), rgb(70, 160, 80)]
+    hi = hi or rgb(190, 245, 160)
     R = 150 * s
     c.save()
     c.translate(x, y)
@@ -932,13 +935,12 @@ def bush(c, x, y, s=1.0, wiggle=0.0, t=0.0):
     for bx, by, br in blobs:
         c.drawCircle(bx, by, br, paint(INK, stroke=LINE))
     for bx, by, br in blobs:
-        c.drawCircle(bx, by, br, paint(shader=radial((bx - br * 0.3, by - br * 0.4), br * 1.4,
-                                                      [rgb(125, 215, 105), rgb(70, 160, 80)])))
+        c.drawCircle(bx, by, br, paint(shader=radial((bx - br * 0.3, by - br * 0.4), br * 1.4, cols)))
     for bx, by, br in blobs[:5]:      # yaprak parlamasi
         arc = skia.Path()
         arc.moveTo(bx - br * 0.45, by - br * 0.25)
         arc.quadTo(bx - br * 0.2, by - br * 0.6, bx + br * 0.15, by - br * 0.55)
-        c.drawPath(arc, paint(rgb(190, 245, 160), stroke=6))
+        c.drawPath(arc, paint(hi, stroke=6))
     c.restore()
 
 
