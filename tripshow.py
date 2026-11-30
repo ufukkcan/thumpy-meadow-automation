@@ -9,6 +9,13 @@ Durak akisi (H13 dersi: sorun ilk saniyelerde, rakip olcumu: arac hic durmaz, 2-
          -> sayma cumlesi
   out  : kutlama cumlesi + kalan kitalar (surerek) + siradaki ipucu -> traktor saga cikar
 Son durak cikmaz: kutlama + veda + abone cagrisi traktor dururken.
+
+Ses tahmini (H16, K-27): sorundaki hayvanin gercek ses kaydi varsa (story.SOUND) once GIZLI. stuck: kar/camur
+yiginina tamamen gomulu (yigindan gozler bakar); scared/sad: calinin arkasinda. Akis:
+  in   : (surus) + gercek ses x2, saklanma yeri sallanir, ses dalgalari
+  hold : Dino "Who says moo?" -> tahmin arasi (buyuk "?") -> ortaya cikis (3. ses + parilti + buyuk isim)
+         -> Dino "It's a cow!" -> kanca (yardim cagrisi) -> sorun kitalari -> kurtarma (yukaridaki gibi)
+Ses kaydi olmayan hayvanda (piglet, bunny) durak eski akisla gider.
 """
 import math
 import time
@@ -33,6 +40,10 @@ SEATS = 4
 NUMS = ["One", "Two", "Three", "Four"]
 HOLD_SHOTS = ("wide", "friend", "dino", "face", "wide", "trailer")
 DRIVE_SHOTS = ("wide", "dino", "wheel", "wide", "trailer")
+GUESS_PAUSE = 2.0                # "Who says moo?" sonrasi cocugun tahmin arasi
+REVEAL, REV_D = 1.3, 0.6         # ortaya cikis segmenti / hareket suresi
+BUSH_DX, BUSH_S = 60, 0.8        # saklanma calisi: arkadasin biraz sagi (ekranda ~1750, sag kenara sigar)
+MOUND_HIDE, MOUND_TALL = 1.4, 3.0   # stuck: gizliyken yigin (_mound k, yukseklik carpani); cikista 1, 1'e iner
 
 
 # ---------------- zaman cizelgesi + ses ----------------
@@ -48,7 +59,8 @@ def build(ep, work, estimate=False):
         stories.append(SimpleNamespace(k=k, name=st["name"], place=st["place"], weather=st.get("weather"),
                                        cast=cast, melody=st.get("melody"), hook=st.get("hook", []),
                                        all_props=st.get("props", []), friend=trb[0], look=trb[1], until=trb[2],
-                                       start=0.0, end=0.0, trouble=None, t_rescue=1e9, wfx=0.0))
+                                       start=0.0, end=0.0, trouble=None, t_rescue=1e9, wfx=0.0,
+                                       guess=trb[0] in story.SOUND, t_reveal=-1e9))
     story._xmas_flags(stories)
     P = SimpleNamespace(stories=stories, legs=[], fx=[], mouth={}, title=ep.get("title_rest") or "",
                         cta_t=None)
@@ -58,16 +70,24 @@ def build(ep, work, estimate=False):
         t_in = tl.t
         S.start = tl.t
         if k == 0:                                     # jingle: traktor 0. sn'de soldan giriyor
-            s = tl.seg("intro", 2.6, story=0)
+            s = tl.seg("intro", 2.0 if S.guess else 2.6, story=0)
             tl.tada(s["start"] + 0.75)
-            tl.claps(s["start"] + 1.5, 3)
-        tl.seg("drive", 1.6 if k == 0 else 3.0, story=k)
-        for beat in st.get("hook", []):
-            story._talk(tl, k, beat)
+            tl.claps(s["start"] + (1.2 if S.guess else 1.5), 3)
+        if not (k == 0 and S.guess):                   # 1. durakta ilk ses hemen (H16 P2: ilk soru <=5 sn)
+            tl.seg("drive", 1.6 if k == 0 else 3.0, story=k)
+        hook = st.get("hook", [])
+        if S.guess:                                    # gercek ses x2, saklanma yeri sallanir (yaklasirken)
+            s = story.animal_sound(tl, S.friend, n=2, story=k, guess="sound")
+            tl.rustle(s["start"], max(0.3, s["dur"] - 0.3))
+        else:
+            for beat in hook:
+                story._talk(tl, k, beat)
         leg_in = trip.leg(S.sky_place, t_in, tl.t, "in", weather=S.weather, x_from=420.0 if k == 0 else None)
         P.legs.append(leg_in)
         S.wfx = trip.cam_end(leg_in) + FRIEND_SX
         t_hold = tl.t
+        if S.guess:
+            _guess(tl, P, k, S, hook)
         verses = st["verses"]
         for vi in range(min(S.until, len(verses))):
             _verse(tl, k, st, S, vi)
@@ -115,6 +135,35 @@ def build(ep, work, estimate=False):
     return P
 
 
+def _says(S):
+    import animal_sounds
+    return animal_sounds.SOURCES[story.SOUND[S.friend]]["says"]
+
+
+def _guess(tl, P, k, S, hook):
+    """Soru -> tahmin arasi -> ortaya cikis -> isim -> kanca (ses ipucu kancada tekrar calinmaz)."""
+    import animal_sounds
+    story.say(tl, "dino", f"Who says {_says(S)}?", story=k, guess="ask")
+    tl.seg("think", GUESS_PAUSE, story=k)
+    tl.ding(tl.t - 0.35)
+    s = tl.seg("reveal", REVEAL, story=k)
+    S.t_reveal = s["start"]
+    tl.boing(s["start"] + 0.05)
+    if not tl.estimate:
+        tl.audio.append((S.friend, animal_sounds.clip(story.SOUND[S.friend], 1), s["start"] + 0.3))
+    P.fx.append(("sparkle", s["start"] + 0.1, _hide_x(S), trip.GROUND - 150, 60 + k))
+    name = S.friend
+    story.say(tl, "dino", f"It's {show.article(name)} {name}!", story=k, guess="name")
+    for beat in hook:
+        if not beat.get("sound"):
+            story._talk(tl, k, beat)
+
+
+def _hide_x(S):
+    """Saklanma yerinin dunya x'i: stuck = yigin (arkadasin yeri), digerleri = cali."""
+    return S.wfx if S.look == "stuck" else S.wfx + BUSH_DX
+
+
 def _verse(tl, k, st, S, vi, talk=True):
     vv = st["verses"][vi]
     if talk:
@@ -143,8 +192,8 @@ class Scene:
 
 
 def _leg_story(P, g):
-    for S in P.stories:
-        if S.start - 1e-6 <= g.t0 < S.end + 1e-6:
+    for S in P.stories:                                 # sinir: ayak bir durakta basliyorsa o duraga ait
+        if S.start - 1e-6 <= g.t0 < S.end - 1e-6:       # (eskiden "+": 2-4. durak girisi onceki duraga dusuyordu)
             return S
     return P.stories[-1]
 
@@ -169,7 +218,11 @@ def _mouth(P, who, f):
 
 
 def _friend_state(S, t):
-    """(durum, a): trouble | pop | hop | ride; a = kurtarma basindan gecen sure."""
+    """(durum, a): hidden | reveal | trouble | pop | hop | ride; a = kurtarma (reveal: cikis) basindan gecen sure."""
+    if t < S.t_reveal:
+        return "hidden", 0.0
+    if t < S.t_reveal + REV_D:
+        return "reveal", t - S.t_reveal
     a = t - S.t_rescue
     if a < POP:
         return "trouble", a
@@ -184,6 +237,10 @@ def _shot(P, s, g, S, t, tl_):
     k = s["kind"]
     if k in ("intro", "drive", "rescue", "act", "outro") or P.cta_t and t >= P.cta_t:
         return "wide"
+    if s.get("guess") == "ask":
+        return "dino"
+    if k in ("think", "reveal") or s.get("guess") == "name":
+        return "hide"
     st, _ = _friend_state(S, t)
     if k == "say":
         if s.get("who") == S.friend and st == "trouble" and g.mode != "in":
@@ -211,6 +268,8 @@ def _cam(spec, sx, S, cam):
     if spec == "friend":
         dy = _sink(S)[0]
         return S.wfx - cam, trip.GROUND - 190 + dy, 1.9
+    if spec == "hide":                                   # saklanma yeri + arkadas (tahmin / cikis)
+        return (S.wfx + _hide_x(S)) / 2 - cam, trip.GROUND - 200, 1.7
     return r.W / 2, r.H / 2, 1.0
 
 
@@ -227,12 +286,13 @@ def _sink(S, t=None):
     return story.SINK * h * max(0.0, 1 - r.ease_out_back(r.clamp01(a / 0.4))), 1 - r.clamp01(a / 0.6)
 
 
-def _mound(c, x, S, k):
+def _mound(c, x, S, k, tall=1.0):
+    """tall: yukseklik carpani (gizliyken hayvanin tamamini ortecek kubbe, H16)."""
     if k <= 0:
         return
     h = cr.height(S.friend, FR_S)
     surf = trip.GROUND - 6
-    w, hh = 0.58 * h * (0.4 + 0.6 * k), 0.10 * h * k
+    w, hh = 0.58 * h * (0.4 + 0.6 * k), 0.10 * h * k * tall
     p = r.oval_path(x, surf, w, hh)
     for ox, oy, rr in ((-0.55, 0.25, 0.5), (0.55, 0.3, 0.48)):
         p = r.skia.Op(p, r.oval_path(x + ox * w, surf + oy * hh, rr * w, 0.8 * hh), r.skia.PathOp.kUnion_PathOp)
@@ -241,11 +301,82 @@ def _mound(c, x, S, k):
     r.inked(c, [p], r.paint(shader=r.linear((0, surf - hh), (0, surf + hh), cols)), w=9)
 
 
+def _snowy(S):
+    return S.place == "snow" or S.weather == "snow"
+
+
+def _shaking(s, st):
+    return st == "reveal" or st == "hidden" and (s.get("guess") == "sound" or s["kind"] == "think")
+
+
+def _hiding_spot(c, S, s, t, cam, st):
+    """Cali (scared/sad; karli mekanda karli cali) durakta hep durur; gizliyken gozler bakar + sallanir.
+    Tahmin arasinda ustunde buyuk "?" (stuck yigini _draw_friend'de)."""
+    if not S.guess:
+        return
+    x = _hide_x(S) - cam
+    if not -400 < x < r.W + 400:
+        return
+    snowy = _snowy(S)
+    if S.look != "stuck":
+        cols = [r.rgb(255, 255, 255), r.rgb(190, 210, 238)] if snowy else None
+        r.bush(c, x, trip.GROUND + 10, BUSH_S, wiggle=1.0 if _shaking(s, st) else 0.0, t=t, cols=cols,
+               hi=r.rgb(150, 180, 225) if snowy else None)
+        if st == "hidden":
+            r.peek_eyes(c, x, trip.GROUND + 10 - 140 * BUSH_S, t, k=0.85, look=-1.0,
+                        hollow=r.rgb(120, 150, 195) if snowy else r.rgb(35, 70, 40))
+    if s["kind"] == "think":
+        import thumbs
+        tl_ = t - s["start"]
+        k = r.ease_out_back(r.clamp01(tl_ / 0.35)) * (1 + 0.06 * math.sin(tl_ * 9))
+        top = trip.GROUND - (330 if S.look != "stuck" else 230)
+        c.save()
+        c.translate(x, top)
+        c.scale(k, k)
+        thumbs._text(c, "?", 0, 0, 220, size=200, rot=6 * math.sin(tl_ * 4))
+        c.restore()
+
+
+def _hidden_friend(c, S, s, t, x, st, a):
+    """Gizli / cikis karesi. stuck: yigina tamamen gomulu -> bele kadar cikar (hala sikisik);
+    digerleri: calinin arkasindan ziplayip yerine iner."""
+    h = cr.height(S.friend, FR_S)
+    expr = "sad" if S.look == "sad" else "scared"
+    snowy = _snowy(S)
+    if st == "hidden":
+        if S.look == "stuck":
+            dx = 5 * math.sin(t * 40) if _shaking(s, st) else 0.0
+            _mound(c, x + dx, S, MOUND_HIDE, MOUND_TALL)
+            r.peek_eyes(c, x + dx, trip.GROUND - 6 - 0.055 * h * MOUND_HIDE * MOUND_TALL, t, k=0.85, look=-1.0,
+                        hollow=r.rgb(120, 150, 195) if snowy else r.rgb(70, 45, 25))
+        return
+    k = r.clamp01(a / REV_D)
+    if S.look == "stuck":
+        depth = h + (story.SINK * h - h) * r.ease_out_back(k)
+        c.save()
+        c.clipRect(r.skia.Rect.MakeLTRB(-5000, -5000, 5000, trip.GROUND - 6))
+        cr.draw(c, S.friend, x, trip.GROUND + depth, s=FR_S, t=t, expr=expr, look=-0.8, arms=(140, 140),
+                hat=S.xmas)
+        c.restore()
+        e = r.ease_in_out(k)
+        _mound(c, x, S, MOUND_HIDE + (1 - MOUND_HIDE) * e, MOUND_TALL + (1 - MOUND_TALL) * e)
+        return
+    kk = r.ease_in_out(k)
+    x0 = x + BUSH_DX
+    cr.shadow(c, x, trip.GROUND, FR_S * kk)
+    cr.draw(c, S.friend, x0 + (x - x0) * kk, trip.GROUND - 220 * math.sin(math.pi * kk), s=FR_S, t=t, expr=expr,
+            look=-0.8, arms=(140, 140), hat=S.xmas)
+
+
 def _draw_friend(c, P, S, s, t, tl_, f, sx, cam):
     st, a = _friend_state(S, t)
+    _hiding_spot(c, S, s, t, cam, st)
     if st == "ride":
         return
     x = S.wfx - cam
+    if st in ("hidden", "reveal"):
+        _hidden_friend(c, S, s, t, x, st, a)
+        return
     talk = _mouth(P, S.friend, f) if s["kind"] == "say" and s.get("who") == S.friend else \
         (_sing(s, tl_) if s["kind"] == "song" and s.get("focus") == S.friend else 0.0)
     if st == "hop":                                     # romorka yay cizerek ziplar
@@ -310,7 +441,10 @@ def draw(c, t, P, scene, spr, f, fw=r.W, fh=r.H, short=False, hud=True):
         z = max(z, fh / r.H)
         if spec == "wide":
             st_, _ = _friend_state(S, t)
-            cx = (S.wfx - cam) if st_ == "trouble" and g.mode == "hold" else sx + 120
+            if st_ in ("hidden", "reveal") and S.guess:
+                cx = _hide_x(S) - cam
+            else:
+                cx = (S.wfx - cam) if st_ == "trouble" and g.mode == "hold" else sx + 120
     hw, hh = fw / 2 / z, fh / 2 / z
     cx, cy = min(max(cx, hw), r.W - hw), min(max(cy, hh), r.H - hh)
     c.save()
@@ -326,14 +460,18 @@ def draw(c, t, P, scene, spr, f, fw=r.W, fh=r.H, short=False, hud=True):
               riders=_riders(P, s, t, tl_, f, S.xmas), gifts=gifts, bounce=bounce * 0.6)
     st_, a = _friend_state(S, t)
     worried = st_ == "trouble" and (g.mode == "hold" or (g.mode == "in" and s["kind"] == "say"))
+    listen = st_ == "hidden" and (s.get("guess") in ("sound", "ask") or s["kind"] == "think")
     honk = max(0.0, 1 - abs(tl_ - 0.4) / 0.4) if s["kind"] == "rescue" else 0.0
     dino_talk = _mouth(P, "dino", f) if s["kind"] == "say" and s.get("who") == "dino" else _sing(s, tl_)
+    dexpr = "listen" if listen and s.get("guess") != "ask" else ("surprised" if worried or listen else "happy")
 
     def driver(cc, x, y, sc):
-        r.dino(cc, x, y, s=sc, expr="surprised" if worried else "happy", mouth=dino_talk, arms=(30, 95),
-               look=0.8, hat=S.xmas)
-    v.tractor(c, sx, trip.GROUND, s=trip.S, t=t, dist=dist, bounce=bounce, expr="worried" if worried else "happy",
+        r.dino(cc, x, y, s=sc, expr=dexpr, mouth=dino_talk, arms=(30, 95), look=0.8, hat=S.xmas)
+    v.tractor(c, sx, trip.GROUND, s=trip.S, t=t, dist=dist, bounce=bounce,
+              expr="worried" if worried else ("surprised" if listen else "happy"),
               honk=honk, driver=driver, hat=S.xmas, puff=0.35 + 0.65 * sp)
+    if S.guess and (s.get("guess") == "sound" or s["kind"] == "reveal" and 0.3 <= tl_ < 1.3):
+        show._sound_waves(c, min(_hide_x(S) - cam - 40, r.W - 30), trip.GROUND - 170, t)   # ekran disindaysa kenarda
     if s["kind"] == "rescue" and tl_ < POP + 0.3:       # halat: on tampondan arkadasa
         x0, y0 = sx + 470 * trip.S, trip.GROUND - 150 * trip.S
         x1, y1 = S.wfx - cam - 40, trip.GROUND - 70
@@ -372,6 +510,14 @@ def draw(c, t, P, scene, spr, f, fw=r.W, fh=r.H, short=False, hud=True):
         k = max(0.01, r.ease_out_back(r.clamp01((tl_ - 0.2) / 0.5)))
         c.scale(k, k)
         thumbs._text(c, P.title, 0, 0, 1500, size=124, rot=-3)
+        c.restore()
+    if S.guess and (s["kind"] == "reveal" and tl_ >= 0.25 or s.get("guess") == "name"):   # buyuk isim: "COW!"
+        a0 = tl_ - 0.25 if s["kind"] == "reveal" else 1.0
+        k = r.ease_out_back(r.clamp01(a0 / 0.4))
+        c.save()
+        c.translate(r.W / 2, 190)
+        c.scale(k, k)
+        thumbs._text(c, S.friend.upper() + "!", 0, 0, 900, size=170, rot=-3, fill=r.rgb(255, 214, 40))
         c.restore()
     if s.get("count"):                                  # sayma: buyuk rakam
         k = r.ease_out_back(r.clamp01(tl_ / 0.4))
