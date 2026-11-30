@@ -97,6 +97,13 @@
       "day_type": "weekend",
       "slot": "asap",
       "views_48h": null
+    },
+    {
+      "video_id": "dXMc8AstdPg",
+      "publish_at": "2026-11-30T20:30:00Z",
+      "day_type": "weekday",
+      "slot": "15:30",
+      "views_48h": null
     }
   ]
 }
