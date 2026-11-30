@@ -7,6 +7,8 @@ Baslik secimi (7e E2): basa konacak arama ifadesi OLCUMLE secilir.
 3) Rekabet: YouTube Data API search.list (ABD, Ingilizce) ilk 10 video -> medyan izlenme ve medyan abone.
    Arama basina 100 kota birimi (5 aday = gunluk kotanin ~%5'i). Yalnizca okuma.
 4) Rekabeti en dusuk olan basa yazilir.
+5) Tekrar engeli (H16, 11-27 bulgusu: "Winter Song for Kids" iki kez): kanalin son RECENT_N videosunun basligi
+   (herkese acik RSS; Telegram, test ciktisi ya da elle yukleme fark etmez) bu ifadeyle basliyorsa aday elenir.
 - Kanal dogrulamasi yapilmadan token kullanilmaz (CLAUDE.md).
 - Herhangi bir hata bolumu durdurmaz: Claude'un kendi basligi kalir, rapor nedenini yazar.
 """
@@ -51,12 +53,29 @@ def suggestions(q: str) -> list[str]:
 
 STORY_SEEDS = ["farm animals song", "kids song", "nursery rhymes song", "sharing song for", "rain song for",
                "dinosaur song for", "christmas song for", "winter song for", "old macdonald", "jingle bells"]
+# H16 (traktor + ses tahmini): 11-30 otomatik tamamlama olcumu -> "guess the animal sounds for kids", "farm animal
+# sounds guessing game", "tractor animal sounds", "tractor song for kids", "christmas animal sounds song" gercek aranan.
+TRIP_SEEDS = ["guess the animal sound", "guess the animal sounds for", "farm animal sounds", "animal sounds for",
+              "tractor song for", "tractor animal", "christmas tractor", "christmas animal sounds", "red tractor"]
+FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + yt.CHANNEL_ID
+RECENT_N = 6
+
+
+def recent_titles(n: int = RECENT_N) -> list[str]:
+    """Kanalin en yeni n videosunun basligi (herkese acik RSS, kimlik yok, kota yok)."""
+    import xml.etree.ElementTree as ET
+    req = urllib.request.Request(FEED_URL, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        root = ET.fromstring(r.read())
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    return [e.findtext("a:title", "", ns) for e in root.findall("a:entry", ns)][:n]
 
 
 def discover(ep: dict) -> list[str]:
     """Tohumlardan gercek aranan sorgular (tekilsiz, ASCII, 3-8 kelime)."""
-    if ep.get("stories"):                              # H7: hikaye-sarki bolumu
-        seeds = STORY_SEEDS + [" ".join(s["song_title"].lower().split()[:3]) for s in ep["stories"]]
+    if ep.get("stories"):                              # H7: hikaye-sarki bolumu (H16: yolculukta ayri tohumlar)
+        seeds = TRIP_SEEDS if ep.get("format") == "trip" else STORY_SEEDS
+        seeds = seeds + [" ".join(s["song_title"].lower().split()[:3]) for s in ep["stories"]]
         seeds += [" ".join(p.split()[:3]) for p in ep.get("title_phrases", [])]
         out = []
         for s in dict.fromkeys(seeds):
@@ -83,7 +102,13 @@ def discover(ep: dict) -> list[str]:
 
 
 def pick(ep: dict, queries: list[str]) -> list[str]:
-    if ep.get("stories"):
+    if ep.get("format") == "trip":
+        about = ("Dino (sevimli dinozor) kirmizi traktoruyle duraktan duraga gider; her durakta saklanan, basi dertte "
+                 "bir ciftlik hayvanini GERCEK SESINDEN tahmin ederiz ('Who says moo?'), traktor onu kurtarir, hayvan "
+                 "romorka biner, sayariz; arada sarkilar: "
+                 + "; ".join(f"{s['trouble']['who']} ({s['song_title']}, {s['place']})" for s in ep["stories"])
+                 + ". 2-6 yas, Ingilizce. Tercihen hayvan sesi tahmini ya da traktor iceren sorgular sec.")
+    elif ep.get("stories"):
         about = ("Dino (sevimli dinozor) ve hayvan arkadaslariyla arka arkaya sarkili cizgi film hikayeleri: "
                  + "; ".join(f"{s['name']} ({s['song_title']}, {s['place']})" for s in ep["stories"])
                  + ". 2-6 yas, Ingilizce, sarkilar kamu mali melodilerle ozgun soz. "
@@ -134,6 +159,16 @@ def apply_title(ep: dict) -> dict:
         phrases = pick(ep, queries) if queries else []
         if not phrases:
             raise ValueError("bolume uyan gercek sorgu secilemedi")
+        try:
+            recent = [t.lower() for t in recent_titles()]
+            dup = [p for p in phrases if any(t.startswith(p) for t in recent)]
+            if dup:
+                report.append(f"Tekrar engeli (son {RECENT_N} video bununla basliyor): " + ", ".join(dup))
+            phrases = [p for p in phrases if p not in dup]
+        except Exception as exc:                       # RSS okunamazsa engel atlanir, olcum surer
+            report.append(f"Tekrar engeli atlandi (RSS okunamadi: {str(exc)[:80]})")
+        if not phrases:
+            raise ValueError("tum adaylar son videolarin basinda kullanilmis")
         yt.verify_channel()
         api = yt._youtube()
         rows = []
