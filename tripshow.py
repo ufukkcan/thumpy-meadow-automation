@@ -642,50 +642,76 @@ def render_shorts(P, work, n=2, frames_dir=None):
     return out
 
 
+def _poster_peek(k, S, x, ground, s):
+    """Afis (H16): saklanma ani -- videodaki cikis aninin ilk yarisi. stuck: kubbeden basi cikmis; digerleri:
+    calinin arkasindan yarim bakar. Ustunde buyuk "?". Donus: "?" icin ust y."""
+    import thumbs
+    h = cr.height(S.friend, s)
+    snowy = _snowy(S)
+    expr = "sad" if S.look == "sad" else "scared"
+    if S.look == "stuck":                               # yuz kubbenin ustunde, govde icinde
+        g = ground - 140
+        k.save()
+        k.clipRect(r.skia.Rect.MakeLTRB(-5000, -5000, 5000, g))
+        cr.draw(k, S.friend, x, g + story.SINK * h, s=s, t=0.0, expr=expr, talk=0.0, blink=0.0, look=-0.9,
+                arms=(150, 150), tilt=6, hat=S.xmas)
+        k.restore()
+        w, hh = 0.6 * h, 0.12 * h
+        p = r.oval_path(x, g, w, hh)
+        for ox, oy, rr in ((-0.55, 0.25, 0.5), (0.55, 0.3, 0.48)):
+            p = r.skia.Op(p, r.oval_path(x + ox * w, g + oy * hh, rr * w, 0.8 * hh), r.skia.PathOp.kUnion_PathOp)
+        cols = [r.rgb(255, 255, 255), r.rgb(214, 228, 248)] if snowy else [r.rgb(160, 110, 70), r.rgb(115, 75, 45)]
+        r.inked(k, [p], r.paint(shader=r.linear((0, g - hh), (0, g + hh), cols)), w=12)
+        top = g - (1 - story.SINK) * h
+    else:                                               # cali onde; bas ustten ve soldan bakar
+        bs = 2.3
+        top = ground - 140 - h
+        cr.draw(k, S.friend, x - 170, ground - 140, s=s, t=0.0, expr=expr, talk=0.0, blink=0.0, look=-0.9,
+                arms=(150, 150), tilt=-12, hat=S.xmas)
+        r.bush(k, x + 60, ground + 10, bs, cols=[r.rgb(255, 255, 255), r.rgb(190, 210, 238)] if snowy else None,
+               hi=r.rgb(150, 180, 225) if snowy else None)
+    k.save()
+    k.translate(x + 250, top + 40)
+    thumbs._text(k, "?", 0, 0, 300, size=270, rot=10)
+    k.restore()
+
+
 def thumbnails(P, out_prefix):
-    """T5: A = 1. durak sorun ani (traktor + Dino + sorundaki arkadas), B = romork dolu nese,
-    C = 2. durak sorun ani. Arka plan videodaki sahnenin kendisi (A12)."""
+    """H16 afis v3 (cikartma) + ses tahmini. A (sari, yuklenen) = 1. durak saklanma ani: traktor + saskin Dino +
+    saklanma yerinden yarim bakan hayvan + "?" (Noel'de "Jingle Bells!"); B (mavi) = romork dolu nese;
+    C (pembe) = 2. durak saklanma ani. Afis = video (A12): hepsi videoda olan anlar ve karakterler."""
     import poster
     from PIL import Image
-    spr, scene = r.Sprites(outline=14), Scene()
+    spr = r.Sprites(outline=14)
     paths, ims = [f"{out_prefix}_{k}.jpg" for k in "ABC"], []
-    for k, (si, mode) in enumerate(((0, "problem"), (0, "full"), (1 % len(P.stories), "problem"))):
+    for k, (si, mode, bg) in enumerate(((0, "peek", "yellow"), (0, "full", "blue"),
+                                        (1 % len(P.stories), "peek", "pink"))):
         S = P.stories[si]
+        word = poster.SONG_WORD["jingle"] if k == 0 and S.xmas and S.melody == "jingle" else None
         surf = r.new_surface()
         c = surf.getCanvas()
-        scene.bg(S.sky_place).draw(c, 0.0, 0.0)
-        # yakin: sorun anisinda traktorun yuzu + Dino sol-orta, arkadas sag; nese anisinda romork dolu
-        tx, gy, ts_ = (420, 1150, 1.44) if mode == "problem" else (1180, 1120, 1.2)
-        riders = []
-        if mode == "full":
-            for X in P.stories:
-                riders.append((lambda cc, x, y, sc, X=X: cr.draw(cc, X.friend, x, y, s=sc, expr="happy", talk=0.9,
-                                                                 arms=(150, 60), blink=0.0, hat=X.xmas), X.k + 1))
-        v.trailer(c, tx + v.HITCH * ts_, gy, s=ts_, seats=SEATS, riders=riders,
-                  gifts=0 if mode == "full" else (SEATS if S.xmas else 0))
-        v.tractor(c, tx, gy, s=ts_, t=0.3, expr="worried" if mode == "problem" else "happy",
-                  honk=0.0, hat=S.xmas,
-                  driver=lambda cc, x, y, sc: r.dino(cc, x, y, s=sc, expr="surprised" if mode == "problem" else "happy",
-                                                     mouth=0.8, arms=(30, 130), look=1.0, hat=S.xmas))
-        if mode == "problem":
-            depth = story.SINK * cr.height(S.friend, 1.9) if S.look == "stuck" else 0.0
-            c.save()
-            if depth:
-                c.clipRect(r.skia.Rect.MakeLTRB(-5000, -5000, 5000, 1000))
-            cr.draw(c, S.friend, 1560, 1000 + depth, s=1.9, t=0.0, expr="scared" if S.look != "sad" else "sad",
-                    talk=0.7, blink=0.0, look=-0.9, arms=(150, 150), tilt=6, hat=S.xmas)
-            c.restore()
-            if depth:
-                h = cr.height(S.friend, 1.9)
-                p = r.oval_path(1560, 1000, 0.6 * h, 0.1 * h)
-                snowy = S.place == "snow" or S.weather == "snow"
-                r.inked(c, [p], r.paint(r.rgb(255, 255, 255) if snowy else r.rgb(150, 100, 60)), w=12)
-        if S.weather == "snow":                         # videoda kar yagiyorsa (afis = video)
-            poster._flakes(c)
-        if k == 0 and S.xmas and S.melody == "jingle":
-            poster._word(c, poster.SONG_WORD["jingle"])
+        poster.sticker_bg(c, poster.BG[bg])
+
+        def fig(kk, S=S, mode=mode):
+            if mode == "full":
+                riders = [(lambda cc, x, y, sc, X=X: cr.draw(cc, X.friend, x, y, s=sc, expr="happy", talk=0.9,
+                                                             arms=(150, 60), blink=0.0, hat=X.xmas), X.k + 1)
+                          for X in P.stories]
+                v.trailer(kk, 1180 + v.HITCH * 1.2, 1060, s=1.2, seats=SEATS, riders=riders)
+                v.tractor(kk, 1180, 1060, s=1.2, t=0.3, expr="happy", hat=S.xmas,
+                          driver=lambda c2, x, y, sc: r.dino(c2, x, y, s=sc, excited=True, mouth=1.0, arms=(30, 150),
+                                                             look=1.0, hat=S.xmas))
+                return
+            v.trailer(kk, 560 + v.HITCH * 1.25, 1060, s=1.25, seats=SEATS, gifts=SEATS if S.xmas else 0)
+            v.tractor(kk, 560, 1060, s=1.25, t=0.3, expr="surprised", hat=S.xmas,
+                      driver=lambda c2, x, y, sc: r.dino(c2, x, y, s=sc, expr="surprised", mouth=1.0, arms=(30, 150),
+                                                         look=1.0, hat=S.xmas))
+            _poster_peek(kk, S, 1480, 1060, 1.7)
+        poster.stickerize(c, poster._layer(fig))
+        if word:
+            poster._word(c, word)
         poster.logo(c)
-        ims.append(poster._finish(surf, paths[k], r.SKY.get(S.sky_place) in ("night", "xmas") or S.sky_place == "homex"))
+        ims.append(poster._finish(surf, paths[k], False, vignette=False))
     prev = Image.new("RGB", (3 * 220, 128), "white")
     for k, im in enumerate(ims):
         prev.paste(im.resize((210, 118), Image.LANCZOS), (5 + k * 220, 5))
