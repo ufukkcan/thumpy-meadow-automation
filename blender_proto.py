@@ -240,10 +240,13 @@ if ENGINE == "cycles":
     cy.use_adaptive_sampling = True
     cy.adaptive_threshold = 0.05
     cy.use_denoising = True
-    if hasattr(cy, "denoiser"):
-        cy.denoiser = "OPENIMAGEDENOISE"
-    if hasattr(cy, "denoising_prefilter"):
-        cy.denoising_prefilter = "FAST"
+    # denoiser listesi dinamik; test 2'de bos dondu (TypeError) -> secilemezse varsayilan kalir (CPU'da zaten OIDN)
+    for attr, val in (("denoiser", "OPENIMAGEDENOISE"), ("denoising_prefilter", "FAST")):
+        try:
+            setattr(cy, attr, val)
+        except (TypeError, AttributeError) as e:
+            print(f"UYARI {attr}={val} secilemedi: {e}", flush=True)
+    print(f"DENOISER {getattr(cy, 'denoiser', '?')} prefilter {getattr(cy, 'denoising_prefilter', '?')}", flush=True)
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 3, 1, 2
     cy.transmission_bounces = cy.volume_bounces = cy.transparent_max_bounces = 2
     cy.caustics_reflective = cy.caustics_refractive = False

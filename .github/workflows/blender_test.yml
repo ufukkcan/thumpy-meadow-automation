@@ -47,7 +47,8 @@ jobs:
           D=out/${{ matrix.tag }}
           mkdir -p "$D"
           set -o pipefail
-          ARGS="-b -P blender_proto.py -- --engine ${{ matrix.engine }} --out $D --frames 72 --budget 2700"
+          # --python-exit-code: betik hatasinda Blender 0 dondurup isi yesil gostermesin (test 2 dersi)
+          ARGS="-b --python-exit-code 1 -P blender_proto.py -- --engine ${{ matrix.engine }} --out $D --frames 72 --budget 2700"
           ARGS="$ARGS --res ${{ matrix.res }} --samples ${{ matrix.samples }}"
           if [ "${{ matrix.engine }}" = "eevee" ]; then
             xvfb-run -a -s "-screen 0 1920x1080x24" blender $ARGS 2>&1 | tee "$D/log.txt"
@@ -77,7 +78,7 @@ jobs:
             echo "::notice title=${{ matrix.tag }} sure::$(tr -d '\n' < "$D/timing.json")"
           fi
           if [ -f "$D/log.txt" ]; then
-            grep -E 'KARE|OZET|Error|error|EEVEE|GPU|OpenGL' "$D/log.txt" | tail -n 80 > "$S/log_ozet.txt" || true
+            grep -E 'KARE|OZET|DENOISER|UYARI|Error|error|EEVEE|GPU|OpenGL' "$D/log.txt" | tail -n 80 > "$S/log_ozet.txt" || true
           fi
       - name: Sonuclari dala yaz
         if: always()
