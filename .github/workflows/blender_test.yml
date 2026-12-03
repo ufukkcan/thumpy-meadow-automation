@@ -1,0 +1,84 @@
+name: H17 Blender 3B fizibilite (yukleme YOK)
+
+# Yalnizca h17-blender dalina push ile ya da elle calisir. YouTube/Telegram'a dokunmaz, secret kullanmaz.
+# Sonuclar (kucuk JPG kareler, 3 sn klip, sure olcumu) ayni dala sonuc/<motor>/ altina yazilir.
+on:
+  push:
+    branches: [h17-blender]
+    paths: ["blender_proto.py", ".github/workflows/blender_test.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [cycles, eevee]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender kur (resmi 4.2 LTS; indirilemezse Ubuntu paketi)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 \
+            libxkbcommon0 libsm6 libice6 libgl1-mesa-dri
+          URL=https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          if curl -fsSL "$URL" -o /tmp/blender.tar.xz; then
+            sudo mkdir -p /opt/blender
+            sudo tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+            echo "/opt/blender" >> "$GITHUB_PATH"
+          else
+            echo "::warning::Resmi Blender indirilemedi, Ubuntu paketi kuruluyor"
+            sudo apt-get install -y -qq blender
+          fi
+      - name: Surum
+        run: blender --version | head -n 1
+      - name: Render (${{ matrix.engine }})
+        run: |
+          D=out/${{ matrix.engine }}
+          mkdir -p "$D"
+          set -o pipefail
+          ARGS="-b -P blender_proto.py -- --engine ${{ matrix.engine }} --out $D --frames 72 --budget 2700"
+          if [ "${{ matrix.engine }}" = "eevee" ]; then
+            xvfb-run -a -s "-screen 0 1920x1080x24" blender $ARGS 2>&1 | tee "$D/log.txt"
+          else
+            blender $ARGS 2>&1 | tee "$D/log.txt"
+          fi || {
+            msg=$(tail -n 30 "$D/log.txt" | sed -E 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=${{ matrix.engine }} render hatasi::${msg}"
+            exit 1
+          }
+      - name: Klip + kareler + ozet
+        if: always()
+        run: |
+          D=out/${{ matrix.engine }}
+          S=sonuc/${{ matrix.engine }}
+          mkdir -p "$S"
+          if ls "$D"/f_*.png >/dev/null 2>&1; then
+            ffmpeg -y -loglevel error -framerate 24 -i "$D/f_%04d.png" -c:v libx264 -pix_fmt yuv420p -crf 20 "$S/klip.mp4"
+            for f in 0001 0024 0048 0072; do
+              if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -q:v 3 "$S/kare_$f.jpg"; fi
+            done
+          fi
+          if [ -f "$D/timing.json" ]; then
+            cp "$D/timing.json" "$S/"
+            echo "::notice title=${{ matrix.engine }} sure::$(tr -d '\n' < "$D/timing.json")"
+          fi
+          if [ -f "$D/log.txt" ]; then
+            grep -E 'KARE|OZET|Error|error|EEVEE|GPU|OpenGL' "$D/log.txt" | tail -n 80 > "$S/log_ozet.txt" || true
+          fi
+      - name: Sonuclari dala yaz
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sonuc/${{ matrix.engine }} || exit 0
+          git commit -q -m "H17 blender sonuc: ${{ matrix.engine }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin h17-blender && git push -q origin HEAD:h17-blender && break
+            sleep 7
+          done
