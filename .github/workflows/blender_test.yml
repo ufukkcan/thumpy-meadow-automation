@@ -1,7 +1,8 @@
 name: H17 Blender 3B fizibilite (yukleme YOK)
 
 # Yalnizca h17-blender dalina push ile ya da elle calisir. YouTube/Telegram'a dokunmaz, secret kullanmaz.
-# Sonuclar (kucuk JPG kareler, 3 sn klip, sure olcumu) ayni dala sonuc/<motor>/ altina yazilir.
+# Sonuclar (kucuk JPG kareler, 3 sn klip, sure olcumu) ayni dala sonuc/<etiket>/ altina yazilir.
+# Test 1 (80f55ed): Cycles/Eevee 1080p 48 ornek -> ~85-89 sn/kare. Test 2: Cycles 720p 16 ornek + hiz ayarlari.
 on:
   push:
     branches: [h17-blender]
@@ -18,7 +19,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [cycles, eevee]
+        include:
+          - tag: cycles720
+            engine: cycles
+            res: 720
+            samples: 16
     steps:
       - uses: actions/checkout@v4
       - name: Blender kur (resmi 4.2 LTS; indirilemezse Ubuntu paketi)
@@ -37,36 +42,39 @@ jobs:
           fi
       - name: Surum
         run: blender --version | head -n 1
-      - name: Render (${{ matrix.engine }})
+      - name: Render (${{ matrix.tag }})
         run: |
-          D=out/${{ matrix.engine }}
+          D=out/${{ matrix.tag }}
           mkdir -p "$D"
           set -o pipefail
           ARGS="-b -P blender_proto.py -- --engine ${{ matrix.engine }} --out $D --frames 72 --budget 2700"
+          ARGS="$ARGS --res ${{ matrix.res }} --samples ${{ matrix.samples }}"
           if [ "${{ matrix.engine }}" = "eevee" ]; then
             xvfb-run -a -s "-screen 0 1920x1080x24" blender $ARGS 2>&1 | tee "$D/log.txt"
           else
             blender $ARGS 2>&1 | tee "$D/log.txt"
           fi || {
             msg=$(tail -n 30 "$D/log.txt" | sed -E 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
-            echo "::error title=${{ matrix.engine }} render hatasi::${msg}"
+            echo "::error title=${{ matrix.tag }} render hatasi::${msg}"
             exit 1
           }
-      - name: Klip + kareler + ozet
+      - name: Klip + kareler + ozet (1080p'ye buyutulur)
         if: always()
         run: |
-          D=out/${{ matrix.engine }}
-          S=sonuc/${{ matrix.engine }}
+          D=out/${{ matrix.tag }}
+          S=sonuc/${{ matrix.tag }}
           mkdir -p "$S"
+          UP="scale=1920:1080:flags=lanczos"
           if ls "$D"/f_*.png >/dev/null 2>&1; then
-            ffmpeg -y -loglevel error -framerate 24 -i "$D/f_%04d.png" -c:v libx264 -pix_fmt yuv420p -crf 20 "$S/klip.mp4"
+            ffmpeg -y -loglevel error -framerate 24 -i "$D/f_%04d.png" -vf "$UP" -c:v libx264 -pix_fmt yuv420p \
+              -crf 20 "$S/klip.mp4"
             for f in 0001 0024 0048 0072; do
-              if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -q:v 3 "$S/kare_$f.jpg"; fi
+              if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -vf "$UP" -q:v 3 "$S/kare_$f.jpg"; fi
             done
           fi
           if [ -f "$D/timing.json" ]; then
             cp "$D/timing.json" "$S/"
-            echo "::notice title=${{ matrix.engine }} sure::$(tr -d '\n' < "$D/timing.json")"
+            echo "::notice title=${{ matrix.tag }} sure::$(tr -d '\n' < "$D/timing.json")"
           fi
           if [ -f "$D/log.txt" ]; then
             grep -E 'KARE|OZET|Error|error|EEVEE|GPU|OpenGL' "$D/log.txt" | tail -n 80 > "$S/log_ozet.txt" || true
@@ -76,8 +84,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sonuc/${{ matrix.engine }} || exit 0
-          git commit -q -m "H17 blender sonuc: ${{ matrix.engine }}" || exit 0
+          git add sonuc/${{ matrix.tag }} || exit 0
+          git commit -q -m "H17 blender sonuc: ${{ matrix.tag }}" || exit 0
           for i in 1 2 3 4 5; do
             git pull -q --rebase origin h17-blender && git push -q origin HEAD:h17-blender && break
             sleep 7

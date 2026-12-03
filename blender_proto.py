@@ -27,6 +27,8 @@ ENGINE = arg("--engine", "cycles")
 OUT = os.path.abspath(arg("--out", "out/" + ENGINE))
 FRAMES = int(arg("--frames", "72"))
 BUDGET = float(arg("--budget", "2700"))          # sn: asilirsa durur, o ana kadarki kareler kalir
+RES = int(arg("--res", "1080"))                  # dikey cozunurluk (720 = hizli; sonra 1080'e buyutulur)
+SAMPLES = int(arg("--samples", "48"))
 os.makedirs(OUT, exist_ok=True)
 rnd = random.Random(7)
 
@@ -44,7 +46,7 @@ def lin(hexstr):
 # ---------------- sahne ----------------
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-scene.render.resolution_x, scene.render.resolution_y = 1920, 1080
+scene.render.resolution_x, scene.render.resolution_y = RES * 16 // 9, RES
 scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start, scene.frame_end = 1, FRAMES
@@ -109,10 +111,10 @@ def cyclorama():
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     els = ramp.color_ramp.elements
-    els[0].position, els[0].color = 0.0, lin("#FFC6EE")
-    els[1].position, els[1].color = 0.42, lin("#8A4DFF")
+    els[0].position, els[0].color = 0.0, lin("#FF9FE0")      # test 1'de acik ton + guclu isik beyaza patladi
+    els[1].position, els[1].color = 0.42, lin("#7A3CFF")
     mid = els.new(0.12)
-    mid.color = lin("#F27AD9")
+    mid.color = lin("#E85BD0")
     nt.links.new(tc.outputs["Generated"], sep.inputs[0])
     nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
@@ -220,13 +222,13 @@ def area(name, loc, energy, size):
     c.track_axis, c.up_axis = "TRACK_NEGATIVE_Z", "UP_Y"
 
 
-area("ana", (4.0, -4.5, 6.5), 1600, 5.0)
-area("dolgu", (-5.5, -3.5, 3.5), 550, 6.0)
-area("kenar", (0.0, 4.0, 6.0), 700, 4.0)
+area("ana", (4.0, -4.5, 6.5), 950, 5.0)
+area("dolgu", (-5.5, -3.5, 3.5), 380, 6.0)
+area("kenar", (0.0, 4.0, 6.0), 380, 4.0)
 world = bpy.data.worlds.new("dunya")
 world.use_nodes = True
 world.node_tree.nodes["Background"].inputs["Color"].default_value = lin("#B98CF0")
-world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.35
+world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.25
 scene.world = world
 
 # ---------------- motor ----------------
@@ -234,14 +236,18 @@ if ENGINE == "cycles":
     scene.render.engine = "CYCLES"
     cy = scene.cycles
     cy.device = "CPU"
-    cy.samples = 48
+    cy.samples = SAMPLES
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.03
+    cy.adaptive_threshold = 0.05
     cy.use_denoising = True
     if hasattr(cy, "denoiser"):
         cy.denoiser = "OPENIMAGEDENOISE"
-    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 4, 2, 2
+    if hasattr(cy, "denoising_prefilter"):
+        cy.denoising_prefilter = "FAST"
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 3, 1, 2
+    cy.transmission_bounces = cy.volume_bounces = cy.transparent_max_bounces = 2
     cy.caustics_reflective = cy.caustics_refractive = False
+    scene.render.use_persistent_data = True             # kareler arasi BVH/sahne yeniden yuklenmesin
 else:
     engines = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
@@ -267,6 +273,8 @@ for f in range(1, FRAMES + 1):
 mean = sum(times) / len(times)
 info = {
     "engine": scene.render.engine,
+    "cozunurluk": f"{scene.render.resolution_x}x{scene.render.resolution_y}",
+    "ornek": SAMPLES,
     "blender": bpy.app.version_string,
     "cpu": os.cpu_count(),
     "kare": len(times),
