@@ -1,0 +1,12 @@
+{
+ "engine": "CYCLES",
+ "blender": "4.2.3 LTS",
+ "cpu": 4,
+ "kare": 32,
+ "ilk_kare_sn": 85.11,
+ "ort_kare_sn": 84.66,
+ "en_uzun_sn": 86.93,
+ "toplam_dk": 45.2,
+ "acilis_15sn_tahmin_dk": 508.0,
+ "bolum_10dk_tahmin_sa": 338.7
+}
