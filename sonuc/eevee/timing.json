@@ -1,0 +1,12 @@
+{
+ "engine": "BLENDER_EEVEE_NEXT",
+ "blender": "4.2.3 LTS",
+ "cpu": 4,
+ "kare": 31,
+ "ilk_kare_sn": 106.16,
+ "ort_kare_sn": 89.16,
+ "en_uzun_sn": 106.16,
+ "toplam_dk": 46.3,
+ "acilis_15sn_tahmin_dk": 538.2,
+ "bolum_10dk_tahmin_sa": 358.8
+}
