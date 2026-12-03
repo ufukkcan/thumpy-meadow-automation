@@ -1,0 +1,14 @@
+{
+ "engine": "CYCLES",
+ "cozunurluk": "1280x720",
+ "ornek": 16,
+ "blender": "4.2.3 LTS",
+ "cpu": 4,
+ "kare": 72,
+ "ilk_kare_sn": 23.14,
+ "ort_kare_sn": 22.71,
+ "en_uzun_sn": 24.07,
+ "toplam_dk": 27.3,
+ "acilis_15sn_tahmin_dk": 136.3,
+ "bolum_10dk_tahmin_sa": 90.9
+}
