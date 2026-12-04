@@ -63,14 +63,14 @@ jobs:
           fi
           if [ -f "$D/meta.json" ]; then
             cp "$D/meta.json" "$S/"
-            # ilk 2 carpismanin karesi: olay zamani goruntuyle ortusuyor mu (gozle kontrol)
-            for f in $(python3 -c "import json;e=json.load(open('$D/meta.json'))['events'];print(' '.join('%04d'%x['frame'] for x in e[:2]))"); do
+            # ilk carpismanin onceki / kendisi / sonraki karesi: olay zamani goruntuyle ortusuyor mu (gozle kontrol)
+            for f in $(python3 -c "import json;e=json.load(open('$D/meta.json'))['events'];f=e[0]['frame'] if e else 0;print(' '.join('%04d'%x for x in (f-1,f,f+1) if x>0))"); do
               if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -q:v 3 "$S/carpisma_$f.jpg"; fi
             done
-            echo "::notice title=k1 tohum ${{ matrix.seed }}::$(python3 -c "import json;m=json.load(open('$D/meta.json'));print(m['render'], 'olay', len(m['events']))")"
+            echo "::notice title=k1 tohum ${{ matrix.seed }}::$(python3 -c "import json;m=json.load(open('$D/meta.json'));print(m['render'], 'olay', len(m['events']), 'doluluk', (m.get('fill') or {}).get('final_inside_ratio'))")"
           fi
           if [ -f "$D/log.txt" ]; then
-            grep -E 'PARAM|CARPISMA|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
+            grep -E 'PARAM|CARPISMA|DOLULUK|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
           fi
       - name: Sonuclari dala yaz
         if: always()

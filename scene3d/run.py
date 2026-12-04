@@ -49,6 +49,17 @@ tracks = core.simulate(sc, objs, FRAMES)
 hits = events.impacts(tracks, FPS)
 print(f"CARPISMA {len(hits)} ilk {hits[0]['t'] if hits else '-'} sn", flush=True)
 
+# teshis: 6 karede bir konum + (tur destekliyorsa) kap doluluk orani
+STEP = 6
+samples = list(range(0, FRAMES, STEP)) + ([FRAMES - 1] if (FRAMES - 1) % STEP else [])
+track_sample = {k: [[round(c, 3) for c in v[i]] for i in samples] for k, v in tracks.items()}
+fill = None
+if hasattr(kind_mod, "inside"):
+    curve = [(round(i / FPS, 2), round(sum(kind_mod.inside(v[i]) for v in tracks.values()) / len(tracks), 3))
+             for i in samples]
+    fill = {"final_inside_ratio": curve[-1][1], "curve": curve}
+    print(f"DOLULUK son {curve[-1][1]:.0%} egri {curve}", flush=True)
+
 times = core.render(sc, OUT, FRAMES, BUDGET)
 n = len(times)
 meta = {
@@ -60,6 +71,8 @@ meta = {
     "resolution": f"{sc.render.resolution_x}x{sc.render.resolution_y}",
     "samples": SAMPLES,
     "events": hits,
+    "fill": fill,
+    "track_sample": {"frames": [i + 1 for i in samples], "pos": track_sample},
     "render": {
         "blender": bpy.app.version_string,
         "cpu": os.cpu_count(),

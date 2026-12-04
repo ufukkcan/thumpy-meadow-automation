@@ -62,14 +62,17 @@ def smooth(obj):
         p.use_smooth = True
 
 
-def rigid(obj, kind, shape, bounce=0.35, friction=0.6):
+def rigid(obj, kind, shape, bounce=0.35, friction=0.6, damp=None):
     bpy.context.view_layer.objects.active = obj
     obj.select_set(True)
     with bpy.context.temp_override(object=obj, active_object=obj, selected_objects=[obj]):
         bpy.ops.rigidbody.object_add(type=kind)
-    obj.rigid_body.collision_shape = shape
-    obj.rigid_body.restitution = bounce
-    obj.rigid_body.friction = friction
+    rb = obj.rigid_body
+    rb.collision_shape = shape
+    rb.restitution = bounce
+    rb.friction = friction
+    if damp:                                            # (dogrusal, acisal) sonumleme: yigin icinde firlamayi azaltir
+        rb.linear_damping, rb.angular_damping = damp
     obj.select_set(False)
 
 
@@ -77,8 +80,8 @@ def physics(sc, frames, gravity=7.0):
     rbw = sc.rigidbody_world
     rbw.point_cache.frame_start, rbw.point_cache.frame_end = 1, frames
     if hasattr(rbw, "substeps_per_frame"):
-        rbw.substeps_per_frame = 10
-    rbw.solver_iterations = 20
+        rbw.substeps_per_frame = 20                     # K1: 10 -> 20 (ince duvardan gecmeye karsi)
+    rbw.solver_iterations = 30
     sc.gravity = (0.0, 0.0, -gravity)
 
 

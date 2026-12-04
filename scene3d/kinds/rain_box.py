@@ -7,7 +7,13 @@ import bpy
 from scene3d import core
 from scene3d.palette import COLORS
 
-IW, ID, IH, TH = 2.6, 1.7, 1.05, 0.14          # kap ic olculeri + duvar kalinligi (m)
+IW, ID, IH, TH = 2.6, 1.7, 1.05, 0.22          # kap ic olculeri + duvar kalinligi (m); K1: 0.14 -> 0.22
+TOY_BOUNCE, TOY_FRICTION, TOY_DAMP = 0.2, 0.7, (0.15, 0.3)   # K1 testinde 0.45/0.5 -> oyuncaklar kaptan tasiyordu
+
+
+def inside(p):
+    """Nesne merkezi kabin icinde mi (doluluk olcusu; run.py meta'ya yazar)."""
+    return abs(p[0]) < IW / 2 and abs(p[1]) < ID / 2 and TH * 0.5 < p[2] < IH + TH + 0.15
 
 
 def _box(sc, hexcol):
@@ -69,7 +75,7 @@ def build(sc, params):
     for i in range(params["count"]):
         shape = params["shapes"][i % len(params["shapes"])]
         color = params["toy_colors"][(i // len(params["shapes"])) % len(params["toy_colors"])]
-        loc = (rnd.uniform(-1.0, 1.0), rnd.uniform(-0.55, 0.55), 2.6 + i * 0.45)   # inis ~0,9-2,3 sn'ye yayilir
+        loc = (rnd.uniform(-0.85, 0.85), rnd.uniform(-0.42, 0.42), 2.6 + i * 0.45)  # inis ~0,9-2,3 sn'ye yayilir
         col_shape, smooth = _toy(shape, loc)
         o = bpy.context.active_object
         o.name = f"{color}_{shape}_{i:02d}"
@@ -77,7 +83,7 @@ def build(sc, params):
         o.data.materials.append(mats[color])
         if smooth:
             core.smooth(o)
-        core.rigid(o, "ACTIVE", col_shape, bounce=0.45, friction=0.5)
+        core.rigid(o, "ACTIVE", col_shape, bounce=TOY_BOUNCE, friction=TOY_FRICTION, damp=TOY_DAMP)
         objs.append(o)
         counts[f"{color}_{shape}"] = counts.get(f"{color}_{shape}", 0) + 1
     return objs, {"toy_counts": counts}
