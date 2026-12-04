@@ -1,7 +1,9 @@
 """Tur: renk siralama. Yan yana 3 gozlu renkli kap; oyuncaklar sirayla duser, her biri KENDI rengindeki kaba girer.
 Kavram: renk eslestirme + sayma. Inis anlari onceden hesaplanir (muzik vurusuna hizalanabilir).
-Birakma: oyuncak kadraj ustunde sabit yukseklikte HAREKETSIZ bekler (kinematik), T_i - dusus_suresi aninda
-serbest kalir -> her inis ayni hizda (~7,5 m/sn). (T'ye gore yukseklik secmek uzun klipte 170 m'den dusus demekti.)"""
+Birakma: her oyuncak kendi kabinin ustunde, kadraj disinda SABIT bir noktada HIC KIPIRDAMADAN bekler (kinematik),
+T_i - dusus_suresi aninda serbest kalir. Bekleme noktalari: kap basi 2 sutun x 2 kat, oyuncak capindan genis aralik.
+Gecmis: (1) T'ye gore yukseklik -> uzun klipte 170 m. (2) ust uste bekleme -> 9,9 m/sn. (3) uzak park + isinlanma ->
+isinlanma hizi miras kaldi, oyuncaklar yuzlerce m/sn ile firladi (run 47298739383, lessons A17)."""
 import random
 
 from scene3d import core
@@ -11,25 +13,25 @@ IW, ID, IH, TH = 1.8, 1.4, 0.85, 0.2           # kap ic olculeri (m)
 SPACING = 2.7                                   # kap merkezleri arasi (dis genislik 2,2 + 0,5 bosluk)
 CAM_SCALE = 1.35                                # 3 kap kadraja sigsin
 LAND_H = TH + 0.35                              # inis yuksekligi (oyuncak merkezi, yaklasik)
-FIRST_LAND = 0.6                                # ilk inis (sn)
-DROP_H = 3.8                                    # birakma yuksekligi - inis (m): kadraj ustu
-PARK = (0.0, 40.0, 30.0)                        # bekleme yeri: kadraj disi, uzak (kinematik, kimseye carpmaz)
-# kamera secimi variants.sort_boxes'ta: crane_down yok (yukaridan bakar -> birakma noktasi gorunur)
+FIRST_LAND = 1.2                                # ilk inis (sn): en dusuk bekleme katindan dusus suresinden buyuk
+DROP_H = 3.8                                    # alt bekleme kati - inis (m): kadraj ustu
+LEVEL = 0.8                                     # ust kat farki (m)
+SPOTS = ((-0.45, 0.0), (0.45, 0.0))             # kap merkezine gore bekleme sutunlari (0,9 m > halka capi 0,76)
+# kamera secimi variants.sort_boxes'ta: crane_down yok (yukaridan bakar -> bekleme noktalari gorunur)
 
 
 def release_plan(order, times, g, fps=24):
-    """Her oyuncak icin birakma z'si ve karesi (bpy'siz; yerelde test edilir).
-    Erken inenler (T < DROP_H dusus suresi): t=0'da havada, z = LAND_H + g*T^2/2, birakma yok.
-    Digerleri: PARK'ta bekler, birakma karesinden bir once DROP_H'ye isinlanir -> hepsi ayni hizla iner.
-    (Ust uste beklemek ust siradakileri daha yuksekten dusuruyordu: 9,9 m/sn, yerel testte yakalandi.)"""
+    """Her oyuncak icin bekleme noktasi (dx, dy, z) ve birakma karesi (bpy'siz; yerelde test edilir).
+    Kabin k. oyuncagi: sutun k%2, kat k//2. Ayni sutunda alt kattaki her zaman once birakilir (T sirali)."""
+    seen = {}
     out = []
-    for T in times:
-        h_free = 0.5 * g * T * T                # t=0'dan serbest dusse T aninda inecegi yukseklik
-        rel_frame = int(round((T - (2 * DROP_H / g) ** 0.5) * fps)) + 1 if h_free > DROP_H else 1
-        if rel_frame <= 1:
-            out.append({"z": LAND_H + min(h_free, DROP_H), "release_frame": None})
-        else:
-            out.append({"z": LAND_H + DROP_H, "release_frame": rel_frame})
+    for c, T in zip(order, times):
+        k = seen.get(c, 0)
+        seen[c] = k + 1
+        dx, dy = SPOTS[k % len(SPOTS)]
+        h = DROP_H + LEVEL * (k // len(SPOTS))
+        rel = int(round((T - (2 * h / g) ** 0.5) * fps)) + 1
+        out.append({"dx": dx, "dy": dy, "z": LAND_H + h, "release_frame": max(2, rel), "late": rel < 2})
     return out
 
 
@@ -95,25 +97,15 @@ def build(sc, params):
     objs, plan = [], []
     for i, (c, T, r) in enumerate(zip(order, times, rel)):
         shape = params["shapes"][i % len(params["shapes"])]
-        loc = (xs[c] + rnd.uniform(-0.35, 0.35), rnd.uniform(-0.25, 0.25), r["z"])
+        loc = (xs[c] + r["dx"] + rnd.uniform(-0.05, 0.05), r["dy"] + rnd.uniform(-0.05, 0.05), r["z"])
         rot = (rnd.uniform(0, 6.28), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28))
         o = core.toy(shape, loc, f"{c}_{shape}_{i:02d}", mats[c], rot)
-        rf = r["release_frame"]
-        if rf:                                  # PARK'ta bekle -> rf-1'de birakma noktasi -> rf'de dinamik
-            o.rigid_body.kinematic = True
-            o.keyframe_insert("rigid_body.kinematic", frame=1)
-            o.keyframe_insert("rigid_body.kinematic", frame=rf - 1)
-            o.rigid_body.kinematic = False
-            o.keyframe_insert("rigid_body.kinematic", frame=rf)
-            if rf >= 3:
-                o.location = (PARK[0] + i * 1.5, PARK[1], PARK[2])
-                o.keyframe_insert("location", frame=1)
-                o.keyframe_insert("location", frame=rf - 2)
-            o.location = loc
-            o.keyframe_insert("location", frame=rf - 1)
-            for fc in o.animation_data.action.fcurves:   # isinlanma: ara degerleme yok (kayma = hiz aktarimi)
-                for kp in fc.keyframe_points:
-                    kp.interpolation = "CONSTANT"
+        rf = r["release_frame"]                 # rf-1'e kadar kinematik (konum sabit, hiz 0), rf'de dinamik
+        o.rigid_body.kinematic = True
+        o.keyframe_insert("rigid_body.kinematic", frame=1)
+        o.keyframe_insert("rigid_body.kinematic", frame=rf - 1)
+        o.rigid_body.kinematic = False
+        o.keyframe_insert("rigid_body.kinematic", frame=rf)
         objs.append(o)
-        plan.append({"obj": o.name, "box": c, "land_t": T, "release_frame": r["release_frame"]})
+        plan.append({"obj": o.name, "box": c, "land_t": T, "release_frame": rf, "late": r["late"]})
     return objs, {"drop_plan": plan, "box_x": xs}

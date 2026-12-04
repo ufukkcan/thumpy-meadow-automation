@@ -18,6 +18,8 @@ def impacts(tracks, fps, thresh=2.2, debounce=4, min_drop=0.5):
         for i in range(2, len(pts)):
             v0, v1 = vel[i - 1], vel[i]
             dv = math.sqrt(sum((v1[k] - v0[k]) ** 2 for k in range(3)))
+            if max(abs(c) for c in v0 + v1) > 40:     # fiziksel olmayan hiz (isinlanma vb.) -> carpisma degil
+                continue
             if dv > thresh and v0[2] < -min_drop and i - last >= debounce:
                 # donus noktasi pts[i-1] = kare i (kare 1 -> t=0)
                 out.append({"t": round((i - 1) / fps, 3), "frame": i, "obj": name, "strength": round(dv, 2)})
