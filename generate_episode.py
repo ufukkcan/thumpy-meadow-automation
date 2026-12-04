@@ -1007,11 +1007,13 @@ Dino kirmizi traktoruyla duraktan duraga gider; her hikaye = bir DURAK. Arkadasl
 """
 GUESS_ANIMALS = tuple(story_engine.SOUND)       # H16/K-27: gercek ses kaydi olan karakterler
 OUTDOOR = ("farm", "meadow", "pond", "snow", "forest")
-TRIP_TEST_IDEA = {"working_title": "Dino's Christmas Tractor", "format": "story",
-                  "theme": "Dino drives his little red tractor through the snowy countryside to bring Christmas "
-                           "gifts; at each stop a hidden friend in trouble makes its real animal sound, kids guess "
-                           "who it is, the tractor helps and the friend hops on.",
-                  "cast": ["chick", "puppy", "lamb", "duck"]}
+# 12-04: 2. yolculuk bolumu (dXMc ile ayni fikir tekrar edilmesin): Noel partisine arkadas toplama, inek + kedi yeni
+TRIP_TEST_IDEA = {"working_title": "Dino's Tractor Christmas Party", "format": "story",
+                  "theme": "Dino drives his little red tractor across the snowy farm to pick up friends for the big "
+                           "Christmas party under the tree; at each stop a hidden friend in trouble makes its real "
+                           "animal sound, kids guess who it is, the tractor helps and the friend hops on; at the end "
+                           "everyone arrives together at the party.",
+                  "cast": ["cow", "kitten", "puppy", "duck"]}
 
 
 def generate_trip_script(idea: dict) -> dict:

@@ -5,6 +5,9 @@ on:
     branches: [visual-proto]
   workflow_dispatch: {}
 
+permissions:
+  contents: write                     # inceleme dosyalari visual-proto dalina yazilir (video degil)
+
 jobs:
   show-test:
     runs-on: ubuntu-latest
@@ -53,7 +56,7 @@ jobs:
           # H8 uctan uca (todo 7h): gercek Claude fikir + senaryo + baslik olcumu + render, yukleme YOK
           SHOW_JSON: ""
           # H14: "trip" = traktor yolculugu deneme bolumu (gercek Claude senaryosu); "" = hikaye-sarki
-          EPISODE_TEST_FORMAT: ""
+          EPISODE_TEST_FORMAT: "trip"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -85,3 +88,29 @@ jobs:
             out/aciklama.txt
             out/rapor.txt
             out/log.txt
+      # Inceleme kopyasi (artifact kimlik istiyor): senaryo, rapor, aciklama, afisler, kareler (jpg) dala yazilir.
+      # Video ve ses bankasi YAZILMAZ.
+      - name: Inceleme dosyalarini dala yaz
+        if: always()
+        run: |
+          S=sonuc/show_${{ github.run_id }}
+          mkdir -p "$S"
+          for f in out/senaryo.txt out/senaryo.json out/rapor.txt out/aciklama.txt out/thumb_*.jpg; do
+            if [ -f "$f" ]; then cp "$f" "$S/"; fi
+          done
+          for f in out/thumb_onizleme.png out/short_*.png out/kare_*.png; do
+            if [ -f "$f" ]; then
+              ffmpeg -y -loglevel error -i "$f" -vf "scale='min(1280,iw)':-2" -q:v 4 "$S/$(basename "${f%.png}").jpg"
+            fi
+          done
+          if [ -f out/episode.mp4 ]; then
+            ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/episode.mp4 > "$S/video_olcu.txt"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$S"
+          git commit -q -m "show_test inceleme: run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin visual-proto && git push -q origin HEAD:visual-proto && break
+            sleep 7
+          done
