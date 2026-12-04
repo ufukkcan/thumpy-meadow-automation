@@ -45,6 +45,9 @@ objs, extra = kind_mod.build(sc, params)
 core.physics(sc, FRAMES, params.get("gravity", 7.0))
 core.cycles(sc, SAMPLES)
 
+rbw_objs = sc.rigidbody_world.collection.objects
+print("FIZIK dunya", len(rbw_objs), "pasif",
+      [(o.name, o.rigid_body.collision_shape) for o in rbw_objs if o.rigid_body.type == "PASSIVE"], flush=True)
 tracks = core.simulate(sc, objs, FRAMES)
 hits = events.impacts(tracks, FPS)
 print(f"CARPISMA {len(hits)} ilk {hits[0]['t'] if hits else '-'} sn", flush=True)
@@ -58,7 +61,9 @@ if hasattr(kind_mod, "inside"):
     curve = [(round(i / FPS, 2), round(sum(kind_mod.inside(v[i]) for v in tracks.values()) / len(tracks), 3))
              for i in samples]
     fill = {"final_inside_ratio": curve[-1][1], "curve": curve}
-    print(f"DOLULUK son {curve[-1][1]:.0%} egri {curve}", flush=True)
+    if hasattr(kind_mod, "leaked"):
+        fill["final_leaked"] = sum(kind_mod.leaked(v[-1]) for v in tracks.values())
+    print(f"DOLULUK son {curve[-1][1]:.0%} sizan {fill.get('final_leaked')} egri {curve}", flush=True)
 
 times = core.render(sc, OUT, FRAMES, BUDGET)
 n = len(times)

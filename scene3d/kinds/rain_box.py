@@ -2,7 +2,9 @@
 Parametreler variants.rain_box(seed)'den gelir (renkler, sekiller, sayi, kamera, yercekimi)."""
 import random
 
+import bmesh
 import bpy
+from mathutils import Matrix
 
 from scene3d import core
 from scene3d.palette import COLORS
@@ -12,27 +14,37 @@ TOY_BOUNCE, TOY_FRICTION, TOY_DAMP = 0.2, 0.7, (0.15, 0.3)   # K1 testinde 0.45/
 
 
 def inside(p):
-    """Nesne merkezi kabin icinde mi (doluluk olcusu; run.py meta'ya yazar)."""
-    return abs(p[0]) < IW / 2 and abs(p[1]) < ID / 2 and TH * 0.5 < p[2] < IH + TH + 0.15
+    """Nesne merkezi kabin icinde mi (doluluk olcusu; run.py meta'ya yazar).
+    Alt sinir taban ustu + 5 cm: yerdeki oyuncak (merkez <= 0,23 m) sayilmaz (duzeltme 1'de sayiliyordu)."""
+    return abs(p[0]) < IW / 2 and abs(p[1]) < ID / 2 and TH + 0.05 < p[2] < IH + TH + 0.15
+
+
+def leaked(p):
+    """Kap izdusumunde ama taban ustunde degil -> tabandan sizmis (teshis)."""
+    return abs(p[0]) < IW / 2 and abs(p[1]) < ID / 2 and p[2] <= TH + 0.05
 
 
 def _box(sc, hexcol):
+    """Kap: 5 levha TEK ag nesnesinde, carpisma MESH (fon zemini gibi; calistigi dogrulandi).
+    Eski hali (5 ayri kup + BOX sekli) hic carpismiyordu: oyuncaklar duvar ve tabandan geciyordu (K1 teshisi)."""
     mat = core.toy_material("kap", hexcol, rough=0.22, coat=0.6)
     walls = [((0, 0, TH / 2), (IW + 2 * TH, ID + 2 * TH, TH)),
              ((0, -(ID + TH) / 2, IH / 2 + TH / 2), (IW + 2 * TH, TH, IH)),
              ((0, (ID + TH) / 2, IH / 2 + TH / 2), (IW + 2 * TH, TH, IH)),
              ((-(IW + TH) / 2, 0, IH / 2 + TH / 2), (TH, ID, IH)),
              (((IW + TH) / 2, 0, IH / 2 + TH / 2), (TH, ID, IH))]
-    for i, (loc, dim) in enumerate(walls):
-        bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
-        w = bpy.context.active_object
-        w.name = f"kap_{i}"
-        w.scale = dim
-        bpy.ops.object.transform_apply(scale=True)
-        bev = w.modifiers.new("bevel", "BEVEL")
-        bev.width, bev.segments = 0.05, 3
-        w.data.materials.append(mat)
-        core.rigid(w, "PASSIVE", "BOX", bounce=0.3)
+    bm = bmesh.new()
+    for loc, dim in walls:
+        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation(loc) @ Matrix.Diagonal((*dim, 1.0)))
+    me = bpy.data.meshes.new("kap")
+    bm.to_mesh(me)
+    bm.free()
+    w = bpy.data.objects.new("kap", me)
+    sc.collection.objects.link(w)
+    bev = w.modifiers.new("bevel", "BEVEL")
+    bev.width, bev.segments = 0.05, 3
+    w.data.materials.append(mat)
+    core.rigid(w, "PASSIVE", "MESH", bounce=0.3)
     white = core.toy_material("goz_beyaz", "#FFFFFF", rough=0.3, coat=0.3)
     black = core.toy_material("goz_bebek", "#1E1430", rough=0.15, coat=0.8)
     fy = -(ID / 2 + TH) - 0.02

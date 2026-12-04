@@ -70,7 +70,7 @@ jobs:
             echo "::notice title=k1 tohum ${{ matrix.seed }}::$(python3 -c "import json;m=json.load(open('$D/meta.json'));print(m['render'], 'olay', len(m['events']), 'doluluk', (m.get('fill') or {}).get('final_inside_ratio'))")"
           fi
           if [ -f "$D/log.txt" ]; then
-            grep -E 'PARAM|CARPISMA|DOLULUK|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
+            grep -E 'PARAM|FIZIK|CARPISMA|DOLULUK|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
           fi
       - name: Sonuclari dala yaz
         if: always()
