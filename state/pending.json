@@ -1,35 +1,34 @@
 {
   "status": "choosing",
-  "batch": "0f6196ab",
+  "batch": "907d917a",
   "ideas": [
     {
-      "working_title": "Christmas Gift Rescue! Holiday Animals Song",
-      "summary": "Noel gecesi hediyeler kaybolur, bozulur ya da ulaşamaz olur; Dino ve arkadaşları her sorunu sevgiyle çözer.",
+      "working_title": "Jingle Bells Gift Hunt! Christmas Animals Song",
+      "summary": "Noel arifesinde hediyeler kaybolur, karlar yağar ve Dino ile arkadaşları her birini kurtararak büyük bir Noel kutlaması yapar.",
       "stories": [
-        "Kitten's Gift Gets Stuck! (ev içi oturma odası – Kitten'ın Noel hediyesi bacadan geçemez, içeri giremez)",
-        "Puppy Drops the Gifts! (karlı tepe – Puppy kızakla taşıdığı hediyeleri düşürür, her yere dağılır)",
-        "Chick Can't Tie the Ribbon! (ahır – Chick hediyeyi paketlemeye çalışır ama kurdelayı bağlayamaz)",
-        "Duck's Gift Falls in the Pond! (göl – Duck'ın Noel hediyesi buzlu göle düşer, kurtarılması gerekir)"
+        "Kitten's Gift Is Buried! (Mekan: snow/karlı tepe – Kitten'ın Noel hediyesi kar altında kaybolur)",
+        "The Christmas Tree Blows Away! (Mekan: farm/ahır önü – Fırtına Noel ağacını deviriр götürür)",
+        "Piglet Sits on the Sled! (Mekan: snow/karlı tepe – Piglet kızağa oturur ama kalkamaz, hediyeler dağılır)",
+        "Duck Drops the Star! (Mekan: home/ev içi – Duck Noel ağacının yıldızını düşürür, kırılacak)"
       ],
       "cast": [
         "kitten",
-        "puppy",
-        "chick",
+        "piglet",
         "duck"
       ],
       "format": "story"
     },
     {
-      "working_title": "Snowstorm Cookie Chaos! Winter Baking Song",
-      "summary": "Kış fırtınasında Noel kurabiyesi yapma planı allak bullak olur; Dino ve dostları mutfakta ve dışarıda komik krizleri çözerek kutlamayı kurtarır.",
+      "working_title": "Snowstorm Cookie Rescue! Winter Animals Song",
+      "summary": "Kar fırtınası sırasında kurabiyeler, kakao ve sıcak giysiler tehlikeye girer; Dino ve dostları birbirini ısıtıp kurtararak kışın tadını çıkarır.",
       "stories": [
-        "Piglet Eats All the Dough! (ev içi oturma odası – Piglet kurabiye hamurunu pişmeden yiyip bitirir)",
-        "The Cookie Tray Flies Away! (karlı tepe – Fırtına tepsideki kurabiyeleri uçurur, peşinden koşulur)",
-        "Lamb Can't Find the Cookie Cutter! (ahır – Lamb kurabiye kalıbını kaybetmiştir, ortalık karışır)",
-        "Chick Burns the Cocoa! (ev içi oturma odası – Chick sıcak kakaoyu kaynatıp döker, Noel kutlaması tehlikede)"
+        "Bunny's Cookies Freeze! (Mekan: snow/karlı tepe – Bunny'nin fırından çıkan kurabiyeleri dışarıda donar)",
+        "Lamb Drops the Cocoa! (Mekan: home/ev içi – Lamb sıcak kakaoyu taşırken düşürür, ortalık karışır)",
+        "Chick Can't Find Her Gloves! (Mekan: farm/ahır – Chick elleri üşüdüğü için şarkı söyleyemez, eldivenleri kayıp)",
+        "Cow Slips in the Snow! (Mekan: snow/karlı tepe – Cow fırtınada kayar, süt kovası devrilir)"
       ],
       "cast": [
-        "piglet",
+        "bunny",
         "lamb",
         "chick",
         "cow"
@@ -37,22 +36,22 @@
       "format": "story"
     },
     {
-      "working_title": "Frozen Farm Fix! Christmas Animals Song",
-      "summary": "Çiftlikte her şey donup bozulmuştur; Dino ekibi Noel sabahı hayvanları ısıtmak ve çiftliği onarmak için koşturmaktadır.",
+      "working_title": "Jingle Bells Sled Surprise! Christmas Morning Song",
+      "summary": "Noel sabahı kızak, hediye ve Noel ağacı etrafında birbirinden komik kazalar yaşanır ve Dino her seferinde sihirli sarılmasıyla günü kurtarır.",
       "stories": [
-        "The Barn Door Is Frozen Shut! (ahır – Soğukta ahır kapısı donar, hayvanlar içeri giremez)",
-        "Bunny's Carrot Soup Is Frozen! (ev içi oturma odası – Bunny'nin hazırladığı Noel çorbası donmuş taş gibidir)",
-        "Puppy's Sled Hits the Fence! (karlı tepe – Puppy hızlı giderken çifte çarpar, kızak parçalanır)",
-        "The Christmas Star Falls Off! (orman – Noel ağacının tepesindeki yıldız düşer, ağaca tekrar çıkmak gerekir)"
+        "Puppy Loses the Bell! (Mekan: snow/karlı tepe – Puppy koşarken Noel çanını yuvarlayıp kaybeder)",
+        "Piglet Eats the Snowman's Carrot! (Mekan: snow/karlı tepe – Piglet kardan adamın burnunu yer, kardan adam üzülür)",
+        "Duck's Sled Goes Too Fast! (Mekan: snow/karlı tepe – Duck kızaktan fırlar, hediye paketi ormana uçar)",
+        "Chick Is Scared of the Christmas Tree! (Mekan: home/ev içi – Chick Noel ağacının ışıkları yanınca korkar, ağlar)"
       ],
       "cast": [
-        "bunny",
         "puppy",
-        "lamb",
-        "cow"
+        "piglet",
+        "duck",
+        "chick"
       ],
       "format": "story"
     }
   ],
-  "trigger_date": "2026-11-29"
+  "trigger_date": "2026-12-04"
 }
