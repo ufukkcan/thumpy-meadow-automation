@@ -33,14 +33,15 @@ FPS = 24
 FRAMES = int(round(SECONDS * FPS))
 
 params = variants.pick(KIND, SEED)
+params["seconds"] = SECONDS                      # tur, inis zamanlarini klip suresine yayar
 print("PARAM", json.dumps(params), flush=True)
+kind_mod = importlib.import_module(f"scene3d.kinds.{KIND}")
 sc = core.reset(FRAMES, FPS, RES)
 bd = BACKDROPS[params["backdrop"]]
 core.backdrop(sc, bd)
 tgt = core.target(sc)
 core.lights(sc, tgt, bd[1])
-core.camera(sc, tgt, params["camera"], FRAMES)
-kind_mod = importlib.import_module(f"scene3d.kinds.{KIND}")
+core.camera(sc, tgt, params["camera"], FRAMES, scale=getattr(kind_mod, "CAM_SCALE", 1.0))
 objs, extra = kind_mod.build(sc, params)
 core.physics(sc, FRAMES, params.get("gravity", 7.0))
 core.cycles(sc, SAMPLES)
@@ -64,6 +65,9 @@ if hasattr(kind_mod, "inside"):
     if hasattr(kind_mod, "leaked"):
         fill["final_leaked"] = sum(kind_mod.leaked(v[-1]) for v in tracks.values())
     print(f"DOLULUK son {curve[-1][1]:.0%} sizan {fill.get('final_leaked')} egri {curve}", flush=True)
+kind_metrics = kind_mod.metrics(tracks, params) if hasattr(kind_mod, "metrics") else None
+if kind_metrics:
+    print("OLCU", json.dumps(kind_metrics), flush=True)
 
 times = core.render(sc, OUT, FRAMES, BUDGET)
 n = len(times)
@@ -77,6 +81,7 @@ meta = {
     "samples": SAMPLES,
     "events": hits,
     "fill": fill,
+    "metrics": kind_metrics,
     "track_sample": {"frames": [i + 1 for i in samples], "pos": track_sample},
     "render": {
         "blender": bpy.app.version_string,

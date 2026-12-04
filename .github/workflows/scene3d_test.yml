@@ -1,7 +1,7 @@
 name: H18 3B sahne cercevesi testi (yukleme YOK)
 
 # Yalnizca h17-blender dalina push (scene3d/ degisince) ya da elle. YouTube/Telegram'a dokunmaz, secret kullanmaz.
-# Her tohum icin 3 sn sessiz klip + meta.json (parametre, carpisma anlari, sure); sonuc/k1_<tohum>/ altina yazilir.
+# Her tur+tohum icin sessiz klip + meta.json (parametre, carpisma, olcu, sure); sonuc/k3_<tur>_<tohum>/ altina.
 on:
   push:
     branches: [h17-blender]
@@ -18,7 +18,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        kind: [sort_boxes]
         seed: [1, 2]
+        seconds: [6]
+        include:                    # gerileme: ortak parcalara tasinan rain_box ayni sonucu vermeli (K1: %100)
+          - kind: rain_box
+            seed: 1
+            seconds: 3
     steps:
       - uses: actions/checkout@v4
       - name: Blender kur (resmi 4.2 LTS; indirilemezse Ubuntu paketi)
@@ -35,29 +41,29 @@ jobs:
             echo "::warning::Resmi Blender indirilemedi, Ubuntu paketi kuruluyor"
             sudo apt-get install -y -qq blender
           fi
-      - name: Klip (rain_box, tohum ${{ matrix.seed }})
+      - name: Klip (${{ matrix.kind }}, tohum ${{ matrix.seed }})
         run: |
-          D=out/k1_${{ matrix.seed }}
+          D=out/k3_${{ matrix.kind }}_${{ matrix.seed }}
           mkdir -p "$D"
           set -o pipefail
-          blender -b --python-exit-code 1 -P scene3d/run.py -- --kind rain_box --seed ${{ matrix.seed }} \
-            --seconds 3 --out "$D" --budget 2700 2>&1 | tee "$D/log.txt" || {
+          blender -b --python-exit-code 1 -P scene3d/run.py -- --kind ${{ matrix.kind }} --seed ${{ matrix.seed }} \
+            --seconds ${{ matrix.seconds }} --out "$D" --budget 2700 2>&1 | tee "$D/log.txt" || {
             msg=$(tail -n 30 "$D/log.txt" | sed -E 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
-            echo "::error title=k1 tohum ${{ matrix.seed }} hatasi::${msg}"
+            echo "::error title=${{ matrix.kind }} tohum ${{ matrix.seed }} hatasi::${msg}"
             exit 1
           }
           test -f "$D/meta.json"
       - name: Klip + kareler + carpisma kareleri (1080p'ye buyutulur)
         if: always()
         run: |
-          D=out/k1_${{ matrix.seed }}
-          S=sonuc/k1_${{ matrix.seed }}
+          D=out/k3_${{ matrix.kind }}_${{ matrix.seed }}
+          S=sonuc/k3_${{ matrix.kind }}_${{ matrix.seed }}
           mkdir -p "$S"
           UP="scale=1920:1080:flags=lanczos"
           if ls "$D"/f_*.png >/dev/null 2>&1; then
             ffmpeg -y -loglevel error -framerate 24 -i "$D/f_%04d.png" -vf "$UP" -c:v libx264 -pix_fmt yuv420p \
               -crf 20 "$S/klip.mp4"
-            for f in 0001 0036 0072; do
+            for f in 0001 0048 0096 0144; do
               if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -vf "$UP" -q:v 3 "$S/kare_$f.jpg"; fi
             done
           fi
@@ -67,18 +73,18 @@ jobs:
             for f in $(python3 -c "import json;e=json.load(open('$D/meta.json'))['events'];f=e[0]['frame'] if e else 0;print(' '.join('%04d'%x for x in (f-1,f,f+1) if x>0))"); do
               if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -q:v 3 "$S/carpisma_$f.jpg"; fi
             done
-            echo "::notice title=k1 tohum ${{ matrix.seed }}::$(python3 -c "import json;m=json.load(open('$D/meta.json'));print(m['render'], 'olay', len(m['events']), 'doluluk', (m.get('fill') or {}).get('final_inside_ratio'))")"
+            echo "::notice title=${{ matrix.kind }} tohum ${{ matrix.seed }}::$(python3 -c "import json;m=json.load(open('$D/meta.json'));print(m['render'], 'olay', len(m['events']), 'doluluk', (m.get('fill') or {}).get('final_inside_ratio'), 'olcu', m.get('metrics'))")"
           fi
           if [ -f "$D/log.txt" ]; then
-            grep -E 'PARAM|FIZIK|CARPISMA|DOLULUK|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
+            grep -E 'PARAM|FIZIK|CARPISMA|DOLULUK|OLCU|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
           fi
       - name: Sonuclari dala yaz
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sonuc/k1_${{ matrix.seed }} || exit 0
-          git commit -q -m "H18 K1 sonuc: tohum ${{ matrix.seed }}" || exit 0
+          git add sonuc/k3_${{ matrix.kind }}_${{ matrix.seed }} || exit 0
+          git commit -q -m "H18 K3 sonuc: ${{ matrix.kind }} tohum ${{ matrix.seed }}" || exit 0
           for i in 1 2 3 4 5; do
             git pull -q --rebase origin h17-blender && git push -q origin HEAD:h17-blender && break
             sleep 7

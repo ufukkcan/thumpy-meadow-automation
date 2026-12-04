@@ -7,6 +7,7 @@ import time
 
 import bmesh
 import bpy
+from mathutils import Matrix
 
 from scene3d.palette import lin
 
@@ -120,6 +121,78 @@ def backdrop(sc, colors):
     return ob
 
 
+def open_box(sc, name, hexcol, center, iw, idp, ih, th, eye_scale=1.0):
+    """Gozlu acik kap: 5 levha TEK ag nesnesinde, carpisma MESH (K1: ayri kup + BOX hic carpismadi, lessons A16).
+    center: (x, y) taban merkezi; iw/idp/ih ic olculer, th duvar kalinligi (m)."""
+    cx, cy = center
+    walls = [((0, 0, th / 2), (iw + 2 * th, idp + 2 * th, th)),
+             ((0, -(idp + th) / 2, ih / 2 + th / 2), (iw + 2 * th, th, ih)),
+             ((0, (idp + th) / 2, ih / 2 + th / 2), (iw + 2 * th, th, ih)),
+             ((-(iw + th) / 2, 0, ih / 2 + th / 2), (th, idp, ih)),
+             (((iw + th) / 2, 0, ih / 2 + th / 2), (th, idp, ih))]
+    bm = bmesh.new()
+    for (x, y, z), dim in walls:
+        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((cx + x, cy + y, z)) @ Matrix.Diagonal((*dim, 1.0)))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    w = bpy.data.objects.new(name, me)
+    sc.collection.objects.link(w)
+    bev = w.modifiers.new("bevel", "BEVEL")
+    bev.width, bev.segments = 0.05, 3
+    w.data.materials.append(toy_material(name, hexcol, rough=0.22, coat=0.6))
+    rigid(w, "PASSIVE", "MESH", bounce=0.3)
+    # gozler (K1 kabinda: yaricap 0,2, x +-0,5, z = yuksekligin ~%49'u)
+    k = eye_scale
+    white = bpy.data.materials.get("goz_beyaz") or toy_material("goz_beyaz", "#FFFFFF", rough=0.3, coat=0.3)
+    black = bpy.data.materials.get("goz_bebek") or toy_material("goz_bebek", "#1E1430", rough=0.15, coat=0.8)
+    fy = cy - (idp / 2 + th) - 0.02
+    ez = 0.49 * (ih + th)
+    for sx in (-0.5 * k, 0.5 * k):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2 * k, location=(cx + sx, fy, ez), segments=32, ring_count=16)
+        e = bpy.context.active_object
+        e.scale = (1.0, 0.35, 1.25)
+        e.data.materials.append(white)
+        smooth(e)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1 * k, location=(cx + sx + 0.03 * k, fy - 0.06 * k, ez - 0.04 * k),
+                                             segments=24, ring_count=12)
+        p = bpy.context.active_object
+        p.scale = (1.0, 0.4, 1.3)
+        p.data.materials.append(black)
+        smooth(p)
+    return w
+
+
+TOY_BOUNCE, TOY_FRICTION, TOY_DAMP = 0.2, 0.7, (0.15, 0.3)   # K1: 0.45/0.5 ile kaptan tasiyordu
+
+
+def toy(shape, loc, name, mat, rot):
+    """Parlak oyuncak (top / halka / disk / kup) + aktif kati cisim."""
+    if shape == "ball":
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.23, location=loc, segments=32, ring_count=16)
+        col, sm = "SPHERE", True
+    elif shape == "ring":
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.27, minor_radius=0.11, location=loc, major_segments=40,
+                                         minor_segments=16)
+        col, sm = "CONVEX_HULL", True
+    elif shape == "disc":
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.24, depth=0.13, location=loc, vertices=40)
+        col, sm = "CYLINDER", True
+    else:
+        bpy.ops.mesh.primitive_cube_add(size=0.34, location=loc)
+        bev = bpy.context.active_object.modifiers.new("bevel", "BEVEL")
+        bev.width, bev.segments = 0.05, 3
+        col, sm = "BOX", False
+    o = bpy.context.active_object
+    o.name = name
+    o.rotation_euler = rot
+    o.data.materials.append(mat)
+    if sm:
+        smooth(o)
+    rigid(o, "ACTIVE", col, bounce=TOY_BOUNCE, friction=TOY_FRICTION, damp=TOY_DAMP)
+    return o
+
+
 def target(sc, loc=(0, 0, 0.9)):
     t = bpy.data.objects.new("hedef", None)
     t.location = loc
@@ -158,16 +231,18 @@ CAMS = {
 }
 
 
-def camera(sc, tgt, path, frames, lens=38):
+def camera(sc, tgt, path, frames, lens=38, scale=1.0):
+    """scale: hedefe uzaklik carpani (genis sahnede > 1; ornek: 3 kapli siralama)."""
     cam = bpy.data.objects.new("kamera", bpy.data.cameras.new("kamera"))
     cam.data.lens = lens
     sc.collection.objects.link(cam)
     sc.camera = cam
     _track(cam, tgt)
-    a, b = CAMS[path]
-    cam.location = a
+    t = tgt.location
+    a, b = ((t[k] + (p[k] - t[k]) * scale for k in range(3)) for p in CAMS[path])
+    cam.location = tuple(a)
     cam.keyframe_insert("location", frame=1)
-    cam.location = b
+    cam.location = tuple(b)
     cam.keyframe_insert("location", frame=frames)
     return cam
 

@@ -30,7 +30,26 @@ def rain_box(seed):
     }
 
 
-KINDS = {"rain_box": rain_box}
+def sort_boxes(seed):
+    """'Renk siralama': 3 kap rengi (fonla catismayan), 1-2 sekil, kap basi 3-5 oyuncak, dusus sirasi, kamera."""
+    rnd = random.Random(f"sort_boxes:{seed}")
+    backdrop = rnd.choice(sorted(palette.BACKDROPS))
+    usable = sorted(set(palette.COLORS) - palette.BACKDROP_CLASH[backdrop])
+    return {
+        "kind": "sort_boxes",
+        "seed": seed,
+        "backdrop": backdrop,
+        "box_colors": rnd.sample(usable, 3),
+        "shapes": rnd.sample(TOY_SHAPES, rnd.choice((1, 2))),
+        "per_box": rnd.randint(3, 5),
+        "order": rnd.choice(("round_robin", "runs", "shuffled")),
+        "camera": rnd.choice(("dolly_in", "orbit_left", "orbit_right")),   # crane_down: bekleyenler gorunur
+        "gravity": round(rnd.uniform(6.0, 8.0), 2),
+        "concepts": ["colors", "sorting", "counting"],
+    }
+
+
+KINDS = {"rain_box": rain_box, "sort_boxes": sort_boxes}
 
 
 def pick(kind, seed):
