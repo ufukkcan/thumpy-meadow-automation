@@ -163,16 +163,25 @@ def _client() -> Anthropic:
     return Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 
-def _ask(prompt: str, max_tokens: int) -> dict:
-    resp = _client().messages.create(model=MODEL, max_tokens=max_tokens,
-                                     messages=[{"role": "user", "content": prompt}])
-    text = "".join(b.text for b in resp.content if b.type == "text")
-    start = text.find("{")
-    if start == -1:
-        raise ValueError("Claude JSON dondurmedi:\n" + text[:500])
-    # ilk TAM JSON nesnesi; arkasina eklenen aciklama/ikinci nesne yok sayilir (lessons E17)
-    obj, _ = json.JSONDecoder().raw_decode(text[start:])
-    return obj
+def _ask(prompt: str, max_tokens: int, tries: int = 3) -> dict:
+    """Bozuk JSON'da (model ara sira sozdizimi hatasi yapiyor; run 47362378569) yeniden sorar, en fazla tries kez."""
+    for k in range(1, tries + 1):
+        resp = _client().messages.create(model=MODEL, max_tokens=max_tokens,
+                                         messages=[{"role": "user", "content": prompt}])
+        text = "".join(b.text for b in resp.content if b.type == "text")
+        start = text.find("{")
+        try:
+            if start == -1:
+                raise ValueError("Claude JSON dondurmedi:\n" + text[:500])
+            # ilk TAM JSON nesnesi; arkasina eklenen aciklama/ikinci nesne yok sayilir (lessons E17)
+            obj, _ = json.JSONDecoder().raw_decode(text[start:])
+            return obj
+        except ValueError as exc:                       # JSONDecodeError da ValueError
+            pos = getattr(exc, "pos", 0) or 0
+            print(f"UYARI Claude JSON bozuk (deneme {k}/{tries}, stop={resp.stop_reason}): {str(exc)[:200]} "
+                  f"| ...{text[start + max(0, pos - 80):start + pos + 40]!r}", flush=True)
+            if k == tries:
+                raise
 
 
 def _load_state() -> dict:
