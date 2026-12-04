@@ -39,9 +39,10 @@ kind_mod = importlib.import_module(f"scene3d.kinds.{KIND}")
 sc = core.reset(FRAMES, FPS, RES)
 bd = BACKDROPS[params["backdrop"]]
 core.backdrop(sc, bd)
-tgt = core.target(sc)
+tgt = core.target(sc, getattr(kind_mod, "TARGET", (0, 0, 0.9)))
 core.lights(sc, tgt, bd[1])
-core.camera(sc, tgt, params["camera"], FRAMES, scale=getattr(kind_mod, "CAM_SCALE", 1.0))
+core.camera(sc, tgt, params["camera"], FRAMES, scale=getattr(kind_mod, "CAM_SCALE", 1.0),
+            lift=getattr(kind_mod, "CAM_LIFT", 0.0))
 objs, extra = kind_mod.build(sc, params)
 core.physics(sc, FRAMES, params.get("gravity", 7.0))
 core.cycles(sc, SAMPLES)

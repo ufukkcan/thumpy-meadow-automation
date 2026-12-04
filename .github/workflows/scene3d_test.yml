@@ -20,7 +20,11 @@ jobs:
       matrix:
         kind: [sort_boxes]
         seed: [1, 2]
-        seconds: [6]                # rain_box gerilemesi b2e4e7c'de gecti (doluluk %100), tekrar calistirilmiyor
+        seconds: [6]
+        include:                    # kap tek parca kabuga gecti -> rain_box gerilemesi (doluluk, sizan)
+          - kind: rain_box
+            seed: 1
+            seconds: 3
     steps:
       - uses: actions/checkout@v4
       - name: Blender kur (resmi 4.2 LTS; indirilemezse Ubuntu paketi)
@@ -54,6 +58,7 @@ jobs:
         run: |
           D=out/k3_${{ matrix.kind }}_${{ matrix.seed }}
           S=sonuc/k3_${{ matrix.kind }}_${{ matrix.seed }}
+          rm -rf "$S"                 # onceki calistirmanin dosyalari karismasin
           mkdir -p "$S"
           UP="scale=1920:1080:flags=lanczos"
           if ls "$D"/f_*.png >/dev/null 2>&1; then

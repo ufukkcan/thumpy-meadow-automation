@@ -9,9 +9,12 @@ import random
 from scene3d import core
 from scene3d.palette import COLORS
 
-IW, ID, IH, TH = 1.8, 1.4, 0.85, 0.2           # kap ic olculeri (m)
+IW, ID, IH, TH = 1.8, 1.4, 0.45, 0.2           # kap ic olculeri (m). IH 0,85 -> 0,45: oyuncaklar kenardan gorunsun
 SPACING = 2.7                                   # kap merkezleri arasi (dis genislik 2,2 + 0,5 bosluk)
 CAM_SCALE = 1.35                                # 3 kap kadraja sigsin
+CAM_LIFT = 2.0                                  # dik bakis (30-34 derece): run 47321176579'da ~18 derece, ici gorunmuyordu
+TARGET = (0.0, 0.0, 0.5)                        # kamera hedefi alcak: kaplar ortada, bekleyenler kadraj ustunde kalir
+ABOVE_RIM = 0.5                                 # olcu: kap izdusumunde, kenarin bu kadar ustune kadar yigilan = icinde
 LAND_H = TH + 0.35                              # inis yuksekligi (oyuncak merkezi, yaklasik)
 FIRST_LAND = 1.2                                # ilk inis (sn): en dusuk bekleme katindan dusus suresinden buyuk
 DROP_H = 3.8                                    # alt bekleme kati - inis (m): kadraj ustu
@@ -68,7 +71,7 @@ def metrics(tracks, params):
 
     def which_box(p):
         for c, x in xs.items():
-            if abs(p[0] - x) < IW / 2 and abs(p[1]) < ID / 2 and TH + 0.05 < p[2] < IH + TH + 0.15:
+            if abs(p[0] - x) < IW / 2 and abs(p[1]) < ID / 2 and TH + 0.05 < p[2] < IH + TH + ABOVE_RIM:
                 return c
         return None
 

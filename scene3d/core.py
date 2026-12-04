@@ -7,7 +7,6 @@ import time
 
 import bmesh
 import bpy
-from mathutils import Matrix
 
 from scene3d.palette import lin
 
@@ -122,26 +121,35 @@ def backdrop(sc, colors):
 
 
 def open_box(sc, name, hexcol, center, iw, idp, ih, th, eye_scale=1.0):
-    """Gozlu acik kap: 5 levha TEK ag nesnesinde, carpisma MESH (K1: ayri kup + BOX hic carpismadi, lessons A16).
-    center: (x, y) taban merkezi; iw/idp/ih ic olculer, th duvar kalinligi (m)."""
+    """Gozlu acik kap: TEK PARCA kabuk (dis kutunun ust yuzu acik 5 yuzu + Solidify iceri + Bevel) -> kosede
+    birlesim cizgisi yok (K3: 5 ayri levha kosede ust uste binip cizgi veriyordu). Carpisma MESH + mesh_source FINAL
+    (kalinlik dahil; K1: ayri kup + BOX hic carpismadi, lessons A16).
+    center: (x, y) taban merkezi; iw/idp/ih ic olculer, th duvar kalinligi (m). Dis: iw+2th x idp+2th x ih+th."""
     cx, cy = center
-    walls = [((0, 0, th / 2), (iw + 2 * th, idp + 2 * th, th)),
-             ((0, -(idp + th) / 2, ih / 2 + th / 2), (iw + 2 * th, th, ih)),
-             ((0, (idp + th) / 2, ih / 2 + th / 2), (iw + 2 * th, th, ih)),
-             ((-(iw + th) / 2, 0, ih / 2 + th / 2), (th, idp, ih)),
-             (((iw + th) / 2, 0, ih / 2 + th / 2), (th, idp, ih))]
+    hx, hy, hz = iw / 2 + th, idp / 2 + th, ih + th
     bm = bmesh.new()
-    for (x, y, z), dim in walls:
-        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((cx + x, cy + y, z)) @ Matrix.Diagonal((*dim, 1.0)))
+    v = {(sx, sy, sz): bm.verts.new((cx + sx * hx, cy + sy * hy, sz * hz))
+         for sx in (-1, 1) for sy in (-1, 1) for sz in (0, 1)}
+    # yuz normalleri DISA bakar (sira saat yonunun tersi, disaridan bakinca); Solidify offset -1 -> kalinlik iceri
+    for quad in (((-1, -1, 0), (-1, 1, 0), (1, 1, 0), (1, -1, 0)),       # taban (-z)
+                 ((-1, -1, 0), (1, -1, 0), (1, -1, 1), (-1, -1, 1)),     # on (-y)
+                 ((1, 1, 0), (-1, 1, 0), (-1, 1, 1), (1, 1, 1)),         # arka (+y)
+                 ((-1, 1, 0), (-1, -1, 0), (-1, -1, 1), (-1, 1, 1)),     # sol (-x)
+                 ((1, -1, 0), (1, 1, 0), (1, 1, 1), (1, -1, 1))):        # sag (+x)
+        bm.faces.new([v[k] for k in quad])
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
     w = bpy.data.objects.new(name, me)
     sc.collection.objects.link(w)
+    sol = w.modifiers.new("kalinlik", "SOLIDIFY")
+    sol.thickness, sol.offset, sol.use_even_offset, sol.use_rim = th, -1.0, True, True
     bev = w.modifiers.new("bevel", "BEVEL")
     bev.width, bev.segments = 0.05, 3
+    bev.limit_method = "ANGLE"
     w.data.materials.append(toy_material(name, hexcol, rough=0.22, coat=0.6))
     rigid(w, "PASSIVE", "MESH", bounce=0.3)
+    w.rigid_body.mesh_source = "FINAL"                  # carpisma kalin kabuga gore (Solidify dahil)
     # gozler (K1 kabinda: yaricap 0,2, x +-0,5, z = yuksekligin ~%49'u)
     k = eye_scale
     white = bpy.data.materials.get("goz_beyaz") or toy_material("goz_beyaz", "#FFFFFF", rough=0.3, coat=0.3)
@@ -231,18 +239,22 @@ CAMS = {
 }
 
 
-def camera(sc, tgt, path, frames, lens=38, scale=1.0):
-    """scale: hedefe uzaklik carpani (genis sahnede > 1; ornek: 3 kapli siralama)."""
+def cam_points(t, path, scale=1.0, lift=0.0):
+    """(baslangic, bitis) kamera konumu (bpy'siz; yerelde test edilir). t: hedef (x, y, z).
+    scale: hedefe uzaklik carpani (genis sahne > 1). lift: ek yukseklik (m) -> daha dik bakis (kabin ici gorunur)."""
+    return tuple(tuple(t[k] + (p[k] - t[k]) * scale + (lift if k == 2 else 0.0) for k in range(3)) for p in CAMS[path])
+
+
+def camera(sc, tgt, path, frames, lens=38, scale=1.0, lift=0.0):
     cam = bpy.data.objects.new("kamera", bpy.data.cameras.new("kamera"))
     cam.data.lens = lens
     sc.collection.objects.link(cam)
     sc.camera = cam
     _track(cam, tgt)
-    t = tgt.location
-    a, b = ((t[k] + (p[k] - t[k]) * scale for k in range(3)) for p in CAMS[path])
-    cam.location = tuple(a)
+    a, b = cam_points(tuple(tgt.location), path, scale, lift)
+    cam.location = a
     cam.keyframe_insert("location", frame=1)
-    cam.location = tuple(b)
+    cam.location = b
     cam.keyframe_insert("location", frame=frames)
     return cam
 
