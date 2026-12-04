@@ -1,0 +1,85 @@
+name: H18 3B sahne cercevesi testi (yukleme YOK)
+
+# Yalnizca h17-blender dalina push (scene3d/ degisince) ya da elle. YouTube/Telegram'a dokunmaz, secret kullanmaz.
+# Her tohum icin 3 sn sessiz klip + meta.json (parametre, carpisma anlari, sure); sonuc/k1_<tohum>/ altina yazilir.
+on:
+  push:
+    branches: [h17-blender]
+    paths: ["scene3d/**", ".github/workflows/scene3d_test.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender kur (resmi 4.2 LTS; indirilemezse Ubuntu paketi)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 \
+            libxkbcommon0 libsm6 libice6
+          URL=https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          if curl -fsSL "$URL" -o /tmp/blender.tar.xz; then
+            sudo mkdir -p /opt/blender
+            sudo tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+            echo "/opt/blender" >> "$GITHUB_PATH"
+          else
+            echo "::warning::Resmi Blender indirilemedi, Ubuntu paketi kuruluyor"
+            sudo apt-get install -y -qq blender
+          fi
+      - name: Klip (rain_box, tohum ${{ matrix.seed }})
+        run: |
+          D=out/k1_${{ matrix.seed }}
+          mkdir -p "$D"
+          set -o pipefail
+          blender -b --python-exit-code 1 -P scene3d/run.py -- --kind rain_box --seed ${{ matrix.seed }} \
+            --seconds 3 --out "$D" --budget 2700 2>&1 | tee "$D/log.txt" || {
+            msg=$(tail -n 30 "$D/log.txt" | sed -E 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=k1 tohum ${{ matrix.seed }} hatasi::${msg}"
+            exit 1
+          }
+          test -f "$D/meta.json"
+      - name: Klip + kareler + carpisma kareleri (1080p'ye buyutulur)
+        if: always()
+        run: |
+          D=out/k1_${{ matrix.seed }}
+          S=sonuc/k1_${{ matrix.seed }}
+          mkdir -p "$S"
+          UP="scale=1920:1080:flags=lanczos"
+          if ls "$D"/f_*.png >/dev/null 2>&1; then
+            ffmpeg -y -loglevel error -framerate 24 -i "$D/f_%04d.png" -vf "$UP" -c:v libx264 -pix_fmt yuv420p \
+              -crf 20 "$S/klip.mp4"
+            for f in 0001 0036 0072; do
+              if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -vf "$UP" -q:v 3 "$S/kare_$f.jpg"; fi
+            done
+          fi
+          if [ -f "$D/meta.json" ]; then
+            cp "$D/meta.json" "$S/"
+            # ilk 2 carpismanin karesi: olay zamani goruntuyle ortusuyor mu (gozle kontrol)
+            for f in $(python3 -c "import json;e=json.load(open('$D/meta.json'))['events'];print(' '.join('%04d'%x['frame'] for x in e[:2]))"); do
+              if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -q:v 3 "$S/carpisma_$f.jpg"; fi
+            done
+            echo "::notice title=k1 tohum ${{ matrix.seed }}::$(python3 -c "import json;m=json.load(open('$D/meta.json'));print(m['render'], 'olay', len(m['events']))")"
+          fi
+          if [ -f "$D/log.txt" ]; then
+            grep -E 'PARAM|CARPISMA|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
+          fi
+      - name: Sonuclari dala yaz
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sonuc/k1_${{ matrix.seed }} || exit 0
+          git commit -q -m "H18 K1 sonuc: tohum ${{ matrix.seed }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin h17-blender && git push -q origin HEAD:h17-blender && break
+            sleep 7
+          done

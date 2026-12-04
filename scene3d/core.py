@@ -1,0 +1,197 @@
+"""Ortak 3B sahne cercevesi (Blender icinde calisir). Tum turler bunu kullanir:
+reset -> fon/isik/kamera -> tur nesneleri -> simulate (konum kaydi) -> render (sure olcumu).
+Render ayari H17 test 2'den: 720p, 16 ornek + OIDN, kalici veri (~22,7 sn/kare, 4 CPU)."""
+import math
+import os
+import time
+
+import bmesh
+import bpy
+
+from scene3d.palette import lin
+
+
+# ---------------- sahne ----------------
+def reset(frames, fps=24, res=720):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = res * 16 // 9, res
+    sc.render.resolution_percentage = 100
+    sc.render.fps = fps
+    sc.frame_start, sc.frame_end = 1, frames
+    sc.render.image_settings.file_format = "PNG"
+    sc.view_settings.view_transform = "Standard"       # oyuncak renkleri doygun (AgX/Filmic soldurur)
+    return sc
+
+
+def cycles(sc, samples=16):
+    sc.render.engine = "CYCLES"
+    cy = sc.cycles
+    cy.device = "CPU"
+    cy.samples = samples
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = 0.05
+    cy.use_denoising = True
+    for attr, val in (("denoiser", "OPENIMAGEDENOISE"), ("denoising_prefilter", "FAST")):
+        try:                                            # dinamik enum; bazen bos doner (lessons A15)
+            setattr(cy, attr, val)
+        except (TypeError, AttributeError) as e:
+            print(f"UYARI {attr}={val} secilemedi: {e}", flush=True)
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 3, 1, 2
+    cy.transmission_bounces = cy.volume_bounces = cy.transparent_max_bounces = 2
+    cy.caustics_reflective = cy.caustics_refractive = False
+    sc.render.use_persistent_data = True
+    print(f"DENOISER {getattr(cy, 'denoiser', '?')}", flush=True)
+
+
+def toy_material(name, hexcol, rough=0.2, coat=0.7):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = lin(hexcol)
+    b.inputs["Roughness"].default_value = rough
+    for key in ("Coat Weight", "Clearcoat"):
+        if key in b.inputs:
+            b.inputs[key].default_value = coat
+            break
+    return m
+
+
+def smooth(obj):
+    for p in obj.data.polygons:
+        p.use_smooth = True
+
+
+def rigid(obj, kind, shape, bounce=0.35, friction=0.6):
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    with bpy.context.temp_override(object=obj, active_object=obj, selected_objects=[obj]):
+        bpy.ops.rigidbody.object_add(type=kind)
+    obj.rigid_body.collision_shape = shape
+    obj.rigid_body.restitution = bounce
+    obj.rigid_body.friction = friction
+    obj.select_set(False)
+
+
+def physics(sc, frames, gravity=7.0):
+    rbw = sc.rigidbody_world
+    rbw.point_cache.frame_start, rbw.point_cache.frame_end = 1, frames
+    if hasattr(rbw, "substeps_per_frame"):
+        rbw.substeps_per_frame = 10
+    rbw.solver_iterations = 20
+    sc.gravity = (0.0, 0.0, -gravity)
+
+
+def backdrop(sc, colors):
+    """Kavisli fon (zemin -> duvar), yukseklige gore 3 renkli gecis; pasif carpisma yuzeyi."""
+    prof = [(-14.0, 0.0), (-4.0, 0.0), (2.0, 0.0)]
+    for i in range(1, 12):
+        a = -math.pi / 2 + (math.pi / 2) * i / 11
+        prof.append((2.0 + 3.0 * math.cos(a), 3.0 + 3.0 * math.sin(a)))
+    prof.append((5.0, 16.0))
+    me = bpy.data.meshes.new("fon")
+    bm = bmesh.new()
+    rows = [(bm.verts.new((-18, y, z)), bm.verts.new((18, y, z))) for y, z in prof]
+    for (a0, a1), (b0, b1) in zip(rows, rows[1:]):
+        bm.faces.new((a0, a1, b1, b0))
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("fon", me)
+    sc.collection.objects.link(ob)
+    smooth(ob)
+    m = bpy.data.materials.new("fon")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.65
+    tc, sep, ramp = (nt.nodes.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeSeparateXYZ", "ShaderNodeValToRGB"))
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = 0.0, lin(colors[0])
+    els[1].position, els[1].color = 0.42, lin(colors[2])
+    els.new(0.12).color = lin(colors[1])
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    ob.data.materials.append(m)
+    rigid(ob, "PASSIVE", "MESH", bounce=0.3, friction=0.8)
+    return ob
+
+
+def target(sc, loc=(0, 0, 0.9)):
+    t = bpy.data.objects.new("hedef", None)
+    t.location = loc
+    sc.collection.objects.link(t)
+    return t
+
+
+def _track(ob, tgt):
+    c = ob.constraints.new("TRACK_TO")
+    c.target = tgt
+    c.track_axis, c.up_axis = "TRACK_NEGATIVE_Z", "UP_Y"
+
+
+def lights(sc, tgt, world_hex):
+    for name, loc, energy, size in (("ana", (4.0, -4.5, 6.5), 950, 5.0), ("dolgu", (-5.5, -3.5, 3.5), 380, 6.0),
+                                    ("kenar", (0.0, 4.0, 6.0), 380, 4.0)):
+        lt = bpy.data.lights.new(name, "AREA")
+        lt.energy, lt.size = energy, size
+        ob = bpy.data.objects.new(name, lt)
+        ob.location = loc
+        sc.collection.objects.link(ob)
+        _track(ob, tgt)
+    w = bpy.data.worlds.new("dunya")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs["Color"].default_value = lin(world_hex)
+    w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.25
+    sc.world = w
+
+
+# kamera yollari: (baslangic, bitis) hedefe gore konum; hepsi yakin plan (kap kadrajin ~yarisi)
+CAMS = {
+    "dolly_in": ((0.8, -7.2, 3.6), (-0.3, -5.6, 2.8)),
+    "orbit_left": ((3.2, -6.4, 3.2), (-1.6, -6.2, 3.0)),
+    "orbit_right": ((-3.2, -6.4, 3.2), (1.6, -6.2, 3.0)),
+    "crane_down": ((0.0, -6.0, 5.6), (0.4, -6.4, 2.6)),
+}
+
+
+def camera(sc, tgt, path, frames, lens=38):
+    cam = bpy.data.objects.new("kamera", bpy.data.cameras.new("kamera"))
+    cam.data.lens = lens
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    _track(cam, tgt)
+    a, b = CAMS[path]
+    cam.location = a
+    cam.keyframe_insert("location", frame=1)
+    cam.location = b
+    cam.keyframe_insert("location", frame=frames)
+    return cam
+
+
+# ---------------- simulasyon + render ----------------
+def simulate(sc, objs, frames):
+    """Fizigi bastan sona ilerletir (onbellek dolar) ve her nesnenin konumunu kaydeder -> events.impacts."""
+    tracks = {o.name: [] for o in objs}
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+        for o in objs:
+            p = o.matrix_world.translation
+            tracks[o.name].append((p.x, p.y, p.z))
+    return tracks
+
+
+def render(sc, out_dir, frames, budget):
+    os.makedirs(out_dir, exist_ok=True)
+    times, t_start = [], time.time()
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+        sc.render.filepath = os.path.join(out_dir, f"f_{f:04d}.png")
+        t0 = time.time()
+        bpy.ops.render.render(write_still=True)
+        times.append(time.time() - t0)
+        print(f"KARE {f}/{frames} {times[-1]:.2f} sn", flush=True)
+        if time.time() - t_start > budget:
+            print("BUTCE DOLDU, duruldu", flush=True)
+            break
+    return times
