@@ -1,0 +1,456 @@
+{
+  "title": "Brush Your Teeth Song Raffi | Brush Your Teeth, Puppy! | Thumpy Meadow",
+  "title_phrases": [
+    "brush your teeth song for kids",
+    "bath time song for kids",
+    "christmas songs for toddlers",
+    "kids routine song",
+    "brush your teeth song"
+  ],
+  "title_rest": "Brush Your Teeth, Puppy!",
+  "description_intro": "It is Christmas Eve and Dino helps his friends get ready: brushing teeth, bath time, warm clothes for the snow and decorating the tree. Sing along with Puppy, Piglet, Kitten and Chick and help every friend feel brave and happy!",
+  "learning_points": [
+    "Brushing teeth up and down, front and back",
+    "Bath time: washing from ears to toes",
+    "Getting dressed for the snow: scarf, gloves and socks",
+    "Helping each other and including everyone",
+    "Christmas words: star, bell, ribbon and tree"
+  ],
+  "tags": [
+    "brush your teeth song",
+    "brush your teeth song for kids",
+    "bath song for kids",
+    "christmas song for kids",
+    "christmas songs for toddlers",
+    "kids routine song",
+    "good habits for kids",
+    "jingle bells for kids",
+    "nursery rhymes",
+    "toddler songs",
+    "preschool learning",
+    "kids cartoon",
+    "christmas eve song",
+    "puppy piglet kitten chick",
+    "Thumpy Meadow"
+  ],
+  "hashtags": [
+    "BrushYourTeeth",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "thumbnail_texts": [
+    "",
+    "",
+    ""
+  ],
+  "localizations": {
+    "es": {
+      "title": "Cepillate los Dientes, Perrito! Cancion de Rutina de Navidad | Thumpy Meadow",
+      "description": "Es Nochebuena y Dino ayuda a sus amigos a prepararse: cepillarse los dientes, el bano, ropa abrigada y decorar el arbol. Canta con Perrito, Cerdito, Gatito y Pollito!"
+    },
+    "pt": {
+      "title": "Escove os Dentes, Cachorrinho! Cancao de Rotina de Natal | Thumpy Meadow",
+      "description": "E vespera de Natal e Dino ajuda os amigos a se prepararem: escovar os dentes, tomar banho, roupas quentes e enfeitar a arvore. Cante junto com Cachorrinho, Porquinho, Gatinho e Pintinho!"
+    },
+    "tr": {
+      "title": "Dislerini Fircala, Kucuk Kopek! Yilbasi Rutin Sarkisi | Thumpy Meadow",
+      "description": "Yilbasi arifesinde Dino arkadaslarinin hazirlanmasina yardim ediyor: dis fircalama, banyo, kar icin sicak giysiler ve agaci susleme. Kopek, Domuzcuk, Kedi ve Civciv ile birlikte soyle!"
+    },
+    "id": {
+      "title": "Sikat Gigi, Anak Anjing! Lagu Rutinitas Natal | Thumpy Meadow",
+      "description": "Malam Natal tiba dan Dino membantu teman-temannya bersiap: sikat gigi, mandi, baju hangat dan menghias pohon. Bernyanyilah bersama Anjing, Babi, Kucing dan Anak Ayam!"
+    }
+  },
+  "stories": [
+    {
+      "name": "Brush Your Teeth, Puppy!",
+      "song_title": "Brush Your Teeth Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "london",
+      "cast": [
+        "puppy",
+        "kitten"
+      ],
+      "props": [
+        "bell"
+      ],
+      "hook": [
+        {
+          "who": "puppy",
+          "say": "I do not want to brush my teeth!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Puppy does not want to brush,",
+            "Want to brush, want to brush,",
+            "Puppy does not want to brush,",
+            "Oh no, not now!"
+          ],
+          "focus": "puppy",
+          "do": "look",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Here is your little toothbrush,",
+            "Look at it, look at it,",
+            "Here is your little toothbrush,",
+            "Let's sing a song!"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "toothbrush"
+        },
+        {
+          "lines": [
+            "Brush them up and brush them down,",
+            "Up and down, up and down,",
+            "Brush them up and brush them down,",
+            "Kitten shows how!"
+          ],
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Puppy tries it, brush brush brush,",
+            "Brush brush brush, brush brush brush,",
+            "Puppy tries it, brush brush brush,",
+            "What a big smile!"
+          ],
+          "focus": "puppy",
+          "do": "jump",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Brush the front and brush the back,",
+            "Front and back, front and back,",
+            "Brush the front and brush the back,",
+            "Sparkly and clean!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "puppy",
+        "say": "Yay! My teeth are so clean!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "puppy",
+        "look": "sad",
+        "until": 3
+      },
+      "next": "Splash splash! What is that sound?"
+    },
+    {
+      "name": "Bath Time, Piglet!",
+      "song_title": "Bath Time Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "twinkle",
+      "cast": [
+        "piglet",
+        "chick"
+      ],
+      "props": [
+        "bathtub",
+        "bell"
+      ],
+      "hook": [
+        {
+          "who": "piglet",
+          "say": "Oh no! A bath? I am scared!",
+          "feel": "scared",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Piglet looks at the big tub,",
+            "Water, water, drip and splash,",
+            "Piglet shivers, oh, oh no,",
+            "I don't want a bath today,",
+            "Who can help the little pig?",
+            "Chick and Dino, here they come!"
+          ],
+          "focus": "piglet",
+          "do": "shiver",
+          "feel": "scared"
+        },
+        {
+          "lines": [
+            "Here is soap, it smells so sweet,",
+            "Rub a dub and rub a dub,",
+            "Wash your ears and wash your nose,",
+            "Wash your tummy, wash your toes,",
+            "Chick says, Piglet, come and see!",
+            "Bath time fun for you and me!"
+          ],
+          "focus": "chick",
+          "do": "flap",
+          "feel": "happy",
+          "show": "soap"
+        },
+        {
+          "lines": [
+            "Piglet smiles and says, okay!",
+            "Brave little piglet, hooray!",
+            "Splash around and sing a song,",
+            "Everybody sing along!",
+            "Bath time is not scary now,",
+            "La la la and splash splash splash!"
+          ],
+          "focus": "piglet",
+          "do": "hop",
+          "feel": "happy",
+          "show": "music_note"
+        },
+        {
+          "lines": [
+            "Splash splash, splash splash, all clean now,",
+            "Clean from tail to tiny snout,",
+            "Pink and happy, clean and bright,",
+            "Ready for the Christmas night!",
+            "Bath time, bath time, we love you,",
+            "Splash splash, splash splash, yes we do!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "piglet",
+        "say": "Hooray! Bath time is fun!",
+        "feel": "neutral",
+        "do": "dance"
+      },
+      "trouble": {
+        "who": "piglet",
+        "look": "scared",
+        "until": 2
+      },
+      "next": "Brr! Who is so cold outside?"
+    },
+    {
+      "name": "Bundle Up, Kitten!",
+      "song_title": "Warm Clothes Song",
+      "place": "snow",
+      "weather": "snow",
+      "clears": false,
+      "melody": "jingle",
+      "cast": [
+        "kitten",
+        "puppy"
+      ],
+      "props": [
+        "scarf",
+        "gloves"
+      ],
+      "hook": [
+        {
+          "who": "kitten",
+          "say": "Brr! My paws are so cold!",
+          "feel": "sad",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Kitten is so cold!",
+            "Snow is on her nose and on her ears,",
+            "Her paws are cold and wet,",
+            "Jingle bells, jingle bells,",
+            "What can Kitten wear?",
+            "Dino has a scarf and cozy gloves,",
+            "Come and get them, here!"
+          ],
+          "focus": "kitten",
+          "do": "shiver",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Wrap the scarf around you,",
+            "Snug and soft and warm,",
+            "Pull the gloves on, one, then the other,",
+            "Wiggle wiggle your paws,",
+            "Jingle bells, jingle bells,",
+            "Socks go on your feet,",
+            "Warm and cozy, from your nose to toes,",
+            "Now you are all set!"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "socks"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Kitten is so warm!",
+            "Scarf and gloves and socks, she loves them all,",
+            "Thank you, Dino, thank you!",
+            "Jingle bells, jingle bells,",
+            "Let us play outside!",
+            "Puppy, Kitten, Dino in the snow,",
+            "Christmas Eve is here!"
+          ],
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Puppy wants to play!",
+            "Catch a snowflake on your cozy glove,",
+            "Look how it sparkles, look!",
+            "Jingle bells, jingle bells,",
+            "Dance around and twirl,",
+            "Warm and happy, friends together now,",
+            "Merry Christmas, all!"
+          ],
+          "focus": "puppy",
+          "do": "spin",
+          "feel": "happy",
+          "show": "snowflake"
+        }
+      ],
+      "ending": {
+        "who": "kitten",
+        "say": "Yay! I am warm and cozy!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "kitten",
+        "look": "scared",
+        "until": 2
+      },
+      "next": "Look! Our tree needs some sparkle!"
+    },
+    {
+      "name": "Trim the Tree, Chick!",
+      "song_title": "Christmas Tree Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "farmer",
+      "cast": [
+        "chick",
+        "piglet"
+      ],
+      "props": [
+        "christmas_tree",
+        "gift"
+      ],
+      "hook": [
+        {
+          "who": "chick",
+          "say": "I am too little to help!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "The tree is big and tall,",
+            "And Chick is very small,",
+            "Too little, Chick is sad,",
+            "Can she help us at all?"
+          ],
+          "focus": "chick",
+          "do": "look",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Here is a shiny star,",
+            "A shiny, shiny star,",
+            "It sparkles and it glows,",
+            "For our Christmas tree!"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "star"
+        },
+        {
+          "lines": [
+            "Here is a jingle bell,",
+            "It rings, ding, ding, ding, dong,",
+            "A bell for the big tree,",
+            "Ding dong, ding dong, hooray!"
+          ],
+          "focus": "piglet",
+          "do": "jump",
+          "feel": "happy",
+          "show": "bell"
+        },
+        {
+          "lines": [
+            "Chick, you can help us too!",
+            "A ribbon just for you,",
+            "Chick ties a little bow,",
+            "So pretty, down below!"
+          ],
+          "focus": "chick",
+          "do": "flap",
+          "feel": "happy",
+          "show": "ribbon"
+        },
+        {
+          "lines": [
+            "We all helped, big and small,",
+            "Together, one and all,",
+            "The tree is shining bright,",
+            "Merry Christmas, good night!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "chick",
+        "say": "Hooray! I helped too!",
+        "feel": "neutral",
+        "do": "dance"
+      },
+      "trouble": {
+        "who": "chick",
+        "look": "sad",
+        "until": 3
+      }
+    }
+  ],
+  "goodbye": "Bye bye, friends! See you next time!",
+  "song_issues": [],
+  "title_report": [
+    "Gercek aranan sorgu: 120 adet bulundu",
+    "- \"brush your teeth song\": ilk 10 medyan izlenme 80.4M, medyan abone 6.6M",
+    "- \"brush your teeth song elmo\": ilk 10 medyan izlenme 56.2M, medyan abone 13.0M",
+    "- \"brush your teeth song raffi\": ilk 10 medyan izlenme 24.6M, medyan abone 113K",
+    "- \"brush your teeth song jules\": ilk 10 medyan izlenme 25.6M, medyan abone 3.2M",
+    "SECILEN: \"brush your teeth song raffi\" (gercek aranan, rekabet en dusuk)"
+  ]
+}

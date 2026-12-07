@@ -1,0 +1,23 @@
+Ham hikaye senaryosu dosyadan (API'siz): senaryo/2026-12-07_christmas_routine.json
+Sarki sorunlari: []
+Baslik: Brush Your Teeth Song Raffi | Brush Your Teeth, Puppy! | Thumpy Meadow
+Gercek aranan sorgu: 120 adet bulundu
+- "brush your teeth song": ilk 10 medyan izlenme 80.4M, medyan abone 6.6M
+- "brush your teeth song elmo": ilk 10 medyan izlenme 56.2M, medyan abone 13.0M
+- "brush your teeth song raffi": ilk 10 medyan izlenme 24.6M, medyan abone 113K
+- "brush your teeth song jules": ilk 10 medyan izlenme 25.6M, medyan abone 3.2M
+SECILEN: "brush your teeth song raffi" (gercek aranan, rekabet en dusuk)
+Tahmini sure: 9.15 dk
+cow (BigSoundBank #2383): 1 cagri, sureler 1.52
+duck (BigSoundBank #0276): 6 cagri, sureler 0.47, 0.27, 0.34, 0.30, 0.28, 0.30
+dog (BigSoundBank #2352): 1 cagri, sureler 0.26
+cat (BigSoundBank #1890): 1 cagri, sureler 0.40
+sheep (BigSoundBank #2343): 1 cagri, sureler 0.57
+rooster (BigSoundBank #0283): 1 cagri, sureler 2.16
+horse (BigSoundBank #0863): 1 cagri, sureler 0.87
+frog (BigSoundBank #0819): 6 cagri, sureler 0.31, 0.32, 0.32, 0.28, 0.26, 0.31
+chick (BigSoundBank #0430): 6 cagri, sureler 0.23, 0.25, 0.25, 0.25, 0.26, 0.25
+owl (BigSoundBank #1763): 1 cagri, sureler 1.00
+bird (BigSoundBank #1667): 1 cagri, sureler 0.47
+Uretim: 53.4 dk; gercek sure 9.14 dk (tahmin 9.15)
+Bolumler: 0:00 Brush Your Teeth, Puppy! | 2:01 Bath Time, Piglet! | 4:23 Bundle Up, Kitten! | 7:01 Trim the Tree, Chick!
