@@ -1,0 +1,157 @@
+BASLIK: Farm Animals Song Meme | Brush Your Teeth, Puppy! | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 120 adet bulundu
+- "brush your teeth song": ilk 10 medyan izlenme 80.4M, medyan abone 6.6M
+- "farm animals song": ilk 10 medyan izlenme 41.0M, medyan abone 2.6M
+- "farm animals song for kids": ilk 10 medyan izlenme 40.3M, medyan abone 2.8M
+- "farm animals song meme": ilk 10 medyan izlenme 981K, medyan abone 65K
+- "farm animals song dave and ava": ilk 10 medyan izlenme 15.2M, medyan abone 649K
+SECILEN: "farm animals song meme" (gercek aranan, rekabet en dusuk)
+Tahmini sure: ~9.1 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: Brush Your Teeth, Puppy! -- yer: home, melodi: London Bridge, kadro: Dino + puppy, kitten ===
+  [sorunda: puppy (sad), 4. kitada kurtulur]
+- puppy: I do not want to brush my teeth!
+  ~ Kita 1 (odak: puppy, hareket: look)
+    Puppy does not want to brush,
+    Want to brush, want to brush,
+    Puppy does not want to brush,
+    Oh no, not now!
+  ~ Kita 2 (odak: dino, hareket: point, gorunur: toothbrush)
+    Here is your little toothbrush,
+    Look at it, look at it,
+    Here is your little toothbrush,
+    Let's sing a song!
+  ~ Kita 3 (odak: kitten, hareket: dance)
+    Brush them up and brush them down,
+    Up and down, up and down,
+    Brush them up and brush them down,
+    Kitten shows how!
+  ~ Kita 4 (odak: puppy, hareket: jump)
+    Puppy tries it, brush brush brush,
+    Brush brush brush, brush brush brush,
+    Puppy tries it, brush brush brush,
+    What a big smile!
+  ~ Kita 5 (odak: dino, hareket: dance)
+    Brush the front and brush the back,
+    Front and back, front and back,
+    Brush the front and brush the back,
+    Sparkly and clean!
+- puppy: Yay! My teeth are so clean!  [hep birlikte: jump]
+- dino: Splash splash! What is that sound?  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Bath Time, Piglet! -- yer: home, melodi: Twinkle Twinkle, kadro: Dino + piglet, chick ===
+  [sahnede: bathtub]
+  [sorunda: piglet (scared), 3. kitada kurtulur]
+- piglet: Oh no! A bath? I am scared!
+  ~ Kita 1 (odak: piglet, hareket: shiver)
+    Piglet looks at the big tub,
+    Water, water, drip and splash,
+    Piglet shivers, oh, oh no,
+    I don't want a bath today,
+    Who can help the little pig?
+    Chick and Dino, here they come!
+  ~ Kita 2 (odak: chick, hareket: flap, gorunur: soap)
+    Here is soap, it smells so sweet,
+    Rub a dub and rub a dub,
+    Wash your ears and wash your nose,
+    Wash your tummy, wash your toes,
+    Chick says, Piglet, come and see!
+    Bath time fun for you and me!
+  ~ Kita 3 (odak: piglet, hareket: hop, gorunur: music_note)
+    Piglet smiles and says, okay!
+    Brave little piglet, hooray!
+    Splash around and sing a song,
+    Everybody sing along!
+    Bath time is not scary now,
+    La la la and splash splash splash!
+  ~ Kita 4 (odak: dino, hareket: dance)
+    Splash splash, splash splash, all clean now,
+    Clean from tail to tiny snout,
+    Pink and happy, clean and bright,
+    Ready for the Christmas night!
+    Bath time, bath time, we love you,
+    Splash splash, splash splash, yes we do!
+- piglet: Hooray! Bath time is fun!  [hep birlikte: dance]
+- dino: Brr! Who is so cold outside?  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Bundle Up, Kitten! -- yer: snow, hava: snow, melodi: Jingle Bells, kadro: Dino + kitten, puppy ===
+  [sahnede: scarf, gloves]
+  [sorunda: kitten (scared), 3. kitada kurtulur]
+- kitten: Brr! My paws are so cold!
+  ~ Kita 1 (odak: kitten, hareket: shiver)
+    Jingle bells, jingle bells,
+    Kitten is so cold!
+    Snow is on her nose and on her ears,
+    Her paws are cold and wet,
+    Jingle bells, jingle bells,
+    What can Kitten wear?
+    Dino has a scarf and cozy gloves,
+    Come and get them, here!
+  ~ Kita 2 (odak: dino, hareket: point, gorunur: socks)
+    Wrap the scarf around you,
+    Snug and soft and warm,
+    Pull the gloves on, one, then the other,
+    Wiggle wiggle your paws,
+    Jingle bells, jingle bells,
+    Socks go on your feet,
+    Warm and cozy, from your nose to toes,
+    Now you are all set!
+  ~ Kita 3 (odak: kitten, hareket: dance)
+    Jingle bells, jingle bells,
+    Kitten is so warm!
+    Scarf and gloves and socks, she loves them all,
+    Thank you, Dino, thank you!
+    Jingle bells, jingle bells,
+    Let us play outside!
+    Puppy, Kitten, Dino in the snow,
+    Christmas Eve is here!
+  ~ Kita 4 (odak: puppy, hareket: spin, gorunur: snowflake)
+    Jingle bells, jingle bells,
+    Puppy wants to play!
+    Catch a snowflake on your cozy glove,
+    Look how it sparkles, look!
+    Jingle bells, jingle bells,
+    Dance around and twirl,
+    Warm and happy, friends together now,
+    Merry Christmas, all!
+- kitten: Yay! I am warm and cozy!  [hep birlikte: jump]
+- dino: Look! Our tree needs some sparkle!  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Trim the Tree, Chick! -- yer: home, melodi: The Farmer in the Dell, kadro: Dino + chick, piglet, puppy ===
+  [sahnede: christmas_tree, gift]
+  [sorunda: chick (sad), 4. kitada kurtulur]
+- chick: I am too little to help!
+  ~ Kita 1 (odak: chick, hareket: look)
+    The tree is big and tall,
+    And Chick is very small,
+    Too little, Chick is sad,
+    Can she help us at all?
+  ~ Kita 2 (odak: piglet, hareket: point, gorunur: star)
+    Here is a shiny star,
+    A shiny, shiny star,
+    It sparkles and it glows,
+    For our Christmas tree!
+  ~ Kita 3 (odak: puppy, hareket: jump, gorunur: bell)
+    Here is a jingle bell,
+    It rings, ding, ding, ding, dong,
+    A bell for the big tree,
+    Ding dong, ding dong, hooray!
+  ~ Kita 4 (odak: chick, hareket: flap, gorunur: ribbon)
+    Chick, you can help us too!
+    A ribbon just for you,
+    Chick ties a little bow,
+    So pretty, down below!
+  ~ Kita 5 (odak: dino, hareket: dance)
+    We all helped, big and small,
+    Together, one and all,
+    The tree is shining bright,
+    Merry Christmas, good night!
+- chick: Hooray! I helped too!  [hep birlikte: dance]
+
+- dino: Bye bye, friends! See you next time!
+
+ETIKETLER: brush your teeth song, brush your teeth song for kids, bath song for kids, christmas song for kids, christmas songs for toddlers, kids routine song, good habits for kids, jingle bells for kids, nursery rhymes, toddler songs, preschool learning, kids cartoon, christmas eve song, puppy piglet kitten chick, Thumpy Meadow
+HASHTAG: #BrushYourTeeth #KidsSongs #ThumpyMeadow
+DIL BASLIKLARI: es: Cepillate los Dientes, Perrito! Cancion de Rutina de Navidad | Thumpy Meadow | pt: Escove os Dentes, Cachorrinho! Cancao de Rotina de Natal | Thumpy Meadow | tr: Dislerini Fircala, Kucuk Kopek! Yilbasi Rutin Sarkisi | Thumpy Meadow | id: Sikat Gigi, Anak Anjing! Lagu Rutinitas Natal | Thumpy Meadow
