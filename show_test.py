@@ -62,7 +62,11 @@ def main():
         rep.append(f"Senaryo dosyadan: {os.environ['SHOW_JSON']}")
     elif os.environ.get("EPISODE_TEST_FORMAT") == "trip":   # H14: traktor yolculugu, sabit fikir
         t0 = time.time()
-        ep = gen.generate_trip_script(gen.TRIP_TEST_IDEA)
+        raw_path = os.environ.get("TRIP_RAW_JSON", "")    # 12-07: sohbette yazilip onaylanan ham senaryo
+        raw = json.loads(Path(raw_path).read_text(encoding="utf-8")) if raw_path and Path(raw_path).exists() else None
+        if raw is not None:
+            rep.append(f"Ham senaryo dosyadan (API'siz): {raw_path}")
+        ep = gen.generate_trip_script(gen.TRIP_TEST_IDEA, raw=raw)
         rep.append(f"Yolculuk senaryosu ({time.time() - t0:.0f} sn); sarki sorunlari: {ep.get('song_issues')}")
         try:
             import seo

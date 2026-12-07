@@ -57,6 +57,8 @@ jobs:
           SHOW_JSON: ""
           # H14: "trip" = traktor yolculugu deneme bolumu (gercek Claude senaryosu); "" = hikaye-sarki
           EPISODE_TEST_FORMAT: "trip"
+          # 12-07: API kredisi yok -> sohbette yazilip kullanicinin onayladigi ham senaryo (Claude API cagrilmaz)
+          TRIP_RAW_JSON: "senaryo/2026-12-07_tractor_party.json"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

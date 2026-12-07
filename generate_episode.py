@@ -1025,13 +1025,16 @@ TRIP_TEST_IDEA = {"working_title": "Dino's Tractor Christmas Party", "format": "
                   "cast": ["cow", "kitten", "puppy", "duck"]}
 
 
-def generate_trip_script(idea: dict) -> dict:
+def generate_trip_script(idea: dict, raw: dict | None = None) -> dict:
     """H14: traktor yolculugu bolumu (tripshow.py). Hikaye senaryosu + yolculuk kurallari; normalize sonrasi
-    mekan disarida, her durakta farkli sorundaki hayvan."""
-    raw = _ask(STORY_SCRIPT_PROMPT.format(idea=json.dumps(idea, ensure_ascii=False), library=_story_library(),
-                                          safety=STORY_SAFETY + TRIP_RULES, n=N_STORIES,
-                                          langs=", ".join(LANGS.values())),
-               max_tokens=16000)
+    mekan disarida, her durakta farkli sorundaki hayvan.
+    raw: hazir ham senaryo (STORY_SCRIPT_PROMPT bicimi; API kredisi yokken sohbette yazilip kullaniciya onaylatilan,
+    12-07). Verilirse API'ye sorulmaz; ayni normalize + kontrol adimlarindan gecer."""
+    if raw is None:
+        raw = _ask(STORY_SCRIPT_PROMPT.format(idea=json.dumps(idea, ensure_ascii=False), library=_story_library(),
+                                              safety=STORY_SAFETY + TRIP_RULES, n=N_STORIES,
+                                              langs=", ".join(LANGS.values())),
+                   max_tokens=16000)
     ep = normalize_story_episode(raw, cast_hint=[c for c in idea.get("cast", []) if c in critters.SPEC])
     ep["format"] = "trip"
     used = set()

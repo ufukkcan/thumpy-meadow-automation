@@ -118,7 +118,13 @@ def pick(ep: dict, queries: list[str]) -> list[str]:
         about = (f"Dino (sevimli dinozor) ile saklambac/peekaboo; {ep['frame']} temasi; saklanan hayvanlari "
                  f"gercek seslerinden tahmin etme ({animals}); hareket sarkilari (dans, ziplama); 2-6 yas, Ingilizce. "
                  f"Bolum adi: {ep.get('title_rest', '')}")
-    got = gen._ask(PICK_PROMPT.format(about=about, queries="\n".join(queries)), max_tokens=800).get("phrases", [])
+    try:
+        got = gen._ask(PICK_PROMPT.format(about=about, queries="\n".join(queries)), max_tokens=800).get("phrases", [])
+    except Exception as exc:                           # API yok/kredi bitti: senaryodaki adaylar + anahtar kelime
+        print(f"Sorgu secimi Claude'suz yapiliyor: {str(exc)[:120]}", flush=True)
+        keys = ("tractor", "animal sound") if ep.get("format") == "trip" else ("song",)
+        got = [p for p in ep.get("title_phrases", []) if p in queries] + \
+            [q for q in queries if any(k in q for k in keys)]
     return [p for p in dict.fromkeys(str(x).lower().strip() for x in got) if p in queries][:5]
 
 
