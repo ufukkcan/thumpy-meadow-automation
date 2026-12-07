@@ -56,9 +56,10 @@ jobs:
           # H8 uctan uca (todo 7h): gercek Claude fikir + senaryo + baslik olcumu + render, yukleme YOK
           SHOW_JSON: ""
           # H14: "trip" = traktor yolculugu deneme bolumu (gercek Claude senaryosu); "" = hikaye-sarki
-          EPISODE_TEST_FORMAT: "trip"
+          EPISODE_TEST_FORMAT: ""
           # 12-07: API kredisi yok -> sohbette yazilip kullanicinin onayladigi ham senaryo (Claude API cagrilmaz)
           TRIP_RAW_JSON: "senaryo/2026-12-07_tractor_party.json"
+          STORY_RAW_JSON: "senaryo/2026-12-07_christmas_routine.json"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

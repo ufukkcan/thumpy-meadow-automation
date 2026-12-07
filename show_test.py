@@ -74,6 +74,18 @@ def main():
             rep += [f"Baslik: {ep['title']}"] + ep.get("title_report", [])
         except Exception as exc:
             rep.append(f"Baslik olcumu hatasi: {exc}")
+    elif os.environ.get("STORY_RAW_JSON") and Path(os.environ["STORY_RAW_JSON"]).exists():
+        raw_path = os.environ["STORY_RAW_JSON"]           # 12-07: onayli ham hikaye-sarki senaryosu (API'siz)
+        raw = json.loads(Path(raw_path).read_text(encoding="utf-8"))
+        rep.append(f"Ham hikaye senaryosu dosyadan (API'siz): {raw_path}")
+        ep = gen.generate_story_script({"working_title": raw.get("title_rest", "")}, raw=raw)
+        rep.append(f"Sarki sorunlari: {ep.get('song_issues')}")
+        try:
+            import seo
+            seo.apply_title(ep)
+            rep += [f"Baslik: {ep['title']}"] + ep.get("title_report", [])
+        except Exception as exc:
+            rep.append(f"Baslik olcumu hatasi: {exc}")
     else:
         t0 = time.time()
         ideas = gen.generate_ideas()

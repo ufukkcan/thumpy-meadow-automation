@@ -976,14 +976,17 @@ def generate_story_ideas() -> list[dict]:
     return ideas
 
 
-def generate_story_script(idea: dict) -> dict:
-    raw = _ask(STORY_SCRIPT_PROMPT.format(idea=json.dumps(idea, ensure_ascii=False), library=_story_library(),
-                                          safety=STORY_SAFETY, n=N_STORIES, langs=", ".join(LANGS.values())),
-               max_tokens=16000)
+def generate_story_script(idea: dict, raw: dict | None = None) -> dict:
+    """raw verilirse (12-07: sohbette yazilip kullanicinin onayladigi ham senaryo) Claude API cagrilmaz."""
+    given = raw is not None
+    if raw is None:
+        raw = _ask(STORY_SCRIPT_PROMPT.format(idea=json.dumps(idea, ensure_ascii=False), library=_story_library(),
+                                              safety=STORY_SAFETY, n=N_STORIES, langs=", ".join(LANGS.values())),
+                   max_tokens=16000)
     ep = normalize_story_episode(raw, cast_hint=[c for c in idea.get("cast", []) if c in critters.SPEC])
     issues = story_song_issues(ep)
     for _ in range(2):
-        if not issues:
+        if not issues or given:                        # onayli metin model tarafindan degistirilmez
             break
         try:
             _fix_story_songs(ep, issues)
