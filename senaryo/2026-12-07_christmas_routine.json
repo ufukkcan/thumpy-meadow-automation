@@ -63,40 +63,89 @@
       "weather": null,
       "clears": false,
       "melody": "london",
-      "cast": ["puppy", "kitten"],
-      "props": [],
+      "cast": [
+        "puppy",
+        "kitten"
+      ],
+      "props": [
+        "bell"
+      ],
       "hook": [
-        {"who": "puppy", "say": "I do not want to brush my teeth!", "feel": "sad", "do": "look"}
+        {
+          "who": "puppy",
+          "say": "I do not want to brush my teeth!",
+          "feel": "sad",
+          "do": "look"
+        }
       ],
-      "trouble": {"who": "puppy", "look": "sad", "until": 4},
+      "trouble": {
+        "who": "puppy",
+        "look": "sad",
+        "until": 4
+      },
       "verses": [
-        {"focus": "puppy", "do": "look", "feel": "sad", "lines": [
-          "Puppy does not want to brush,",
-          "Want to brush, want to brush,",
-          "Puppy does not want to brush,",
-          "Oh no, not now!"]},
-        {"focus": "dino", "do": "point", "feel": "happy", "show": "toothbrush", "lines": [
-          "Here is your little toothbrush,",
-          "Look at it, look at it,",
-          "Here is your little toothbrush,",
-          "Let's sing a song!"]},
-        {"focus": "kitten", "do": "dance", "feel": "happy", "lines": [
-          "Brush them up and brush them down,",
-          "Up and down, up and down,",
-          "Brush them up and brush them down,",
-          "Kitten shows how!"]},
-        {"focus": "puppy", "do": "jump", "feel": "happy", "lines": [
-          "Puppy tries it, brush brush brush,",
-          "Brush brush brush, brush brush brush,",
-          "Puppy tries it, brush brush brush,",
-          "What a big smile!"]},
-        {"focus": "dino", "do": "dance", "feel": "happy", "lines": [
-          "Brush the front and brush the back,",
-          "Front and back, front and back,",
-          "Brush the front and brush the back,",
-          "Sparkly and clean!"]}
+        {
+          "focus": "puppy",
+          "do": "look",
+          "feel": "sad",
+          "lines": [
+            "Puppy does not want to brush,",
+            "Want to brush, want to brush,",
+            "Puppy does not want to brush,",
+            "Oh no, not now!"
+          ]
+        },
+        {
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "toothbrush",
+          "lines": [
+            "Here is your little toothbrush,",
+            "Look at it, look at it,",
+            "Here is your little toothbrush,",
+            "Let's sing a song!"
+          ]
+        },
+        {
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy",
+          "lines": [
+            "Brush them up and brush them down,",
+            "Up and down, up and down,",
+            "Brush them up and brush them down,",
+            "Kitten shows how!"
+          ]
+        },
+        {
+          "focus": "puppy",
+          "do": "jump",
+          "feel": "happy",
+          "lines": [
+            "Puppy tries it, brush brush brush,",
+            "Brush brush brush, brush brush brush,",
+            "Puppy tries it, brush brush brush,",
+            "What a big smile!"
+          ]
+        },
+        {
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy",
+          "lines": [
+            "Brush the front and brush the back,",
+            "Front and back, front and back,",
+            "Brush the front and brush the back,",
+            "Sparkly and clean!"
+          ]
+        }
       ],
-      "ending": {"who": "puppy", "say": "Yay! My teeth are so clean!", "do": "jump"},
+      "ending": {
+        "who": "puppy",
+        "say": "Yay! My teeth are so clean!",
+        "do": "jump"
+      },
       "next": "Splash splash! What is that sound?"
     },
     {
@@ -106,43 +155,88 @@
       "weather": null,
       "clears": false,
       "melody": "twinkle",
-      "cast": ["piglet", "chick"],
-      "props": ["bathtub"],
+      "cast": [
+        "piglet",
+        "chick"
+      ],
+      "props": [
+        "bathtub",
+        "bell"
+      ],
       "hook": [
-        {"who": "piglet", "say": "Oh no! A bath? I am scared!", "feel": "scared", "do": "shiver"}
+        {
+          "who": "piglet",
+          "say": "Oh no! A bath? I am scared!",
+          "feel": "scared",
+          "do": "shiver"
+        }
       ],
-      "trouble": {"who": "piglet", "look": "scared", "until": 3},
+      "trouble": {
+        "who": "piglet",
+        "look": "scared",
+        "until": 3
+      },
       "verses": [
-        {"focus": "piglet", "do": "shiver", "feel": "scared", "lines": [
-          "Piglet looks at the big tub,",
-          "Water, water, drip and splash,",
-          "Piglet shivers, oh, oh no,",
-          "I don't want a bath today,",
-          "Who can help the little pig?",
-          "Chick and Dino, here they come!"]},
-        {"focus": "chick", "do": "flap", "feel": "happy", "show": "soap", "lines": [
-          "Here is soap, it smells so sweet,",
-          "Rub a dub and rub a dub,",
-          "Wash your ears and wash your nose,",
-          "Wash your tummy, wash your toes,",
-          "Chick says, Piglet, come and see!",
-          "Bath time fun for you and me!"]},
-        {"focus": "piglet", "do": "hop", "feel": "happy", "show": "music_note", "lines": [
-          "Piglet smiles and says, okay!",
-          "Brave little piglet, hooray!",
-          "Splash around and sing a song,",
-          "Everybody sing along!",
-          "Bath time is not scary now,",
-          "La la la and splash splash splash!"]},
-        {"focus": "dino", "do": "dance", "feel": "happy", "lines": [
-          "Splash splash, splash splash, all clean now,",
-          "Clean from tail to tiny snout,",
-          "Pink and happy, clean and bright,",
-          "Ready for the Christmas night!",
-          "Bath time, bath time, we love you,",
-          "Splash splash, splash splash, yes we do!"]}
+        {
+          "focus": "piglet",
+          "do": "shiver",
+          "feel": "scared",
+          "lines": [
+            "Piglet looks at the big tub,",
+            "Water, water, drip and splash,",
+            "Piglet shivers, oh, oh no,",
+            "I don't want a bath today,",
+            "Who can help the little pig?",
+            "Chick and Dino, here they come!"
+          ]
+        },
+        {
+          "focus": "chick",
+          "do": "flap",
+          "feel": "happy",
+          "show": "soap",
+          "lines": [
+            "Here is soap, it smells so sweet,",
+            "Rub a dub and rub a dub,",
+            "Wash your ears and wash your nose,",
+            "Wash your tummy, wash your toes,",
+            "Chick says, Piglet, come and see!",
+            "Bath time fun for you and me!"
+          ]
+        },
+        {
+          "focus": "piglet",
+          "do": "hop",
+          "feel": "happy",
+          "show": "music_note",
+          "lines": [
+            "Piglet smiles and says, okay!",
+            "Brave little piglet, hooray!",
+            "Splash around and sing a song,",
+            "Everybody sing along!",
+            "Bath time is not scary now,",
+            "La la la and splash splash splash!"
+          ]
+        },
+        {
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy",
+          "lines": [
+            "Splash splash, splash splash, all clean now,",
+            "Clean from tail to tiny snout,",
+            "Pink and happy, clean and bright,",
+            "Ready for the Christmas night!",
+            "Bath time, bath time, we love you,",
+            "Splash splash, splash splash, yes we do!"
+          ]
+        }
       ],
-      "ending": {"who": "piglet", "say": "Hooray! Bath time is fun!", "do": "dance"},
+      "ending": {
+        "who": "piglet",
+        "say": "Hooray! Bath time is fun!",
+        "do": "dance"
+      },
       "next": "Brr! Who is so cold outside?"
     },
     {
@@ -152,51 +246,96 @@
       "weather": "snow",
       "clears": false,
       "melody": "jingle",
-      "cast": ["kitten", "puppy"],
-      "props": ["scarf", "gloves"],
+      "cast": [
+        "kitten",
+        "puppy"
+      ],
+      "props": [
+        "scarf",
+        "gloves"
+      ],
       "hook": [
-        {"who": "kitten", "say": "Brr! My paws are so cold!", "feel": "sad", "do": "shiver"}
+        {
+          "who": "kitten",
+          "say": "Brr! My paws are so cold!",
+          "feel": "sad",
+          "do": "shiver"
+        }
       ],
-      "trouble": {"who": "kitten", "look": "scared", "until": 3},
+      "trouble": {
+        "who": "kitten",
+        "look": "scared",
+        "until": 3
+      },
       "verses": [
-        {"focus": "kitten", "do": "shiver", "feel": "sad", "lines": [
-          "Jingle bells, jingle bells,",
-          "Kitten is so cold!",
-          "Snow is on her nose and on her ears,",
-          "Her paws are cold and wet,",
-          "Jingle bells, jingle bells,",
-          "What can Kitten wear?",
-          "Dino has a scarf and cozy gloves,",
-          "Come and get them, here!"]},
-        {"focus": "dino", "do": "point", "feel": "happy", "show": "socks", "lines": [
-          "Wrap the scarf around you,",
-          "Snug and soft and warm,",
-          "Pull the gloves on, one, then the other,",
-          "Wiggle wiggle your paws,",
-          "Jingle bells, jingle bells,",
-          "Socks go on your feet,",
-          "Warm and cozy, from your nose to toes,",
-          "Now you are all set!"]},
-        {"focus": "kitten", "do": "dance", "feel": "happy", "lines": [
-          "Jingle bells, jingle bells,",
-          "Kitten is so warm!",
-          "Scarf and gloves and socks, she loves them all,",
-          "Thank you, Dino, thank you!",
-          "Jingle bells, jingle bells,",
-          "Let us play outside!",
-          "Puppy, Kitten, Dino in the snow,",
-          "Christmas Eve is here!"]},
-        {"focus": "puppy", "do": "spin", "feel": "happy", "show": "snowflake", "lines": [
-          "Jingle bells, jingle bells,",
-          "Puppy wants to play!",
-          "Catch a snowflake on your cozy glove,",
-          "Look how it sparkles, look!",
-          "Jingle bells, jingle bells,",
-          "Dance around and twirl,",
-          "Warm and happy, friends together now,",
-          "Merry Christmas, all!"]}
+        {
+          "focus": "kitten",
+          "do": "shiver",
+          "feel": "sad",
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Kitten is so cold!",
+            "Snow is on her nose and on her ears,",
+            "Her paws are cold and wet,",
+            "Jingle bells, jingle bells,",
+            "What can Kitten wear?",
+            "Dino has a scarf and cozy gloves,",
+            "Come and get them, here!"
+          ]
+        },
+        {
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "socks",
+          "lines": [
+            "Wrap the scarf around you,",
+            "Snug and soft and warm,",
+            "Pull the gloves on, one, then the other,",
+            "Wiggle wiggle your paws,",
+            "Jingle bells, jingle bells,",
+            "Socks go on your feet,",
+            "Warm and cozy, from your nose to toes,",
+            "Now you are all set!"
+          ]
+        },
+        {
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy",
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Kitten is so warm!",
+            "Scarf and gloves and socks, she loves them all,",
+            "Thank you, Dino, thank you!",
+            "Jingle bells, jingle bells,",
+            "Let us play outside!",
+            "Puppy, Kitten, Dino in the snow,",
+            "Christmas Eve is here!"
+          ]
+        },
+        {
+          "focus": "puppy",
+          "do": "spin",
+          "feel": "happy",
+          "show": "snowflake",
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Puppy wants to play!",
+            "Catch a snowflake on your cozy glove,",
+            "Look how it sparkles, look!",
+            "Jingle bells, jingle bells,",
+            "Dance around and twirl,",
+            "Warm and happy, friends together now,",
+            "Merry Christmas, all!"
+          ]
+        }
       ],
-      "ending": {"who": "kitten", "say": "Yay! I am warm and cozy!", "do": "jump"},
+      "ending": {
+        "who": "kitten",
+        "say": "Yay! I am warm and cozy!",
+        "do": "jump"
+      },
       "next": "Look! Our tree needs some sparkle!"
     },
     {
@@ -206,40 +345,92 @@
       "weather": null,
       "clears": false,
       "melody": "farmer",
-      "cast": ["chick", "piglet", "puppy"],
-      "props": ["christmas_tree", "gift"],
+      "cast": [
+        "chick",
+        "piglet"
+      ],
+      "props": [
+        "christmas_tree",
+        "gift"
+      ],
       "hook": [
-        {"who": "chick", "say": "I am too little to help!", "feel": "sad", "do": "look"}
+        {
+          "who": "chick",
+          "say": "I am too little to help!",
+          "feel": "sad",
+          "do": "look"
+        }
       ],
-      "trouble": {"who": "chick", "look": "sad", "until": 4},
+      "trouble": {
+        "who": "chick",
+        "look": "sad",
+        "until": 4
+      },
       "verses": [
-        {"focus": "chick", "do": "look", "feel": "sad", "lines": [
-          "The tree is big and tall,",
-          "And Chick is very small,",
-          "Too little, Chick is sad,",
-          "Can she help us at all?"]},
-        {"focus": "piglet", "do": "point", "feel": "happy", "show": "star", "lines": [
-          "Here is a shiny star,",
-          "A shiny, shiny star,",
-          "It sparkles and it glows,",
-          "For our Christmas tree!"]},
-        {"focus": "puppy", "do": "jump", "feel": "happy", "show": "bell", "lines": [
-          "Here is a jingle bell,",
-          "It rings, ding, ding, ding, dong,",
-          "A bell for the big tree,",
-          "Ding dong, ding dong, hooray!"]},
-        {"focus": "chick", "do": "flap", "feel": "happy", "show": "ribbon", "lines": [
-          "Chick, you can help us too!",
-          "A ribbon just for you,",
-          "Chick ties a little bow,",
-          "So pretty, down below!"]},
-        {"focus": "dino", "do": "dance", "feel": "happy", "lines": [
-          "We all helped, big and small,",
-          "Together, one and all,",
-          "The tree is shining bright,",
-          "Merry Christmas, good night!"]}
+        {
+          "focus": "chick",
+          "do": "look",
+          "feel": "sad",
+          "lines": [
+            "The tree is big and tall,",
+            "And Chick is very small,",
+            "Too little, Chick is sad,",
+            "Can she help us at all?"
+          ]
+        },
+        {
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "star",
+          "lines": [
+            "Here is a shiny star,",
+            "A shiny, shiny star,",
+            "It sparkles and it glows,",
+            "For our Christmas tree!"
+          ]
+        },
+        {
+          "focus": "piglet",
+          "do": "jump",
+          "feel": "happy",
+          "show": "bell",
+          "lines": [
+            "Here is a jingle bell,",
+            "It rings, ding, ding, ding, dong,",
+            "A bell for the big tree,",
+            "Ding dong, ding dong, hooray!"
+          ]
+        },
+        {
+          "focus": "chick",
+          "do": "flap",
+          "feel": "happy",
+          "show": "ribbon",
+          "lines": [
+            "Chick, you can help us too!",
+            "A ribbon just for you,",
+            "Chick ties a little bow,",
+            "So pretty, down below!"
+          ]
+        },
+        {
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy",
+          "lines": [
+            "We all helped, big and small,",
+            "Together, one and all,",
+            "The tree is shining bright,",
+            "Merry Christmas, good night!"
+          ]
+        }
       ],
-      "ending": {"who": "chick", "say": "Hooray! I helped too!", "do": "dance"}
+      "ending": {
+        "who": "chick",
+        "say": "Hooray! I helped too!",
+        "do": "dance"
+      }
     }
   ],
   "goodbye": "Bye bye, friends! See you next time!"

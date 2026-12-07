@@ -122,9 +122,12 @@ def pick(ep: dict, queries: list[str]) -> list[str]:
         got = gen._ask(PICK_PROMPT.format(about=about, queries="\n".join(queries)), max_tokens=800).get("phrases", [])
     except Exception as exc:                           # API yok/kredi bitti: senaryodaki adaylar + anahtar kelime
         print(f"Sorgu secimi Claude'suz yapiliyor: {str(exc)[:120]}", flush=True)
-        keys = ("tractor", "animal sound") if ep.get("format") == "trip" else ("song",)
-        got = [p for p in ep.get("title_phrases", []) if p in queries] + \
-            [q for q in queries if any(k in q for k in keys)]
+        # 12-07: anahtar kelimeyle eslesme alakasiz sorgu secti ("farm animals song meme", rutin bolumu) ->
+        # yalniz senaryonun kendi ifadeleri ya da onlari iceren uzantilar; uygunsuz eki olanlar atilir
+        phr = ep.get("title_phrases", [])
+        bad = ("meme", "remix", "prank", "scary", "horror", "lyrics", "slowed", "sped up", "tiktok")
+        got = [q for q in [p for p in phr if p in queries] + [q for q in queries if any(p in q for p in phr)]
+               if not any(b in q for b in bad)]
     return [p for p in dict.fromkeys(str(x).lower().strip() for x in got) if p in queries][:5]
 
 
