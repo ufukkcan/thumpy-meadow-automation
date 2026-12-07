@@ -104,6 +104,13 @@
       "day_type": "weekday",
       "slot": "15:30",
       "views_48h": 991
+    },
+    {
+      "video_id": "LvML3qFoPS8",
+      "publish_at": "2026-12-07T20:30:00Z",
+      "day_type": "weekday",
+      "slot": "15:30",
+      "views_48h": null
     }
   ]
 }
