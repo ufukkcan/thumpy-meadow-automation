@@ -1,0 +1,24 @@
+Ham senaryo dosyadan (API'siz): senaryo/2026-12-07_tractor_party.json
+Yolculuk senaryosu (1 sn); sarki sorunlari: []
+Baslik: Guess the Animal Sound | Tractor Christmas Party! | Thumpy Meadow
+Gercek aranan sorgu: 95 adet bulundu
+- "animal sounds for toddlers": ilk 10 medyan izlenme 7.3M, medyan abone 87K
+- "tractor song for kids": ilk 10 medyan izlenme 3.2M, medyan abone 2.4M
+- "guess the animal sound": ilk 10 medyan izlenme 1.9M, medyan abone 242K
+- "christmas song for toddlers": ilk 10 medyan izlenme 52.2M, medyan abone 6.6M
+- "farm animal sounds for kids": ilk 10 medyan izlenme 41.4M, medyan abone 1.1M
+SECILEN: "guess the animal sound" (gercek aranan, rekabet en dusuk)
+Tahmini sure: 9.64 dk
+cow (BigSoundBank #2383): 1 cagri, sureler 1.52
+duck (BigSoundBank #0276): 6 cagri, sureler 0.47, 0.27, 0.34, 0.30, 0.28, 0.30
+dog (BigSoundBank #2352): 1 cagri, sureler 0.26
+cat (BigSoundBank #1890): 1 cagri, sureler 0.40
+sheep (BigSoundBank #2343): 1 cagri, sureler 0.57
+rooster (BigSoundBank #0283): 1 cagri, sureler 2.16
+horse (BigSoundBank #0863): 1 cagri, sureler 0.87
+frog (BigSoundBank #0819): 6 cagri, sureler 0.31, 0.32, 0.32, 0.28, 0.26, 0.31
+chick (BigSoundBank #0430): 6 cagri, sureler 0.23, 0.25, 0.25, 0.25, 0.26, 0.25
+owl (BigSoundBank #1763): 1 cagri, sureler 1.00
+bird (BigSoundBank #1667): 1 cagri, sureler 0.47
+Uretim: 47.5 dk; gercek sure 9.48 dk (tahmin 9.64)
+Bolumler: 0:00 Cow Stuck in the Snow! | 2:18 Kitten Hides on the Farm! | 4:34 Puppy's Heavy Gift! | 6:49 Duck Stuck in the Mud!

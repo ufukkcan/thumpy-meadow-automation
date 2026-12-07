@@ -1,0 +1,432 @@
+{
+  "title": "Guess the Animal Sound | Tractor Christmas Party! | Thumpy Meadow",
+  "title_phrases": [
+    "animal sounds for toddlers",
+    "tractor song for kids",
+    "guess the animal sound",
+    "christmas song for toddlers",
+    "farm animal sounds for kids"
+  ],
+  "title_rest": "Tractor Christmas Party!",
+  "description_intro": "Dino drives his little red tractor across the snowy farm to pick up friends for the Christmas party. At every stop a hidden friend makes a real animal sound, so listen, guess who it is, and help the tractor give everyone a ride!",
+  "learning_points": [
+    "Real farm animal sounds: cow, kitten, puppy and duck",
+    "Counting friends from one to four",
+    "Helping friends and working together",
+    "Winter and Christmas words"
+  ],
+  "tags": [
+    "animal sounds for toddlers",
+    "tractor song for kids",
+    "guess the animal sound",
+    "christmas song for kids",
+    "farm animals for kids",
+    "tractor for kids",
+    "counting song",
+    "jingle bells for kids",
+    "nursery rhymes",
+    "preschool learning",
+    "toddler songs",
+    "kids cartoon",
+    "winter song for kids",
+    "cow kitten puppy duck",
+    "Thumpy Meadow"
+  ],
+  "hashtags": [
+    "AnimalSounds",
+    "TractorSong",
+    "ThumpyMeadow"
+  ],
+  "thumbnail_texts": [
+    "",
+    "",
+    ""
+  ],
+  "localizations": {
+    "es": {
+      "title": "Sonidos de Animales para Ninos | La Fiesta de Navidad del Tractor | Thumpy Meadow",
+      "description": "Dino conduce su pequeno tractor rojo para llevar a sus amigos a la fiesta de Navidad. Escucha el sonido real de cada animal y adivina quien es."
+    },
+    "pt": {
+      "title": "Sons dos Animais para Criancas | A Festa de Natal do Trator | Thumpy Meadow",
+      "description": "Dino dirige seu pequeno trator vermelho para levar os amigos a festa de Natal. Ouca o som real de cada animal e adivinhe quem e."
+    },
+    "tr": {
+      "title": "Hayvan Sesleri Tahmin Oyunu | Traktorle Yilbasi Partisi | Thumpy Meadow",
+      "description": "Dino kucuk kirmizi traktoruyle arkadaslarini yilbasi partisine goturuyor. Her duraktaki hayvanin gercek sesini dinle ve kim oldugunu tahmin et."
+    },
+    "id": {
+      "title": "Suara Hewan untuk Anak | Pesta Natal Traktor | Thumpy Meadow",
+      "description": "Dino mengendarai traktor merah kecilnya untuk menjemput teman-teman ke pesta Natal. Dengarkan suara asli setiap hewan dan tebak siapa dia."
+    }
+  },
+  "stories": [
+    {
+      "name": "Cow Stuck in the Snow!",
+      "song_title": "Snowy Tractor Song",
+      "place": "snow",
+      "weather": "snow",
+      "clears": false,
+      "melody": "jingle",
+      "cast": [
+        "cow",
+        "kitten"
+      ],
+      "props": [
+        "gift"
+      ],
+      "hook": [
+        {
+          "who": "cow",
+          "say": "Help! I am stuck in the snow!",
+          "feel": "scared",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Cow is in the snow!",
+            "Stuck so deep, she cannot get out now,",
+            "Oh no, what can we do?",
+            "Putt putt, putt putt, beep beep!",
+            "Here comes the tractor!",
+            "Dino brings a rope to pull her out,",
+            "Hold on, hold on, Cow!"
+          ],
+          "focus": "cow",
+          "do": "shiver",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Pull, pull, pull the rope now,",
+            "Putt putt, go, go, go!",
+            "Our tractor pulls with all its might,",
+            "Hold on, hold on, my friend!",
+            "Jingle bells, jingle bells,",
+            "Ready, set, go, go!",
+            "Pull it, pull it, pull it, almost out,",
+            "One big pull, hooray!"
+          ],
+          "focus": "dino",
+          "do": "run",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Hop on for a ride!",
+            "We bring the gifts to the Christmas tree,",
+            "One friend riding with us!",
+            "Putt putt, putt putt, beep beep!",
+            "Off we go, hooray!",
+            "Jingle all the way to the party,",
+            "Christmas fun today!"
+          ],
+          "focus": "cow",
+          "do": "dance",
+          "feel": "happy",
+          "show": "gift"
+        }
+      ],
+      "ending": {
+        "who": "cow",
+        "say": "Hooray! Thank you, Dino!",
+        "feel": "neutral",
+        "do": "hug"
+      },
+      "trouble": {
+        "who": "cow",
+        "look": "stuck",
+        "until": 2
+      },
+      "next": "Listen! What is that sound?"
+    },
+    {
+      "name": "Kitten Hides on the Farm!",
+      "song_title": "Windy Farm Song",
+      "place": "farm",
+      "weather": null,
+      "clears": false,
+      "melody": "mary",
+      "cast": [
+        "kitten",
+        "cow"
+      ],
+      "props": [],
+      "hook": [
+        {
+          "who": "kitten",
+          "say": "Help! The wind is so loud!",
+          "feel": "scared",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Kitten hides behind the bush,",
+            "Whoosh, the wind is so loud!",
+            "Kitten shivers, she is so scared,",
+            "Who will help her now?"
+          ],
+          "focus": "kitten",
+          "do": "shiver",
+          "feel": "scared"
+        },
+        {
+          "lines": [
+            "Putt putt, here comes the tractor,",
+            "Beep beep, beep beep, beep beep,",
+            "Dino says, Come ride with us now,",
+            "It is warm in here!"
+          ],
+          "focus": "dino",
+          "do": "wave",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Cow says, Kitten, do not fear,",
+            "The wind will go away,",
+            "Come and sit right here next to me,",
+            "Snug and safe and warm!"
+          ],
+          "focus": "cow",
+          "do": "wave",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Kitten peeks out from the bush,",
+            "One step, then two steps more,",
+            "Brave little kitten, here you go,",
+            "Hop up, hop up, now!"
+          ],
+          "focus": "kitten",
+          "do": "look",
+          "feel": "surprised"
+        },
+        {
+          "lines": [
+            "Two friends riding on the farm,",
+            "Cow and Kitten ride too,",
+            "Putt putt, putt putt, beep beep, beep beep,",
+            "Merry Christmas, friends!"
+          ],
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "kitten",
+        "say": "Yay! I love riding with you!",
+        "feel": "neutral",
+        "do": "clap"
+      },
+      "trouble": {
+        "who": "kitten",
+        "look": "scared",
+        "until": 4
+      },
+      "next": "Shh! I hear a sound!"
+    },
+    {
+      "name": "Puppy's Heavy Gift!",
+      "song_title": "Big Red Box Song",
+      "place": "forest",
+      "weather": "snow",
+      "clears": false,
+      "melody": "london",
+      "cast": [
+        "puppy",
+        "cow"
+      ],
+      "props": [
+        "gift"
+      ],
+      "hook": [
+        {
+          "who": "puppy",
+          "say": "Help! My gift is too heavy!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Puppy has a big red box,",
+            "Big red box, big red box,",
+            "Puppy has a big red box,",
+            "It's so heavy!"
+          ],
+          "focus": "puppy",
+          "do": "look",
+          "feel": "sad",
+          "show": "gift"
+        },
+        {
+          "lines": [
+            "Puppy pulls and pushes it,",
+            "Pull and push, pull and push,",
+            "Puppy pulls and pushes it,",
+            "It will not move!"
+          ],
+          "focus": "puppy",
+          "do": "stomp",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Here comes the tractor, putt putt,",
+            "Beep beep, beep beep, putt putt,",
+            "Here comes the tractor, putt putt,",
+            "Dino will help!"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Tractor lifts the big red box,",
+            "Up it goes, up it goes,",
+            "Tractor lifts the big red box,",
+            "Up, up, hooray!"
+          ],
+          "focus": "dino",
+          "do": "clap",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Three friends riding, putt putt putt,",
+            "Through the woods, through the woods,",
+            "Puppy wags his happy tail,",
+            "Thank you, tractor!"
+          ],
+          "focus": "puppy",
+          "do": "jump",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "puppy",
+        "say": "Hooray! My gift is safe!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "puppy",
+        "look": "sad",
+        "until": 4
+      },
+      "next": "Listen! Who is that?"
+    },
+    {
+      "name": "Duck Stuck in the Mud!",
+      "song_title": "Muddy Meadow Song",
+      "place": "meadow",
+      "weather": null,
+      "clears": false,
+      "melody": "twinkle",
+      "cast": [
+        "duck",
+        "cow"
+      ],
+      "props": [
+        "christmas_tree"
+      ],
+      "hook": [
+        {
+          "who": "duck",
+          "say": "Help! My feet are stuck in the mud!",
+          "feel": "scared",
+          "do": "flap"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Little duck is in the mud,",
+            "Sticky, sticky, sticky mud,",
+            "Mud is up to her tummy,",
+            "Flap and flap, she cannot go,",
+            "Who will help the little duck?",
+            "Here comes Dino, putt putt putt!"
+          ],
+          "focus": "duck",
+          "do": "flap",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Tie the rope and hold on tight,",
+            "Tractor, tractor, pull, pull, pull,",
+            "Wiggle, wiggle, little duck,",
+            "Sticky mud, you let her go!",
+            "Putt putt, putt putt, beep beep, beep,",
+            "One more pull and out she goes!"
+          ],
+          "focus": "dino",
+          "do": "run",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Cow and Kitten, Puppy too,",
+            "Cheer and clap, we all help you,",
+            "Pull together, one, two, three,",
+            "Here comes Duck, now wait and see!",
+            "Little duck, you will be free,",
+            "Ready, steady, one, two, three!"
+          ],
+          "focus": "dino",
+          "do": "clap",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Four friends riding, here we go,",
+            "Through the meadow, through the snow,",
+            "Putt putt, putt putt, beep beep, beep,",
+            "Here we are, the Christmas tree,",
+            "Shining bright for you and me,",
+            "Christmas party, hip hooray!"
+          ],
+          "focus": "duck",
+          "do": "dance",
+          "feel": "happy",
+          "show": "christmas_tree"
+        }
+      ],
+      "ending": {
+        "who": "duck",
+        "say": "Hooray! We are all here!",
+        "feel": "neutral",
+        "do": "dance"
+      },
+      "trouble": {
+        "who": "duck",
+        "look": "stuck",
+        "until": 3
+      }
+    }
+  ],
+  "goodbye": "Bye bye, friends! See you next time!",
+  "format": "trip",
+  "song_issues": [],
+  "title_report": [
+    "Gercek aranan sorgu: 95 adet bulundu",
+    "- \"animal sounds for toddlers\": ilk 10 medyan izlenme 7.3M, medyan abone 87K",
+    "- \"tractor song for kids\": ilk 10 medyan izlenme 3.2M, medyan abone 2.4M",
+    "- \"guess the animal sound\": ilk 10 medyan izlenme 1.9M, medyan abone 242K",
+    "- \"christmas song for toddlers\": ilk 10 medyan izlenme 52.2M, medyan abone 6.6M",
+    "- \"farm animal sounds for kids\": ilk 10 medyan izlenme 41.4M, medyan abone 1.1M",
+    "SECILEN: \"guess the animal sound\" (gercek aranan, rekabet en dusuk)"
+  ]
+}

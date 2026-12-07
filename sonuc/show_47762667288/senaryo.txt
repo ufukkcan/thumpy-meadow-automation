@@ -1,0 +1,152 @@
+BASLIK: Guess the Animal Sound | Tractor Christmas Party! | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 95 adet bulundu
+- "animal sounds for toddlers": ilk 10 medyan izlenme 7.3M, medyan abone 87K
+- "tractor song for kids": ilk 10 medyan izlenme 3.2M, medyan abone 2.4M
+- "guess the animal sound": ilk 10 medyan izlenme 1.9M, medyan abone 242K
+- "christmas song for toddlers": ilk 10 medyan izlenme 52.2M, medyan abone 6.6M
+- "farm animal sounds for kids": ilk 10 medyan izlenme 41.4M, medyan abone 1.1M
+SECILEN: "guess the animal sound" (gercek aranan, rekabet en dusuk)
+Tahmini sure: ~9.6 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: Cow Stuck in the Snow! -- yer: snow, hava: snow, melodi: Jingle Bells, kadro: Dino + cow, kitten ===
+  [sahnede: gift]
+  [sorunda: cow (stuck), 3. kitada kurtulur]
+  [ses tahmini: cow once gizli -> gercek ses x2 -> 'Who says moo?' -> tahmin arasi -> 'It's a cow!']
+- cow: Help! I am stuck in the snow!
+  ~ Kita 1 (odak: cow, hareket: shiver)
+    Jingle bells, jingle bells,
+    Cow is in the snow!
+    Stuck so deep, she cannot get out now,
+    Oh no, what can we do?
+    Putt putt, putt putt, beep beep!
+    Here comes the tractor!
+    Dino brings a rope to pull her out,
+    Hold on, hold on, Cow!
+  ~ Kita 2 (odak: dino, hareket: run)
+    Pull, pull, pull the rope now,
+    Putt putt, go, go, go!
+    Our tractor pulls with all its might,
+    Hold on, hold on, my friend!
+    Jingle bells, jingle bells,
+    Ready, set, go, go!
+    Pull it, pull it, pull it, almost out,
+    One big pull, hooray!
+  ~ Kita 3 (odak: cow, hareket: dance, gorunur: gift)
+    Jingle bells, jingle bells,
+    Hop on for a ride!
+    We bring the gifts to the Christmas tree,
+    One friend riding with us!
+    Putt putt, putt putt, beep beep!
+    Off we go, hooray!
+    Jingle all the way to the party,
+    Christmas fun today!
+- cow: Hooray! Thank you, Dino!  [hep birlikte: hug]
+- dino: Listen! What is that sound?  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Kitten Hides on the Farm! -- yer: farm, melodi: Mary Had a Little Lamb, kadro: Dino + kitten, cow ===
+  [sorunda: kitten (scared), 5. kitada kurtulur]
+  [ses tahmini: kitten once gizli -> gercek ses x2 -> 'Who says meow?' -> tahmin arasi -> 'It's a kitten!']
+- kitten: Help! The wind is so loud!
+  ~ Kita 1 (odak: kitten, hareket: shiver)
+    Kitten hides behind the bush,
+    Whoosh, the wind is so loud!
+    Kitten shivers, she is so scared,
+    Who will help her now?
+  ~ Kita 2 (odak: dino, hareket: wave)
+    Putt putt, here comes the tractor,
+    Beep beep, beep beep, beep beep,
+    Dino says, Come ride with us now,
+    It is warm in here!
+  ~ Kita 3 (odak: cow, hareket: wave)
+    Cow says, Kitten, do not fear,
+    The wind will go away,
+    Come and sit right here next to me,
+    Snug and safe and warm!
+  ~ Kita 4 (odak: kitten, hareket: look)
+    Kitten peeks out from the bush,
+    One step, then two steps more,
+    Brave little kitten, here you go,
+    Hop up, hop up, now!
+  ~ Kita 5 (odak: kitten, hareket: dance)
+    Two friends riding on the farm,
+    Cow and Kitten ride too,
+    Putt putt, putt putt, beep beep, beep beep,
+    Merry Christmas, friends!
+- kitten: Yay! I love riding with you!  [hep birlikte: clap]
+- dino: Shh! I hear a sound!  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Puppy's Heavy Gift! -- yer: forest, hava: snow, melodi: London Bridge, kadro: Dino + puppy, cow ===
+  [sahnede: gift]
+  [sorunda: puppy (sad), 5. kitada kurtulur]
+  [ses tahmini: puppy once gizli -> gercek ses x2 -> 'Who says woof?' -> tahmin arasi -> 'It's a puppy!']
+- puppy: Help! My gift is too heavy!
+  ~ Kita 1 (odak: puppy, hareket: look, gorunur: gift)
+    Puppy has a big red box,
+    Big red box, big red box,
+    Puppy has a big red box,
+    It's so heavy!
+  ~ Kita 2 (odak: puppy, hareket: stomp)
+    Puppy pulls and pushes it,
+    Pull and push, pull and push,
+    Puppy pulls and pushes it,
+    It will not move!
+  ~ Kita 3 (odak: dino, hareket: point)
+    Here comes the tractor, putt putt,
+    Beep beep, beep beep, putt putt,
+    Here comes the tractor, putt putt,
+    Dino will help!
+  ~ Kita 4 (odak: dino, hareket: clap)
+    Tractor lifts the big red box,
+    Up it goes, up it goes,
+    Tractor lifts the big red box,
+    Up, up, hooray!
+  ~ Kita 5 (odak: puppy, hareket: jump)
+    Three friends riding, putt putt putt,
+    Through the woods, through the woods,
+    Puppy wags his happy tail,
+    Thank you, tractor!
+- puppy: Hooray! My gift is safe!  [hep birlikte: jump]
+- dino: Listen! Who is that?  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Duck Stuck in the Mud! -- yer: meadow, melodi: Twinkle Twinkle, kadro: Dino + duck, cow ===
+  [sahnede: christmas_tree]
+  [sorunda: duck (stuck), 4. kitada kurtulur]
+  [ses tahmini: duck once gizli -> gercek ses x2 -> 'Who says quack?' -> tahmin arasi -> 'It's a duck!']
+- duck: Help! My feet are stuck in the mud!
+  ~ Kita 1 (odak: duck, hareket: flap)
+    Little duck is in the mud,
+    Sticky, sticky, sticky mud,
+    Mud is up to her tummy,
+    Flap and flap, she cannot go,
+    Who will help the little duck?
+    Here comes Dino, putt putt putt!
+  ~ Kita 2 (odak: dino, hareket: run)
+    Tie the rope and hold on tight,
+    Tractor, tractor, pull, pull, pull,
+    Wiggle, wiggle, little duck,
+    Sticky mud, you let her go!
+    Putt putt, putt putt, beep beep, beep,
+    One more pull and out she goes!
+  ~ Kita 3 (odak: dino, hareket: clap)
+    Cow and Kitten, Puppy too,
+    Cheer and clap, we all help you,
+    Pull together, one, two, three,
+    Here comes Duck, now wait and see!
+    Little duck, you will be free,
+    Ready, steady, one, two, three!
+  ~ Kita 4 (odak: duck, hareket: dance, gorunur: christmas_tree)
+    Four friends riding, here we go,
+    Through the meadow, through the snow,
+    Putt putt, putt putt, beep beep, beep,
+    Here we are, the Christmas tree,
+    Shining bright for you and me,
+    Christmas party, hip hooray!
+- duck: Hooray! We are all here!  [hep birlikte: dance]
+
+- dino: Bye bye, friends! See you next time!
+
+ETIKETLER: animal sounds for toddlers, tractor song for kids, guess the animal sound, christmas song for kids, farm animals for kids, tractor for kids, counting song, jingle bells for kids, nursery rhymes, preschool learning, toddler songs, kids cartoon, winter song for kids, cow kitten puppy duck, Thumpy Meadow
+HASHTAG: #AnimalSounds #TractorSong #ThumpyMeadow
+DIL BASLIKLARI: es: Sonidos de Animales para Ninos | La Fiesta de Navidad del Tractor | Thumpy Meadow | pt: Sons dos Animais para Criancas | A Festa de Natal do Trator | Thumpy Meadow | tr: Hayvan Sesleri Tahmin Oyunu | Traktorle Yilbasi Partisi | Thumpy Meadow | id: Suara Hewan untuk Anak | Pesta Natal Traktor | Thumpy Meadow
