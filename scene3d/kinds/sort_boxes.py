@@ -88,6 +88,12 @@ def metrics(tracks, params):
     return {"sorted_ratio": round(own / n, 3), "own": own, "wrong_box": wrong, "outside": out}
 
 
+def acceptable(m):
+    """On simulasyon elemesi (run.py): kaptan sekip disari ya da yanlis kaba dusen oyuncak varsa tohum reddedilir.
+    12-15: alcak duvarla (IH 0,45) tohum 2'de 1 halka sekip disari cikti; fizik yerine tohum secimiyle cozulur."""
+    return m["outside"] == 0 and m["wrong_box"] == 0
+
+
 def build(sc, params):
     rnd = random.Random(f"sort_boxes_layout:{params['seed']}")
     xs = box_x(params["box_colors"])

@@ -25,6 +25,15 @@ BACKDROP_CLASH = {
     "mint_teal": {"green"},
     "peach_orange": {"orange"},
 }
+# ayni sahnede yan yana olunca cocuk icin ayirt etmesi zor renk ciftleri (renk siralama/eslestirme turleri)
+# 12-15: sort_boxes tohum 2'de kirmizi + pembe kap yan yana, ayrim zayif
+CLOSE_PAIRS = ({"red", "pink"},)
+
+
+def distinct(colors):
+    """Renk kumesinde CLOSE_PAIRS ciftlerinden hicbiri yoksa True."""
+    s = set(colors)
+    return not any(p <= s for p in CLOSE_PAIRS)
 
 
 def lin(hexstr):

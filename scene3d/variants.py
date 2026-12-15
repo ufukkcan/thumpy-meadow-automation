@@ -35,11 +35,14 @@ def sort_boxes(seed):
     rnd = random.Random(f"sort_boxes:{seed}")
     backdrop = rnd.choice(sorted(palette.BACKDROPS))
     usable = sorted(set(palette.COLORS) - palette.BACKDROP_CLASH[backdrop])
+    box_colors = rnd.sample(usable, 3)
+    while not palette.distinct(box_colors):          # kirmizi + pembe gibi yakin renkler ayni sahnede olmaz
+        box_colors = rnd.sample(usable, 3)
     return {
         "kind": "sort_boxes",
         "seed": seed,
         "backdrop": backdrop,
-        "box_colors": rnd.sample(usable, 3),
+        "box_colors": box_colors,
         "shapes": rnd.sample(TOY_SHAPES, rnd.choice((1, 2))),
         "per_box": rnd.randint(3, 4),                # bekleme noktasi 2 sutun x 2 kat (sort_boxes.SPOTS)
         "order": rnd.choice(("round_robin", "runs", "shuffled")),

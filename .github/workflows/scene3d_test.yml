@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         kind: [sort_boxes]
-        seed: [1, 2]
+        seed: [1, 2, 3, 4]              # 12-15: on simulasyon elemesi + renk kurali testi
         seconds: [6]
         include:                    # kap tek parca kabuga gecti -> rain_box gerilemesi (doluluk, sizan)
           - kind: rain_box
@@ -74,10 +74,10 @@ jobs:
             for f in $(python3 -c "import json;e=json.load(open('$D/meta.json'))['events'];f=e[0]['frame'] if e else 0;print(' '.join('%04d'%x for x in (f-1,f,f+1) if x>0))"); do
               if [ -f "$D/f_$f.png" ]; then ffmpeg -y -loglevel error -i "$D/f_$f.png" -q:v 3 "$S/carpisma_$f.jpg"; fi
             done
-            echo "::notice title=${{ matrix.kind }} tohum ${{ matrix.seed }}::$(python3 -c "import json;m=json.load(open('$D/meta.json'));print(m['render'], 'olay', len(m['events']), 'doluluk', (m.get('fill') or {}).get('final_inside_ratio'), 'olcu', m.get('metrics'))")"
+            echo "::notice title=${{ matrix.kind }} tohum ${{ matrix.seed }}::$(python3 -c "import json;m=json.load(open('$D/meta.json'));print(m['render'], 'tohum', m.get('seed_used'), 'eleme', [(x['seed'], x['ok']) for x in m.get('screen', [])], 'olay', len(m['events']), 'doluluk', (m.get('fill') or {}).get('final_inside_ratio'), 'olcu', m.get('metrics'))")"
           fi
           if [ -f "$D/log.txt" ]; then
-            grep -E 'PARAM|FIZIK|CARPISMA|DOLULUK|OLCU|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
+            grep -E 'ELEME|PARAM|FIZIK|CARPISMA|DOLULUK|OLCU|KARE|OZET|DENOISER|UYARI|Error|error' "$D/log.txt" | tail -n 90 > "$S/log_ozet.txt" || true
           fi
       - name: Sonuclari dala yaz
         if: always()
