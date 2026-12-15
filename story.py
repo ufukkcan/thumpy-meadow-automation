@@ -139,6 +139,34 @@ def _xmas_flags(stories):
         S.sky_place = XMAS_SKY.get(S.place, S.place) if S.xmas else S.place
 
 
+def _opening(tl, P, S, trb):
+    """~15 sn sessiz acilis: Dino girer -> sorun yuz planinda gorunur -> arkadas el sallar -> Dino dusunur ->
+    kose objeleri parlar -> Dino ziplar -> herkes dans eder. Sorundaki karakterin pozu trouble izinden gelir."""
+    others = [c for c in S.cast if c != "dino"]
+    who = trb[0] if trb else others[0]
+    pal = next((c for c in others if c != who), None)
+    s = tl.seg("open", 2.0, story=0, shot=("wide",), who="dino", do="intro")
+    tl.slide(s["start"] + 0.05)
+    tl.tada(s["start"] + 0.8)
+    P.fx.append(("sparkle", s["start"] + 0.8, S.xs["dino"], FEET - 300, 3))
+    s = tl.seg("open", 2.2, story=0, shot=("face", who), who=who, do="look", feel="surprised")   # yuz plani
+    tl.boing(s["start"] + 0.15)
+    if pal:
+        s = tl.seg("open", 2.0, story=0, shot=("face", pal), who=pal, do="wave")
+        tl.ding(s["start"] + 0.2)
+        tl.ding(s["start"] + 0.5, 88)
+    s = tl.seg("open", 2.2, story=0, shot=("two", "dino", who), who="dino", do="think", feel="think")
+    tl.twinkle(s["start"] + 0.2)
+    s = tl.seg("open", 2.0, story=0, shot=("wide",), who="dino", do="point")
+    tl.bell(s["start"] + 0.2)
+    for j, _ in enumerate(S.props):
+        P.fx.append(("sparkle", s["start"] + 0.2 + 0.3 * j, (1790, 120)[j], FEET - 160, 7 + j))
+    s = tl.seg("open", 2.0, story=0, shot=("face", "dino"), who="dino", do="jump")
+    tl.claps(s["start"] + 0.3, 4)
+    s = tl.seg("open", 2.6, story=0, shot=("wide",), everyone=True, do="dance")
+    tl.jingle(s["start"], 2.6)
+
+
 def build(ep, work, estimate=False):
     """Senaryo -> zaman cizelgesi + ses. estimate=True: ses uretmeden sure (Telegram onayi icin)."""
     import music
@@ -158,13 +186,9 @@ def build(ep, work, estimate=False):
     P = SimpleNamespace(stories=stories, cam=Track(0.0), places=[(0.0, stories[0].sky_place, 0.0)], spans=[],
                         title=ep.get("title_rest") or "", fx=[], mouth={})
 
-    # ---- jingle: Dino zipliyor (ilk karede ekranda; H13) + bolum adi; mekan zaten ilk hikayenin mekani ----
+    # ---- H19 acilis: yazisiz, konusmasiz, her 1,8-2,4 sn yeni cekim (rakipler boyle aciyor, arastirma-ilk15sn) ----
     tl.chapter(stories[0].name)
-    s = tl.seg("intro", 2.6, story=0, shot=("wide",))
-    tl.slide(s["start"] + 0.05)
-    tl.tada(s["start"] + 0.75)
-    tl.claps(s["start"] + 1.5, 3)
-    P.fx.append(("sparkle", s["start"] + 0.75, stories[0].xs["dino"], FEET - 300, 3))
+    _opening(tl, P, stories[0], trouble_of(ep["stories"][0], stories[0].cast))
 
     for k, (st, S) in enumerate(zip(ep["stories"], stories)):
         if k > 0:
@@ -252,6 +276,8 @@ def mix(tl, P, total):
     for s in tl.segs:
         if s["kind"] == "song":
             gain[int(s["start"] * SR):int(s["end"] * SR)] = 0.0
+        elif s["kind"] == "open":                      # H19: konusma yok, muzik onde
+            gain[int(s["start"] * SR):int(s["end"] * SR)] = 0.6
     gain = np.convolve(gain, np.ones(SR // 4) / (SR // 4), mode="same")
     buf = np.zeros(n)
     buf[:len(bg)] += bg * gain * (ref / show._active_rms(bg))
@@ -294,6 +320,9 @@ def _pose(name, s, t, tl, P, S, f):
         feel = s.get("feel", "happy")
     elif k in ("act", "outro"):
         do, feel = s.get("do", "hug"), "happy"
+    elif k == "open":                                # H19 acilis: o cekimin oyuncusu (ya da herkes) hareket eder
+        if everyone or speaker == name:
+            do, feel = s.get("do", "dance"), s.get("feel", "happy")
     elif k == "intro":
         do, feel = ("intro" if name == "dino" else "groove"), "happy"
     tr = S.trouble
@@ -553,7 +582,7 @@ def draw(c, t, P, places, spr, f, fw=r.W, fh=r.H, short=None, hud=True, shot=Non
     elif s["kind"] == "outro":
         dx = S.xs.get("dino", 960)
         r.iris(c, r.W / 2 + (dx - cx) * z, r.H / 2 + (FEET - 230 - cy) * z, (tl - 0.3) / 1.1)
-    n = len(P.stories)                                       # hikaye gostergesi (biriken ilerleme)
+    n = len(P.stories) if s["kind"] != "open" else 0          # hikaye gostergesi (H19: acilista yok)
     for i in range(n):
         x, y = r.W / 2 + (i - (n - 1) / 2) * 70, 42
         done = t >= P.stories[i].end and P.stories[i].end > 0

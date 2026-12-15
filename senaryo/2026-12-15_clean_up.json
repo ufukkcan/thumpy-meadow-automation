@@ -1,0 +1,243 @@
+{
+  "title": "Clean Up, Kitten! Christmas Clean Up Song | Thumpy Meadow",
+  "title_rest": "Clean Up, Kitten!",
+  "title_phrases": [
+    "clean up song for kids",
+    "clean up song",
+    "tidy up song for kids",
+    "christmas songs for toddlers",
+    "kids routine song"
+  ],
+  "description_intro": "After the Christmas gifts, Dino and his friends clean up together: they find the ball, the teddy bear, a lost crayon and the snow toys. Sing along with Kitten, Puppy, Chick and Piglet and see how fun cleaning up can be!",
+  "learning_points": [
+    "Cleaning up and tidying toys together",
+    "Helping a friend find a lost crayon",
+    "Teamwork: pulling together to help a friend",
+    "Toy and Christmas words: ball, teddy, puzzle, crayon, scarf, gloves"
+  ],
+  "tags": [
+    "clean up song",
+    "clean up song for kids",
+    "tidy up song",
+    "christmas song for kids",
+    "christmas songs for toddlers",
+    "kids routine song",
+    "good habits for kids",
+    "jingle bells for kids",
+    "old macdonald",
+    "nursery rhymes",
+    "toddler songs",
+    "preschool learning",
+    "kids cartoon",
+    "kitten puppy chick piglet"
+  ],
+  "hashtags": [
+    "CleanUpSong",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "localizations": {
+    "es": {
+      "title": "A Recoger, Gatito! Cancion para Recoger de Navidad | Thumpy Meadow",
+      "description": "Despues de los regalos de Navidad, Dino y sus amigos recogen juntos: la pelota, el osito, un crayon perdido y los juguetes de nieve. Canta con Gatito, Perrito, Pollito y Cerdito!"
+    },
+    "pt": {
+      "title": "Hora de Arrumar, Gatinho! Cancao de Arrumar de Natal | Thumpy Meadow",
+      "description": "Depois dos presentes de Natal, Dino e seus amigos arrumam juntos: a bola, o ursinho, um giz de cera perdido e os brinquedos de neve. Cante com Gatinho, Cachorrinho, Pintinho e Porquinho!"
+    },
+    "tr": {
+      "title": "Hadi Toplayalim, Kedicik! Yilbasi Toplama Sarkisi | Thumpy Meadow",
+      "description": "Yilbasi hediyelerinden sonra Dino ve arkadaslari birlikte topluyor: top, oyuncak ayi, kayip boya kalemi ve kar oyuncaklari. Kedi, Kopek, Civciv ve Domuzcuk ile birlikte soyle!"
+    },
+    "id": {
+      "title": "Ayo Beres-Beres, Anak Kucing! Lagu Merapikan Natal | Thumpy Meadow",
+      "description": "Setelah hadiah Natal, Dino dan teman-temannya merapikan bersama: bola, boneka beruang, krayon yang hilang dan mainan salju. Bernyanyilah bersama Kucing, Anjing, Anak Ayam dan Babi!"
+    }
+  },
+  "stories": [
+    {
+      "name": "Clean Up, Kitten!",
+      "song_title": "Clean Up Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "mary",
+      "cast": ["kitten", "puppy"],
+      "props": ["christmas_tree", "gift"],
+      "hook": [
+        {"who": "kitten", "say": "I do not want to clean up!", "feel": "sad", "do": "look"}
+      ],
+      "trouble": {"who": "kitten", "look": "sad", "until": 4},
+      "verses": [
+        {"focus": "kitten", "do": "look", "feel": "sad", "lines": [
+          "Kitten does not want to clean,",
+          "Want to clean, want to clean,",
+          "Kitten does not want to clean up,",
+          "Oh no, Kitten, no!"]},
+        {"focus": "puppy", "do": "jump", "feel": "happy", "show": "ball", "lines": [
+          "Puppy finds a bouncy ball,",
+          "Bouncy ball, bouncy ball,",
+          "Puppy picks up the bouncy ball,",
+          "Bounce, bounce, bounce, hooray!"]},
+        {"focus": "dino", "do": "clap", "feel": "happy", "show": "puzzle", "lines": [
+          "Here's a little puzzle piece,",
+          "Puzzle piece, puzzle piece,",
+          "Dino picks up the puzzle piece,",
+          "Clean up can be fun!"]},
+        {"focus": "kitten", "do": "jump", "feel": "happy", "show": "teddy", "lines": [
+          "Kitten sees her teddy bear,",
+          "Teddy bear, teddy bear,",
+          "Kitten picks up her teddy bear,",
+          "Now she wants to help!"]},
+        {"focus": "dino", "do": "dance", "feel": "happy", "lines": [
+          "Clean up, clean up, everyone,",
+          "Everyone, everyone,",
+          "Clean up, clean up, everyone helps,",
+          "Merry Christmas, friends!"]}
+      ],
+      "ending": {"who": "kitten", "say": "Yay! Clean up is fun!", "do": "dance"},
+      "next": "Oh! Where did my crayon go?"
+    },
+    {
+      "name": "Find the Crayon, Chick!",
+      "song_title": "Crayon Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "jacques",
+      "cast": ["chick", "piglet"],
+      "props": ["books", "bell"],
+      "hook": [
+        {"who": "chick", "say": "Oh no! Where is my crayon?", "feel": "sad", "do": "look"}
+      ],
+      "trouble": {"who": "chick", "look": "sad", "until": 4},
+      "verses": [
+        {"focus": "chick", "do": "look", "feel": "sad", "lines": [
+          "Where's my crayon? Where's my crayon?",
+          "Little Chick looks and looks,",
+          "I want to draw, I want to draw a Christmas tree,",
+          "Where, oh where can it be?"]},
+        {"focus": "piglet", "do": "point", "feel": "happy", "show": "paintbrush", "lines": [
+          "Piglet finds a little paintbrush,",
+          "Not the crayon, no no,",
+          "Piglet picks it up and says, Let's keep on looking,",
+          "Let us look high and low!"]},
+        {"focus": "dino", "do": "think", "feel": "think", "show": "palette", "lines": [
+          "Dino finds a painting palette,",
+          "Not the crayon, no no,",
+          "Dino picks it up and says, Let's keep on looking,",
+          "Where, oh where can it be?"]},
+        {"focus": "chick", "do": "flap", "feel": "happy", "show": "crayon", "lines": [
+          "Look, there it is! Look, there it is!",
+          "Chick has found her crayon,",
+          "Thank you, friends, for helping me, thank you, thank you, friends,",
+          "Hooray, hip hip hooray!"]},
+        {"focus": "dino", "do": "dance", "feel": "happy", "lines": [
+          "Crayon, paintbrush, and the palette,",
+          "We pick them all up now,",
+          "Ding dong, the Christmas bell is ringing, ding ding dong,",
+          "All clean now, hip hooray!"]}
+      ],
+      "ending": {"who": "chick", "say": "Hooray! I found my crayon!", "do": "clap"},
+      "next": "Brr! Let's bring the snow toys in!"
+    },
+    {
+      "name": "Snow Toys Clean Up!",
+      "song_title": "Snow Toys Song",
+      "place": "snow",
+      "weather": "snow",
+      "clears": false,
+      "melody": "jingle",
+      "cast": ["piglet", "puppy"],
+      "props": ["sled", "snowman"],
+      "hook": [
+        {"who": "piglet", "say": "Help! I am stuck in the snow!", "feel": "scared", "do": "shiver"}
+      ],
+      "trouble": {"who": "piglet", "look": "stuck", "until": 3},
+      "verses": [
+        {"focus": "piglet", "do": "shiver", "feel": "scared", "lines": [
+          "Jingle bells, jingle bells,",
+          "Piglet is stuck now!",
+          "Deep, deep in the snow, she cannot move,",
+          "Oh no, who can help her?",
+          "Jingle bells, jingle bells,",
+          "Puppy hears her call!",
+          "Dino and Puppy run through the snow,",
+          "Hold on, Piglet, hold!"]},
+        {"focus": "dino", "do": "run", "feel": "happy", "lines": [
+          "Pull, pull, pull together,",
+          "Ready, steady, pull!",
+          "Puppy pulls and Dino pulls so hard,",
+          "Almost, almost out now!",
+          "Jingle bells, jingle bells,",
+          "One more pull, let's go!",
+          "Wiggle, wiggle, wiggle, little pig,",
+          "Hold on, hold on tight!"]},
+        {"focus": "piglet", "do": "jump", "feel": "happy", "show": "scarf", "lines": [
+          "Jingle bells, jingle bells,",
+          "Pop! And she is out!",
+          "Piglet jumps and laughs and shakes the snow,",
+          "Thank you, thank you, my friends!",
+          "Jingle bells, jingle bells,",
+          "Pick the scarf up, too,",
+          "Pick up all the snow toys, one by one,",
+          "Bring them home with us!"]},
+        {"focus": "puppy", "do": "dance", "feel": "happy", "show": "gloves", "lines": [
+          "Jingle bells, jingle bells,",
+          "Gloves for Puppy, too!",
+          "Scarf and gloves, the sled and all the toys,",
+          "All the toys are found now!",
+          "Jingle bells, jingle bells,",
+          "Time to go inside!",
+          "Warm and cozy, we will go back home,",
+          "Merry Christmas, all!"]}
+      ],
+      "ending": {"who": "piglet", "say": "Hooray! We picked up the snow toys!", "do": "dance"},
+      "next": "Look! Is our room all tidy?"
+    },
+    {
+      "name": "Tidy Room Party!",
+      "song_title": "Tidy Room Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "oldmac",
+      "cast": ["kitten", "chick"],
+      "props": ["christmas_tree", "gift"],
+      "hook": [
+        {"who": "chick", "say": "Is our room all clean now?", "feel": "think", "do": "think"}
+      ],
+      "verses": [
+        {"focus": "dino", "do": "clap", "feel": "happy", "show": "ball", "lines": [
+          "Dino has a tidy room,",
+          "E I E I O",
+          "And in his room he has a ball,",
+          "E I E I O",
+          "With a bounce bounce here and a bounce bounce there,",
+          "Here a bounce, there a bounce, everywhere a bounce bounce,",
+          "Dino has a tidy room,",
+          "E I E I O"]},
+        {"focus": "kitten", "do": "dance", "feel": "happy", "show": "teddy", "lines": [
+          "Kitten helps to tidy up,",
+          "E I E I O",
+          "And in her arms she has her bear,",
+          "E I E I O",
+          "With a hug hug here and a hug hug there,",
+          "Here a hug, there a hug, everywhere a hug hug,",
+          "Kitten helps to tidy up,",
+          "E I E I O"]},
+        {"focus": "chick", "do": "flap", "feel": "happy", "show": "books", "lines": [
+          "Chick can help to tidy too,",
+          "E I E I O",
+          "And in her wings she has the books,",
+          "E I E I O",
+          "With a read read here and a read read there,",
+          "Here a read, there a read, everywhere a read read,",
+          "Merry Christmas, tidy room,",
+          "E I E I O"]}
+      ],
+      "ending": {"who": "dino", "say": "Hooray! Our room is so tidy!", "do": "hug"}
+    }
+  ],
+  "goodbye": "Bye bye, friends! See you next time!"
+}
