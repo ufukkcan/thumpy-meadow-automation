@@ -22,6 +22,9 @@
   ],
   "seconds": 3.0
  },
+ "seed_requested": 1,
+ "seed_used": 1,
+ "screen": [],
  "extra": {
   "toy_counts": {
    "purple_ring": 5,
@@ -2335,8 +2338,8 @@
   "blender": "4.2.3 LTS",
   "cpu": 4,
   "frames_done": 72,
-  "first_s": 12.91,
-  "mean_s": 11.75,
-  "total_min": 14.1
+  "first_s": 12.68,
+  "mean_s": 11.64,
+  "total_min": 14.0
  }
 }
