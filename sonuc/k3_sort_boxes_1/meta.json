@@ -23,6 +23,20 @@
   ],
   "seconds": 6.0
  },
+ "seed_requested": 1,
+ "seed_used": 1,
+ "screen": [
+  {
+   "seed": 1,
+   "ok": true,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 12,
+    "wrong_box": 0,
+    "outside": 0
+   }
+  }
+ ],
  "extra": {
   "drop_plan": [
    {
@@ -1761,8 +1775,8 @@
   "blender": "4.2.3 LTS",
   "cpu": 4,
   "frames_done": 144,
-  "first_s": 16.28,
-  "mean_s": 15.29,
-  "total_min": 36.7
+  "first_s": 23.11,
+  "mean_s": 21.33,
+  "total_min": 51.2
  }
 }
