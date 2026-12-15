@@ -5,7 +5,7 @@
   "backdrop": "pink_purple",
   "box_colors": [
    "orange",
-   "yellow",
+   "green",
    "blue"
   ],
   "shapes": [
@@ -47,8 +47,8 @@
     "late": false
    },
    {
-    "obj": "yellow_disc_01",
-    "box": "yellow",
+    "obj": "green_disc_01",
+    "box": "green",
     "land_t": 1.5,
     "release_frame": 13,
     "late": false
@@ -68,8 +68,8 @@
     "late": false
    },
    {
-    "obj": "yellow_ball_04",
-    "box": "yellow",
+    "obj": "green_ball_04",
+    "box": "green",
     "land_t": 2.4,
     "release_frame": 35,
     "late": false
@@ -89,8 +89,8 @@
     "late": false
    },
    {
-    "obj": "yellow_disc_07",
-    "box": "yellow",
+    "obj": "green_disc_07",
+    "box": "green",
     "land_t": 3.3,
     "release_frame": 54,
     "late": false
@@ -110,8 +110,8 @@
     "late": false
    },
    {
-    "obj": "yellow_ball_10",
-    "box": "yellow",
+    "obj": "green_ball_10",
+    "box": "green",
     "land_t": 4.2,
     "release_frame": 76,
     "late": false
@@ -126,7 +126,7 @@
   ],
   "box_x": {
    "orange": -2.7,
-   "yellow": 0.0,
+   "green": 0.0,
    "blue": 2.7
   }
  },
@@ -145,7 +145,7 @@
   {
    "t": 1.458,
    "frame": 36,
-   "obj": "yellow_disc_01",
+   "obj": "green_disc_01",
    "strength": 3.22
   },
   {
@@ -163,7 +163,7 @@
   {
    "t": 2.417,
    "frame": 59,
-   "obj": "yellow_ball_04",
+   "obj": "green_ball_04",
    "strength": 5.16
   },
   {
@@ -181,7 +181,7 @@
   {
    "t": 3.292,
    "frame": 80,
-   "obj": "yellow_disc_07",
+   "obj": "green_disc_07",
    "strength": 5.91
   },
   {
@@ -199,7 +199,7 @@
   {
    "t": 4.167,
    "frame": 101,
-   "obj": "yellow_ball_10",
+   "obj": "green_ball_10",
    "strength": 6.33
   },
   {
@@ -372,7 +372,7 @@
      0.43
     ]
    ],
-   "yellow_disc_01": [
+   "green_disc_01": [
     [
      -0.402,
      0.016,
@@ -753,7 +753,7 @@
      0.305
     ]
    ],
-   "yellow_ball_04": [
+   "green_ball_04": [
     [
      0.466,
      -0.019,
@@ -1134,7 +1134,7 @@
      0.43
     ]
    ],
-   "yellow_disc_07": [
+   "green_disc_07": [
     [
      -0.479,
      -0.031,
@@ -1515,7 +1515,7 @@
      0.385
     ]
    ],
-   "yellow_ball_10": [
+   "green_ball_10": [
     [
      0.465,
      0.012,
@@ -1775,8 +1775,8 @@
   "blender": "4.2.3 LTS",
   "cpu": 4,
   "frames_done": 144,
-  "first_s": 23.11,
-  "mean_s": 21.33,
-  "total_min": 51.2
+  "first_s": 11.28,
+  "mean_s": 10.44,
+  "total_min": 25.1
  }
 }
