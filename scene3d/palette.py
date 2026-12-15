@@ -20,7 +20,7 @@ BACKDROPS = {
 }
 # fonla karismasin diye kap/nesne renginden cikarilacaklar
 BACKDROP_CLASH = {
-    "pink_purple": {"pink", "purple"},
+    "pink_purple": {"pink", "purple", "red"},     # 12-15: pembe fonda kirmizi mercana kayiyor (sort_boxes 1004)
     "sky_blue": {"blue"},
     "mint_teal": {"green"},
     "peach_orange": {"orange"},

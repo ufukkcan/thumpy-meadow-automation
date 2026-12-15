@@ -151,24 +151,106 @@ def open_box(sc, name, hexcol, center, iw, idp, ih, th, eye_scale=1.0):
     rigid(w, "PASSIVE", "MESH", bounce=0.3)
     w.rigid_body.mesh_source = "FINAL"                  # carpisma kalin kabuga gore (Solidify dahil)
     # gozler (K1 kabinda: yaricap 0,2, x +-0,5, z = yuksekligin ~%49'u)
-    k = eye_scale
+    eyes(cx, cy - (idp / 2 + th) - 0.02, 0.49 * (ih + th), eye_scale)
+    return w
+
+
+def _shell(sc, name, bm, hexcol, th, offset, bevel=0.05, collide=True, round_shade=True):
+    """bmesh yuzeyinden kalin kabuk nesnesi (Solidify + Bevel); collide: pasif MESH carpisma (FINAL, kalinlik dahil)."""
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    w = bpy.data.objects.new(name, me)
+    sc.collection.objects.link(w)
+    sol = w.modifiers.new("kalinlik", "SOLIDIFY")
+    sol.thickness, sol.offset, sol.use_even_offset, sol.use_rim = th, offset, True, True
+    if bevel:
+        bev = w.modifiers.new("bevel", "BEVEL")
+        bev.width, bev.segments = bevel, 3
+        bev.limit_method = "ANGLE"
+    if round_shade:                                     # yuvarlak yuzey (havuz, tup); duz oluk duz golgelenir
+        smooth(w)
+    w.data.materials.append(toy_material(name, hexcol, rough=0.22, coat=0.6))
+    if collide:
+        rigid(w, "PASSIVE", "MESH", bounce=0.3)
+        w.rigid_body.mesh_source = "FINAL"
+    return w
+
+
+def open_tub(sc, name, hexcol, center, r, ih, th, eye_scale=1.0, segments=48):
+    """Gozlu acik yuvarlak havuz: ustu acik silindir (yan + taban) tek parca kabuk, kalinlik iceri.
+    center (x, y) taban merkezi; r ic yaricap, ih ic yukseklik, th duvar/taban kalinligi."""
+    cx, cy = center
+    ro, h = r + th, ih + th
+    bm = bmesh.new()
+    bot = [bm.verts.new((cx + ro * math.cos(2 * math.pi * i / segments), cy + ro * math.sin(2 * math.pi * i / segments),
+                         0.0)) for i in range(segments)]
+    top = [bm.verts.new((v.co.x, v.co.y, h)) for v in bot]
+    for i in range(segments):
+        j = (i + 1) % segments
+        bm.faces.new((bot[i], bot[j], top[j], top[i]))   # disa bakan (saat yonu tersi, disaridan)
+    bm.faces.new(list(reversed(bot)))                     # taban, normal -z
+    w = _shell(sc, name, bm, hexcol, th, -1.0, bevel=0.04)
+    eyes(cx, lambda dx: cy - math.sqrt(ro * ro - dx * dx) - 0.02, 0.49 * h, eye_scale)   # egri yuzeye otursun
+    return w
+
+
+def chute(sc, name, hexcol, x, start, end, w, h, th):
+    """Oluk (rampa): U kesitli egik kanal, basinda arka duvar. start/end: taban (y, z); w ic genislik, h kenar.
+    Kenarlar dusey; kalinlik ortalanmis (offset 0) -> yuz yonu onemsiz. Pasif MESH carpisma."""
+    (y0, z0), (y1, z1) = start, end
+    hw = w / 2
+    bm = bmesh.new()
+
+    def row(y, z):
+        return [bm.verts.new((x - hw, y, z + h)), bm.verts.new((x - hw, y, z)),
+                bm.verts.new((x + hw, y, z)), bm.verts.new((x + hw, y, z + h))]
+
+    a, b = row(y0, z0), row(y1, z1)
+    for k in range(3):                                    # sol kenar, taban, sag kenar
+        bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
+    bm.faces.new((a[0], a[1], a[2], a[3]))                # arka duvar (top geriye kacmasin)
+    return _shell(sc, name, bm, hexcol, th, 0.0, bevel=0.02, round_shade=False)
+
+
+def tube(sc, name, hexcol, center, r, z0, z1, segments=40):
+    """Gorsel top tupu (carpismasiz, ustu ve alti acik): bekleyen toplari saklar, birakilan top icinden duser."""
+    cx, cy = center
+    bm = bmesh.new()
+    lo = [bm.verts.new((cx + r * math.cos(2 * math.pi * i / segments), cy + r * math.sin(2 * math.pi * i / segments),
+                        z0)) for i in range(segments)]
+    hi = [bm.verts.new((v.co.x, v.co.y, z1)) for v in lo]
+    for i in range(segments):
+        j = (i + 1) % segments
+        bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    return _shell(sc, name, bm, hexcol, 0.06, 1.0, bevel=0.0, collide=False)
+
+
+def eyes(cx, fy, ez, k=1.0):
+    """Kap/havuz on yuzune iki goz (beyaz + bebek). fy: on yuzun y'si ya da f(dx) -> y (yuvarlak havuz), ez: goz z."""
     white = bpy.data.materials.get("goz_beyaz") or toy_material("goz_beyaz", "#FFFFFF", rough=0.3, coat=0.3)
     black = bpy.data.materials.get("goz_bebek") or toy_material("goz_bebek", "#1E1430", rough=0.15, coat=0.8)
-    fy = cy - (idp / 2 + th) - 0.02
-    ez = 0.49 * (ih + th)
     for sx in (-0.5 * k, 0.5 * k):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2 * k, location=(cx + sx, fy, ez), segments=32, ring_count=16)
+        if callable(fy):                                # egri yuzey: konum + yuzeye teget donus (z ekseni)
+            y, ang = fy(sx), math.atan((fy(sx + 1e-3) - fy(sx - 1e-3)) / 2e-3)
+        else:
+            y, ang = fy, 0.0
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2 * k, location=(cx + sx, y, ez), segments=32, ring_count=16)
         e = bpy.context.active_object
         e.scale = (1.0, 0.35, 1.25)
+        e.rotation_euler = (0.0, 0.0, ang)
         e.data.materials.append(white)
         smooth(e)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1 * k, location=(cx + sx + 0.03 * k, fy - 0.06 * k, ez - 0.04 * k),
-                                             segments=24, ring_count=12)
+        px, py = 0.03 * k, -0.06 * k                   # bebek: goz merkezine gore (donuse uyar)
+        bpy.ops.mesh.primitive_uv_sphere_add(
+            radius=0.1 * k, segments=24, ring_count=12,
+            location=(cx + sx + px * math.cos(ang) - py * math.sin(ang), y + px * math.sin(ang) + py * math.cos(ang),
+                      ez - 0.04 * k))
         p = bpy.context.active_object
         p.scale = (1.0, 0.4, 1.3)
+        p.rotation_euler = (0.0, 0.0, ang)
         p.data.materials.append(black)
         smooth(p)
-    return w
 
 
 TOY_BOUNCE, TOY_FRICTION, TOY_DAMP = 0.2, 0.7, (0.15, 0.3)   # K1: 0.45/0.5 ile kaptan tasiyordu

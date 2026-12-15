@@ -18,13 +18,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [sort_boxes]
-        seed: [1, 2, 3, 4]              # 12-15: on simulasyon elemesi + renk kurali testi
+        kind: [ramp_pool]               # 12-15: K3 (c) rampadan havuza
+        seed: [1, 2, 3]
         seconds: [6]
-        include:                    # kap tek parca kabuga gecti -> rain_box gerilemesi (doluluk, sizan)
-          - kind: rain_box
+        include:                        # core.eyes ayrildi + pembe fonda kirmizi yok -> sort_boxes gerilemesi
+          - kind: sort_boxes
             seed: 1
-            seconds: 3
+            seconds: 6
     steps:
       - uses: actions/checkout@v4
       - name: Blender kur (resmi 4.2 LTS; indirilemezse Ubuntu paketi)

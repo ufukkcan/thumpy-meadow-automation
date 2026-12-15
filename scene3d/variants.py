@@ -52,7 +52,28 @@ def sort_boxes(seed):
     }
 
 
-KINDS = {"rain_box": rain_box, "sort_boxes": sort_boxes}
+def ramp_pool(seed):
+    """'Rampadan havuza': 3 serit rengi (fonla catismayan, birbirine yakin olmayan), serit basi 2-3 top, sira, kamera."""
+    rnd = random.Random(f"ramp_pool:{seed}")
+    backdrop = rnd.choice(sorted(palette.BACKDROPS))
+    usable = sorted(set(palette.COLORS) - palette.BACKDROP_CLASH[backdrop])
+    lanes = rnd.sample(usable, 3)
+    while not palette.distinct(lanes):
+        lanes = rnd.sample(usable, 3)
+    return {
+        "kind": "ramp_pool",
+        "seed": seed,
+        "backdrop": backdrop,
+        "lane_colors": lanes,
+        "per_lane": rnd.randint(2, 3),               # tup katlari: ust kat dusus hizi havuz sinirinda (ramp_pool.flight)
+        "order": rnd.choice(("round_robin", "runs", "shuffled")),
+        "camera": rnd.choice(("dolly_in", "orbit_left", "orbit_right")),
+        "gravity": round(rnd.uniform(6.0, 8.0), 2),
+        "concepts": ["colors", "matching", "counting"],
+    }
+
+
+KINDS = {"rain_box": rain_box, "sort_boxes": sort_boxes, "ramp_pool": ramp_pool}
 
 
 def pick(kind, seed):
