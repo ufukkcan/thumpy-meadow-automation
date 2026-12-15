@@ -1,0 +1,154 @@
+BASLIK: Clean Up Song | Clean Up, Kitten! | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 120 adet bulundu
+- "clean up song for kids": ilk 10 medyan izlenme 41.2M, medyan abone 2.6M
+- "clean up song": ilk 10 medyan izlenme 29.6M, medyan abone 1.9M
+SECILEN: "clean up song" (gercek aranan, rekabet en dusuk)
+Tahmini sure: ~9.4 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: Clean Up, Kitten! -- yer: home, melodi: Mary Had a Little Lamb, kadro: Dino + kitten, puppy ===
+  [sahnede: christmas_tree, gift]
+  [sorunda: kitten (sad), 4. kitada kurtulur]
+- kitten: I do not want to clean up!
+  ~ Kita 1 (odak: kitten, hareket: look)
+    Kitten does not want to clean,
+    Want to clean, want to clean,
+    Kitten does not want to clean up,
+    Oh no, Kitten, no!
+  ~ Kita 2 (odak: puppy, hareket: jump, gorunur: ball)
+    Puppy finds a bouncy ball,
+    Bouncy ball, bouncy ball,
+    Puppy picks up the bouncy ball,
+    Bounce, bounce, bounce, hooray!
+  ~ Kita 3 (odak: dino, hareket: clap, gorunur: puzzle)
+    Here's a little puzzle piece,
+    Puzzle piece, puzzle piece,
+    Dino picks up the puzzle piece,
+    Clean up can be fun!
+  ~ Kita 4 (odak: kitten, hareket: jump, gorunur: teddy)
+    Kitten sees her teddy bear,
+    Teddy bear, teddy bear,
+    Kitten picks up her teddy bear,
+    Now she wants to help!
+  ~ Kita 5 (odak: dino, hareket: dance)
+    Clean up, clean up, everyone,
+    Everyone, everyone,
+    Clean up, clean up, everyone helps,
+    Merry Christmas, friends!
+- kitten: Yay! Clean up is fun!  [hep birlikte: dance]
+- dino: Oh! Where did my crayon go?  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Find the Crayon, Chick! -- yer: home, melodi: Frere Jacques, kadro: Dino + chick, piglet ===
+  [sahnede: books, bell]
+  [sorunda: chick (sad), 4. kitada kurtulur]
+- chick: Oh no! Where is my crayon?
+  ~ Kita 1 (odak: chick, hareket: look)
+    Where's my crayon? Where's my crayon?
+    Little Chick looks and looks,
+    I want to draw, I want to draw a Christmas tree,
+    Where, oh where can it be?
+  ~ Kita 2 (odak: piglet, hareket: point, gorunur: paintbrush)
+    Piglet finds a little paintbrush,
+    Not the crayon, no no,
+    Piglet picks it up and says, Let's keep on looking,
+    Let us look high and low!
+  ~ Kita 3 (odak: dino, hareket: think, gorunur: palette)
+    Dino finds a painting palette,
+    Not the crayon, no no,
+    Dino picks it up and says, Let's keep on looking,
+    Where, oh where can it be?
+  ~ Kita 4 (odak: chick, hareket: flap, gorunur: crayon)
+    Look, there it is! Look, there it is!
+    Chick has found her crayon,
+    Thank you, friends, for helping me, thank you, thank you, friends,
+    Hooray, hip hip hooray!
+  ~ Kita 5 (odak: dino, hareket: dance)
+    Crayon, paintbrush, and the palette,
+    We pick them all up now,
+    Ding dong, the Christmas bell is ringing, ding ding dong,
+    All clean now, hip hooray!
+- chick: Hooray! I found my crayon!  [hep birlikte: clap]
+- dino: Brr! Let's bring the snow toys in!  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Snow Toys Clean Up! -- yer: snow, hava: snow, melodi: Jingle Bells, kadro: Dino + piglet, puppy ===
+  [sahnede: sled, snowman]
+  [sorunda: piglet (stuck), 3. kitada kurtulur]
+- piglet: Help! I am stuck in the snow!
+  ~ Kita 1 (odak: piglet, hareket: shiver)
+    Jingle bells, jingle bells,
+    Piglet is stuck now!
+    Deep, deep in the snow, she cannot move,
+    Oh no, who can help her?
+    Jingle bells, jingle bells,
+    Puppy hears her call!
+    Dino and Puppy run through the snow,
+    Hold on, Piglet, hold!
+  ~ Kita 2 (odak: dino, hareket: run)
+    Pull, pull, pull together,
+    Ready, steady, pull!
+    Puppy pulls and Dino pulls so hard,
+    Almost, almost out now!
+    Jingle bells, jingle bells,
+    One more pull, let's go!
+    Wiggle, wiggle, wiggle, little pig,
+    Hold on, hold on tight!
+  ~ Kita 3 (odak: piglet, hareket: jump, gorunur: scarf)
+    Jingle bells, jingle bells,
+    Pop! And she is out!
+    Piglet jumps and laughs and shakes the snow,
+    Thank you, thank you, my friends!
+    Jingle bells, jingle bells,
+    Pick the scarf up, too,
+    Pick up all the snow toys, one by one,
+    Bring them home with us!
+  ~ Kita 4 (odak: puppy, hareket: dance, gorunur: gloves)
+    Jingle bells, jingle bells,
+    Gloves for Puppy, too!
+    Scarf and gloves, the sled and all the toys,
+    All the toys are found now!
+    Jingle bells, jingle bells,
+    Time to go inside!
+    Warm and cozy, we will go back home,
+    Merry Christmas, all!
+- piglet: Hooray! We picked up the snow toys!  [hep birlikte: dance]
+- dino: Look! Is our room all tidy?  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Tidy Room Party! -- yer: home, melodi: Old MacDonald, kadro: Dino + kitten, chick ===
+  [sahnede: christmas_tree, gift]
+  [sorunda: chick (scared), 3. kitada kurtulur]
+- chick: Is our room all clean now?
+  ~ Kita 1 (odak: dino, hareket: clap, gorunur: ball)
+    Dino has a tidy room,
+    E I E I O
+    And in his room he has a ball,
+    E I E I O
+    With a bounce bounce here and a bounce bounce there,
+    Here a bounce, there a bounce, everywhere a bounce bounce,
+    Dino has a tidy room,
+    E I E I O
+  ~ Kita 2 (odak: kitten, hareket: dance, gorunur: teddy)
+    Kitten helps to tidy up,
+    E I E I O
+    And in her arms she has her bear,
+    E I E I O
+    With a hug hug here and a hug hug there,
+    Here a hug, there a hug, everywhere a hug hug,
+    Kitten helps to tidy up,
+    E I E I O
+  ~ Kita 3 (odak: chick, hareket: flap, gorunur: books)
+    Chick can help to tidy too,
+    E I E I O
+    And in her wings she has the books,
+    E I E I O
+    With a read read here and a read read there,
+    Here a read, there a read, everywhere a read read,
+    Merry Christmas, tidy room,
+    E I E I O
+- dino: Hooray! Our room is so tidy!  [hep birlikte: hug]
+
+- dino: Bye bye, friends! See you next time!
+
+ETIKETLER: clean up song, clean up song for kids, tidy up song, christmas song for kids, christmas songs for toddlers, kids routine song, good habits for kids, jingle bells for kids, old macdonald, nursery rhymes, toddler songs, preschool learning, kids cartoon, kitten puppy chick piglet, Thumpy Meadow
+HASHTAG: #CleanUpSong #KidsSongs #ThumpyMeadow
+DIL BASLIKLARI: es: A Recoger, Gatito! Cancion para Recoger de Navidad | Thumpy Meadow | pt: Hora de Arrumar, Gatinho! Cancao de Arrumar de Natal | Thumpy Meadow | tr: Hadi Toplayalim, Kedicik! Yilbasi Toplama Sarkisi | Thumpy Meadow | id: Ayo Beres-Beres, Anak Kucing! Lagu Merapikan Natal | Thumpy Meadow
