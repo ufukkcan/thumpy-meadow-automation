@@ -72,8 +72,30 @@ def ramp_pool(seed):
         "concepts": ["colors", "matching", "counting"],
     }
 
+def tower_topple(seed):
+    """'Kule dizme + yikma': 4-5 farkli renkte blok (sayma 1..n), vurucu top rengi, kamera, yercekimi."""
+    rnd = random.Random(f"tower_topple:{seed}")
+    backdrop = rnd.choice(sorted(palette.BACKDROPS))
+    usable = sorted(set(palette.COLORS) - palette.BACKDROP_CLASH[backdrop])
+    if not palette.distinct(usable):              # kirmizi + pembe ikisi de varsa birini cikar (tohumlu)
+        usable.remove(rnd.choice(("red", "pink")))
+    n = min(rnd.randint(4, 5), len(usable))
+    blocks = rnd.sample(usable, n)
+    rest = [c for c in usable if c not in blocks]
+    return {
+        "kind": "tower_topple",
+        "seed": seed,
+        "backdrop": backdrop,
+        "count": n,
+        "block_colors": blocks,                  # alttan uste
+        "ball_color": rnd.choice(rest or usable),
+        "camera": rnd.choice(("dolly_in", "orbit_left", "orbit_right")),
+        "gravity": round(rnd.uniform(6.0, 8.0), 2),
+        "concepts": ["counting", "colors", "cause_effect"],
+    }
 
-KINDS = {"rain_box": rain_box, "sort_boxes": sort_boxes, "ramp_pool": ramp_pool}
+
+KINDS = {"rain_box": rain_box, "sort_boxes": sort_boxes, "ramp_pool": ramp_pool, "tower_topple": tower_topple}
 
 
 def pick(kind, seed):

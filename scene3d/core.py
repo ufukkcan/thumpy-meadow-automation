@@ -195,16 +195,19 @@ def open_tub(sc, name, hexcol, center, r, ih, th, eye_scale=1.0, segments=48):
     return w
 
 
-def chute(sc, name, hexcol, x, start, end, w, h, th):
-    """Oluk (rampa): U kesitli egik kanal, basinda arka duvar. start/end: taban (y, z); w ic genislik, h kenar.
+def chute(sc, name, hexcol, x, start, end, w, h, th, along="y"):
+    """Oluk (rampa): U kesitli egik kanal, basinda arka duvar. start/end: taban (uzunluk ekseni, z); w ic genislik,
+    h kenar. along: uzunluk ekseni "y" (ramp_pool: arkadan one) ya da "x" (tower_topple: soldan saga); x: yanal konum.
     Kenarlar dusey; kalinlik ortalanmis (offset 0) -> yuz yonu onemsiz. Pasif MESH carpisma."""
     (y0, z0), (y1, z1) = start, end
     hw = w / 2
     bm = bmesh.new()
 
+    def v(lat, lng, z):
+        return bm.verts.new((lat, lng, z) if along == "y" else (lng, lat, z))
+
     def row(y, z):
-        return [bm.verts.new((x - hw, y, z + h)), bm.verts.new((x - hw, y, z)),
-                bm.verts.new((x + hw, y, z)), bm.verts.new((x + hw, y, z + h))]
+        return [v(x - hw, y, z + h), v(x - hw, y, z), v(x + hw, y, z), v(x + hw, y, z + h)]
 
     a, b = row(y0, z0), row(y1, z1)
     for k in range(3):                                    # sol kenar, taban, sag kenar
@@ -256,8 +259,9 @@ def eyes(cx, fy, ez, k=1.0):
 TOY_BOUNCE, TOY_FRICTION, TOY_DAMP = 0.2, 0.7, (0.15, 0.3)   # K1: 0.45/0.5 ile kaptan tasiyordu
 
 
-def toy(shape, loc, name, mat, rot):
-    """Parlak oyuncak (top / halka / disk / kup) + aktif kati cisim."""
+def toy(shape, loc, name, mat, rot, scale=1.0, mass=1.0):
+    """Parlak oyuncak (top / halka / disk / kup) + aktif kati cisim. scale: boyut carpani (tower_topple bloklari,
+    vurucu top); mass: kg (vurucu top agir)."""
     if shape == "ball":
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.23, location=loc, segments=32, ring_count=16)
         col, sm = "SPHERE", True
@@ -279,7 +283,10 @@ def toy(shape, loc, name, mat, rot):
     o.data.materials.append(mat)
     if sm:
         smooth(o)
+    if scale != 1.0:
+        o.scale = (scale, scale, scale)
     rigid(o, "ACTIVE", col, bounce=TOY_BOUNCE, friction=TOY_FRICTION, damp=TOY_DAMP)
+    o.rigid_body.mass = mass
     return o
 
 
