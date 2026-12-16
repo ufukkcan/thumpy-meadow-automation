@@ -1,5 +1,5 @@
 """Tur: kule dizme + yikma. Renkli bloklar tek tek yukaridan suzulup ust uste dizilir (1, 2, 3 ... sayma), sonra
-soldaki oluktan yuvarlanan agir top kulenin tabanina carpar, kule yikilir. Kavram: sayma + renkler + sebep-sonuc.
+soldaki oluktan ucan agir top kulenin ortasina carpar, kule yikilir. Kavram: sayma + renkler + sebep-sonuc.
 Yerlestirme: blok kinematik olarak kadraj ustunden hedefinin HOVER ustune yumusak iner (Bezier, sonda hiz 0),
 2 kare bekler, sonra dinamik olur ve HOVER kadar duser (isinlanma yok, lessons A17; yuksekten dusurme kuleyi bozar)."""
 import math
@@ -17,8 +17,11 @@ BALL_SCALE = 1.3
 BALL_R = 0.23 * BALL_SCALE
 BALL_MASS = 3.0
 CH_W, CH_H, CH_T = 0.8, 0.3, 0.06
-CH_START = (TOWER_X - 1.3 - 2.6, 1.15)     # oluk tabani (x, z): solda yuksek
-CH_END = (TOWER_X - 1.3, 0.05)             # zemine yakin biter, top zeminde yuvarlanip kuleye carpar
+# Oluk havada biter: top uctan ucup kuleye 2.-3. blok hizasinda (agirlik merkezi civari) carpar. Ilk tasarimda oluk
+# zeminde bitiyordu; top yavaslayip en alt bloga carpti, kule tek parca kaydi, yikilmadi (run 49745071545).
+GAP = 0.35                                  # oluk ucu ile top-kule temas noktasi arasi (x)
+CH_END = (TOWER_X - BLOCK / 2 - BALL_R - GAP, 0.87)
+CH_START = (CH_END[0] - 2.6, CH_END[1] + 1.1)   # oluk tabani (x, z): solda yuksek
 BALL_WAIT_DX = 0.35                 # top, oluk basindan bu kadar ileride bekler
 FIRST = 0.3                         # ilk blok inisinin basladigi an (sn)
 BLOCK_END = 0.35                    # son blok inisinin basladigi an = klibin %35'i (7 sn: carpma ~5,4 sn)
