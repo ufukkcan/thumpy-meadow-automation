@@ -14,9 +14,12 @@ if ROOT not in sys.path:
 
 from scene3d import variants  # noqa: E402
 
-# Render sn/kare tahmini: olculen en kotu deger. Hiz ture degil makineye bagli: K5d (run 49985225948) ayni gece
-# is 1'de yagmur 21,75 / kule 20,43, is 2-3'te tum turler ~12,4 sn/kare. K3: havuz 24'e kadar.
+# Render sn/kare: hiz ture degil makineye bagli (K5d: 17 klip 9,4-23,6, ortanca 14,5). Iki deger:
+# - SPF (en kotu): is, kendi makinesinin hizini olcmeden once bununla bekcilik yapar (yarim klip yok).
+# - PLAN_SPF (en hizli olculen): plan her ise bu hizla dolacak kadar klip sirasi verir; yavas makinede sigmayan
+#   klipler is icinde atlanir, katalogda kaydi tutulmaz -> tohum ertesi gece yeniden istenir.
 SPF = {"rain_box": 22.0, "sort_boxes": 22.0, "ramp_pool": 24.0, "tower_topple": 22.0}
+PLAN_SPF = 9.5
 CLIP_OVERHEAD = 180.0      # sn: Blender acilisi + on simulasyon elemesi (<= 9 aday) + ffmpeg + yukleme
 SETUP = 300.0              # sn: is basi Blender kurulumu
 
@@ -28,10 +31,17 @@ def load_catalog(path):
         return json.load(fh)
 
 
-def clip_estimate(kind):
-    """En uzun dogal sureyle (on elemede baska aday secilebilir) tahmini is suresi (sn)."""
+def clip_estimate(kind, spf=None):
+    """En uzun dogal sureyle (on elemede baska aday secilebilir) tahmini is suresi (sn).
+    spf verilmezse turun en kotu hizi (SPF) kullanilir."""
     frames = math.ceil(variants.SECONDS[kind][1] * 24)
-    return frames * SPF[kind] + CLIP_OVERHEAD
+    return frames * (spf or SPF[kind]) + CLIP_OVERHEAD
+
+
+def plan_estimate(kind):
+    """Plan sirasi icin iyimser tahmin: ortalama dogal sure x en hizli olculen hiz."""
+    lo, hi = variants.SECONDS[kind]
+    return math.ceil((lo + hi) / 2 * 24) * PLAN_SPF + CLIP_OVERHEAD
 
 
 def next_seeds(cat, kinds):
@@ -45,7 +55,8 @@ def next_seeds(cat, kinds):
 
 def plan(cat, jobs, hours, clips=0, kinds=None):
     """Turleri kutuphanedeki 'ok' klip sayisina gore (az olan once) sirayla dondurur; her klibi en az yuklu ise koyar.
-    clips=0: kapasite dolana kadar. Doner: [{"job", "clips", "est_min"}] (bos gruplar yok)."""
+    clips=0: en hizli makinede bile dolacak kadar (plan_estimate). est_min = o iyimser tahmin; gercek sure is
+    icinde olculen hizla belirlenir. Doner: [{"job", "clips", "est_min"}] (bos gruplar yok)."""
     kinds = sorted(kinds or variants.KINDS)
     have = {k: sum(1 for c in cat["clips"] if c["kind"] == k and c.get("status") == "ok") for k in kinds}
     order = sorted(kinds, key=lambda k: (have[k], k))
@@ -55,7 +66,7 @@ def plan(cat, jobs, hours, clips=0, kinds=None):
     i = 0
     while clips <= 0 or i < clips:
         kind = order[i % len(order)]
-        est = clip_estimate(kind)
+        est = plan_estimate(kind)
         j = min(range(jobs), key=lambda x: load[x])
         if load[j] + est > cap:
             break

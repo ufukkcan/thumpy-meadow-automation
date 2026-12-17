@@ -16,6 +16,7 @@ if ROOT not in sys.path:
 from scene3d import night_plan  # noqa: E402
 
 SETUP_USED = 300.0          # Blender kurulumu bu betikten once is suresinden yemis sayilir (night_plan.SETUP)
+MARGIN = 1.15               # olculen makine hizina pay (K5d: ayni makinede klipler arasi fark <= %10)
 UP = "scale=1920:1080:flags=lanczos"
 
 
@@ -97,16 +98,19 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     deadline = time.time() + a.hours * 3600 - SETUP_USED
     summary = []
+    seen = 0.0                                        # bu makinede olculen en yavas sn/kare (0: henuz olcum yok)
     for item in a.clips.split():
         kind, seed = item.split(":")
         left = deadline - time.time()
-        need = night_plan.clip_estimate(kind)
+        need = night_plan.clip_estimate(kind, seen * MARGIN if seen else None)
         if left < need:                               # yarim klip uretmektense hic baslama
             rec = {"kind": kind, "seed_requested": int(seed), "status": "atlandi",
                    "error": f"sure yetmedi: kalan {left / 60:.0f} dk < tahmin {need / 60:.0f} dk"}
         else:
             rec = run_clip(kind, int(seed), left - night_plan.CLIP_OVERHEAD, a.tag, outdir, a.blender,
                            not a.no_upload)
+            spf = ((rec.get("meta") or {}).get("render") or {}).get("mean_s") or 0.0
+            seen = max(seen, spf)
         rec["job"] = a.job
         fname = rec.get("name") or f"{kind}_{seed}_{rec['status']}"
         with open(os.path.join(outdir, f"{fname}.json"), "w", encoding="utf-8") as fh:

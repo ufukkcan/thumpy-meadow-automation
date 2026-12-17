@@ -38,10 +38,13 @@ def entry(rec, date, run_id):
 
 
 def merge(cat, recs, date, run_id):
-    """Ayni (tur, istenen tohum) zaten varsa (yeniden calistirma) satir guncellenir, kullanim gecmisi korunur."""
+    """Ayni (tur, istenen tohum) zaten varsa (yeniden calistirma) satir guncellenir, kullanim gecmisi korunur.
+    'atlandi' kaydedilmez: plan bilerek fazla klip sirasi verir; atlanan tohum ertesi gece yeniden istenir."""
     idx = {(c["kind"], c["seed_requested"]): i for i, c in enumerate(cat["clips"])}
     added = []
     for rec in recs:
+        if rec["status"] == "atlandi":
+            continue
         e = entry(rec, date, run_id)
         key = (e["kind"], e["seed_requested"])
         if key in idx:
@@ -91,7 +94,9 @@ def main():
     for e in added:
         by[e["status"]] = by.get(e["status"], 0) + 1
     ok_total = sum(1 for c in cat["clips"] if c["status"] == "ok")
-    print(f"KATALOG bu gece {len(added)} kayit {by}; kutuphanede toplam ok {ok_total}; seritler {len(strips)}")
+    skipped = sum(1 for r in recs if r["status"] == "atlandi")
+    print(f"KATALOG bu gece {len(added)} kayit {by}, atlanan {skipped} (kaydedilmedi); "
+          f"kutuphanede toplam ok {ok_total}; seritler {len(strips)}")
 
 
 if __name__ == "__main__":
