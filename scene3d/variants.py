@@ -6,6 +6,16 @@ from scene3d import palette
 
 CAMERA_PATHS = ("dolly_in", "orbit_left", "orbit_right", "crane_down")
 TOY_SHAPES = ("ball", "ring", "disc", "cube")
+# Tur basi dogal klip suresi (sn, en az-en cok; 0,5 adim). Olay bitince >= 1 sn durgun sonuc gorunsun (K5b, 12-17).
+# rain_box: oyuncaklar ~2,5 sn'de iner (sureye yayilmaz). sort_boxes: son inis klibin %75'i. ramp_pool: son birakma
+# %40 + dusus/yuvarlanma ~2,6 sn. tower_topple: bloklar sondan geriye planlanir (tower_topple.TAIL).
+SECONDS = {"rain_box": (4.0, 5.0), "sort_boxes": (6.0, 8.0), "ramp_pool": (6.0, 8.0), "tower_topple": (8.0, 9.0)}
+
+
+def _secs(rnd, kind):
+    """Tohumdan klip suresi; dict'in en sonunda cagrilir -> onceki parametreler (renk, sayi...) degismez."""
+    lo, hi = SECONDS[kind]
+    return round(rnd.uniform(lo, hi) * 2) / 2
 
 
 def rain_box(seed):
@@ -27,6 +37,7 @@ def rain_box(seed):
         "camera": rnd.choice(CAMERA_PATHS),
         "gravity": round(rnd.uniform(6.0, 8.0), 2),
         "concepts": ["colors", "shapes"],
+        "seconds": _secs(rnd, "rain_box"),
     }
 
 
@@ -49,6 +60,7 @@ def sort_boxes(seed):
         "camera": rnd.choice(("dolly_in", "orbit_left", "orbit_right")),   # crane_down: bekleyenler gorunur
         "gravity": round(rnd.uniform(6.0, 8.0), 2),
         "concepts": ["colors", "sorting", "counting"],
+        "seconds": _secs(rnd, "sort_boxes"),
     }
 
 
@@ -70,16 +82,17 @@ def ramp_pool(seed):
         "camera": rnd.choice(("dolly_in", "orbit_left", "orbit_right")),
         "gravity": round(rnd.uniform(6.0, 8.0), 2),
         "concepts": ["colors", "matching", "counting"],
+        "seconds": _secs(rnd, "ramp_pool"),
     }
 
 def tower_topple(seed):
-    """'Kule dizme + yikma': 4-5 farkli renkte blok (sayma 1..n), vurucu top rengi, kamera, yercekimi."""
+    """'Kule dizme + yikma': 3-5 farkli renkte blok (sayma 1..n), bloklardan ayri top rengi, kamera, yercekimi."""
     rnd = random.Random(f"tower_topple:{seed}")
     backdrop = rnd.choice(sorted(palette.BACKDROPS))
     usable = sorted(set(palette.COLORS) - palette.BACKDROP_CLASH[backdrop])
     if not palette.distinct(usable):              # kirmizi + pembe ikisi de varsa birini cikar (tohumlu)
         usable.remove(rnd.choice(("red", "pink")))
-    n = min(rnd.randint(4, 5), len(usable))
+    n = min(rnd.randint(4, 5), len(usable) - 1)  # top rengi bloklardan ayri kalsin (12-16: top = bir blok rengi)
     blocks = rnd.sample(usable, n)
     rest = [c for c in usable if c not in blocks]
     return {
@@ -88,10 +101,11 @@ def tower_topple(seed):
         "backdrop": backdrop,
         "count": n,
         "block_colors": blocks,                  # alttan uste
-        "ball_color": rnd.choice(rest or usable),
+        "ball_color": rnd.choice(rest),
         "camera": rnd.choice(("dolly_in", "orbit_left", "orbit_right")),
         "gravity": round(rnd.uniform(6.0, 8.0), 2),
         "concepts": ["counting", "colors", "cause_effect"],
+        "seconds": _secs(rnd, "tower_topple"),
     }
 
 

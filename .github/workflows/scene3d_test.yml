@@ -1,11 +1,12 @@
 name: H18 3B sahne cercevesi testi (yukleme YOK)
 
-# Yalnizca h17-blender dalina push (scene3d/ degisince) ya da elle. YouTube/Telegram'a dokunmaz, secret kullanmaz.
-# Her tur+tohum icin sessiz klip + meta.json (parametre, carpisma, olcu, sure); sonuc/k3_<tur>_<tohum>/ altina.
+# Yalnizca h17-blender dalina bu dosya degisince (matris = test istegi) ya da elle. 12-17'ye kadar scene3d/**
+# degisikligi de tetikliyordu; gece uretimi (library_build.yml) gelince her kod push'u gereksiz test baslatirdi.
+# YouTube/Telegram'a dokunmaz, secret kullanmaz. Her tur+tohum icin sessiz klip + meta.json -> sonuc/k3_<tur>_<tohum>/.
 on:
   push:
     branches: [h17-blender]
-    paths: ["scene3d/**", ".github/workflows/scene3d_test.yml"]
+    paths: [".github/workflows/scene3d_test.yml"]
   workflow_dispatch: {}
 
 permissions:

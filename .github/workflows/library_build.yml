@@ -1,0 +1,135 @@
+name: H18 3B gece kutuphane uretimi (YouTube YOK)
+
+# Klipler aylik GitHub Release'e (kutuphane-YYYY-MM, on surum), katalog h17-blender dalina (library/).
+# Tetik: h17-blender'a library/istek.json push'u (jobs/clips/hours) ya da elle. Zamanlayici YOK (K5e, ayri onay).
+# Secret kullanmaz (yalniz GITHUB_TOKEN). YouTube/Telegram'a dokunmaz.
+on:
+  push:
+    branches: [h17-blender]
+    paths: ["library/istek.json"]
+  workflow_dispatch:
+    inputs:
+      jobs: {description: "Paralel is (1-5)", default: "5"}
+      clips: {description: "Klip sayisi (0 = kapasite kadar)", default: "0"}
+      hours: {description: "Is basi saat (<= 5)", default: "3.3"}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library-build
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      count: ${{ steps.p.outputs.count }}
+      tag: ${{ steps.p.outputs.tag }}
+      hours: ${{ steps.p.outputs.hours }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan (katalogdan siradaki tohumlar, is gruplari)
+        id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_JOBS: ${{ inputs.jobs }}
+          IN_CLIPS: ${{ inputs.clips }}
+          IN_HOURS: ${{ inputs.hours }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            read -r JOBS CLIPS HOURS KINDS < <(python3 -c "import json;r=json.load(open('library/istek.json'));print(r.get('jobs',5),r.get('clips',0),r.get('hours',3.3),r.get('kinds','') or '-')")
+          else
+            JOBS=${IN_JOBS:-5}; CLIPS=${IN_CLIPS:-0}; HOURS=${IN_HOURS:-3.3}; KINDS=-
+          fi
+          [ "$KINDS" = "-" ] && KINDS=""
+          python3 scene3d/night_plan.py --catalog library/katalog.json --jobs "$JOBS" --hours "$HOURS" \
+            --clips "$CLIPS" --kinds "$KINDS"
+          TAG="kutuphane-$(date -u +%Y-%m)"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "hours=$HOURS" >> "$GITHUB_OUTPUT"
+          # aylik surum yoksa tek yerde (burada) acilir -> paralel isler yarismaz
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target h17-blender --prerelease --title "3B klip kutuphanesi $TAG" \
+              --notes "Thumpy Meadow 3B sahne klipleri (kodla uretildi, sessiz, 1080p). Dizin: library/katalog.json (h17-blender)."
+          fi
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender kur (resmi 4.2 LTS; indirilemezse Ubuntu paketi)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 \
+            libxkbcommon0 libsm6 libice6
+          URL=https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          if curl -fsSL "$URL" -o /tmp/blender.tar.xz; then
+            sudo mkdir -p /opt/blender
+            sudo tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+            echo "/opt/blender" >> "$GITHUB_PATH"
+          else
+            echo "::warning::Resmi Blender indirilemedi, Ubuntu paketi kuruluyor"
+            sudo apt-get install -y -qq blender
+          fi
+      - name: Klipler (is ${{ matrix.job }}, ~${{ matrix.est_min }} dk)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scene3d/night_job.py --clips "${{ matrix.clips }}" --tag "${{ needs.plan.outputs.tag }}" \
+            --hours "${{ needs.plan.outputs.hours }}" --job ${{ matrix.job }}
+      - name: Kayitlar (katalog isi icin)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gece-${{ matrix.job }}
+          path: out/gece/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Blender loglari (teshis)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ matrix.job }}
+          path: work/*/log.txt
+          retention-days: 7
+          if-no-files-found: ignore
+
+  catalog:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gece-*
+          path: out/gece
+          merge-multiple: true
+      - name: Katalog + son gece seridi
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p out/gece
+          python3 scene3d/night_catalog.py --in out/gece --lib library --run-id "${{ github.run_id }}" \
+            --date "$(TZ=Europe/Istanbul date +%F)" | tee /tmp/katalog.txt
+          echo "::notice title=Kutuphane::$(cat /tmp/katalog.txt)"
+      - name: Katalogu dala yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add library/
+          git commit -q -m "H18 K5 kutuphane: run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin h17-blender && git push -q origin HEAD:h17-blender && exit 0
+            sleep 7
+          done
+          echo "::error::Katalog push edilemedi"; exit 1

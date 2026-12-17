@@ -24,7 +24,11 @@ CH_END = (TOWER_X - BLOCK / 2 - BALL_R - GAP, 0.87)
 CH_START = (CH_END[0] - 2.6, CH_END[1] + 1.1)   # oluk tabani (x, z): solda yuksek
 BALL_WAIT_DX = 0.35                 # top, oluk basindan bu kadar ileride bekler
 FIRST = 0.3                         # ilk blok inisinin basladigi an (sn)
-BLOCK_END = 0.35                    # son blok inisinin basladigi an = klibin %35'i (7 sn: carpma ~5,4 sn)
+# Son blok inisinin baslangicindan klip sonuna: inis 0,58 + bekleme 0,08 + hover dususu ve pay 0,5 + top yolu ~1,75
+# (run 2ffdc51: birakma 3,67 -> carpma 5,29-5,42) + yikilma <= 2,0 (tohum 2 carpmadan 1,6 sn sonra hala dusuyordu)
+# + 1,0 sn durgun sonuc ~= 6,0. Eski kural (klibin %35'i) 7 sn'de yikilmaya ~1,6 sn birakiyordu.
+TAIL = 6.0
+SETTLE = 0.01                       # m/kare (0,24 m/sn): bunun altinda blok "durdu" sayilir
 TARGET = (-0.6, 0.0, 1.0)
 CAM_SCALE = 1.35
 CAM_LIFT = 0.6
@@ -46,7 +50,7 @@ def ball_wait():
 
 def plan(n, seconds, fps=24):
     """Bloklar: inis baslangic karesi a, hover karesi b, dinamik kare b+2. Top: birakma karesi (son blok oturunca)."""
-    end = max(FIRST + 0.3 * n, seconds * BLOCK_END)
+    end = max(FIRST + 0.3 * n, seconds - TAIL)
     starts = [FIRST + (end - FIRST) * i / max(1, n - 1) for i in range(n)]
     blocks = []
     for k, t in enumerate(starts):
@@ -75,12 +79,16 @@ def metrics(tracks, params):
                   if abs(tracks[nm][chk][0] - TOWER_X) < 0.12 and abs(tracks[nm][chk][1]) < 0.12
                   and abs(tracks[nm][chk][2] - target_z(k)) < 0.08)
     fallen = sum(1 for k, nm in enumerate(names) if tracks[nm][-1][2] < target_z(k) - BLOCK / 2)
-    return {"count": n, "stacked": stacked, "fallen": fallen, "hit_t": round(hit / 24, 2) if hit else None}
+    moving = max(math.dist(tracks[nm][-1], tracks[nm][-2]) for nm in names)
+    return {"count": n, "stacked": stacked, "fallen": fallen, "hit_t": round(hit / 24, 2) if hit else None,
+            "end_move": round(moving, 4)}
 
 
 def acceptable(m):
-    """Kule carpmadan once eksiksiz dizili, top carpti ve en az yarisi (>= 2) yikildi."""
-    return m["stacked"] == m["count"] and m["hit_t"] is not None and m["fallen"] >= max(2, m["count"] // 2)
+    """Kule carpmadan once eksiksiz dizili, top carpti, en az yarisi (>= 2) yikildi ve son karede bloklar durmus
+    (son iki kare arasi en buyuk yer degistirme < SETTLE; 12-16 tohum 2: klip kule havadayken bitiyordu)."""
+    return (m["stacked"] == m["count"] and m["hit_t"] is not None and m["fallen"] >= max(2, m["count"] // 2)
+            and m.get("end_move", 0.0) < SETTLE)
 
 
 def build(sc, params):

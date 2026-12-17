@@ -1,6 +1,8 @@
 """Tek sahne klibi uretir (Blender icinde):
-blender -b --python-exit-code 1 -P scene3d/run.py -- --kind rain_box --seed 1 --seconds 3 --out out/x [--budget 2700] [--retries 8]
-Tur acceptable() tanimliyorsa once render'siz simulasyonla aday tohumlar elenir (seed_used meta'da).
+blender -b --python-exit-code 1 -P scene3d/run.py -- --kind rain_box --seed 1 [--seconds 3] --out out/x [--budget 2700]
+    [--retries 8] [--strict]
+Tur acceptable() tanimliyorsa once render'siz simulasyonla aday tohumlar elenir (seed_used meta'da); --strict ile
+hicbiri kabul edilmezse render yapilmaz (meta.accepted false). --seconds yoksa turun dogal suresi (variants.SECONDS).
 Cikti: out/x/f_####.png + meta.json (parametreler, kullanilan tohum, eleme, carpisma anlari, render suresi)."""
 import importlib
 import json
@@ -25,22 +27,27 @@ def arg(name, default):
 
 KIND = arg("--kind", "rain_box")
 SEED = int(arg("--seed", "1"))
-SECONDS = float(arg("--seconds", "3"))
+SECONDS_ARG = arg("--seconds", None)               # verilmezse turun dogal suresi (variants.SECONDS, tohumdan)
 OUT = os.path.abspath(arg("--out", f"out/{KIND}_{SEED}"))
 BUDGET = float(arg("--budget", "2700"))
 RES = int(arg("--res", "720"))
 SAMPLES = int(arg("--samples", "16"))
 FPS = 24
-FRAMES = int(round(SECONDS * FPS))
 
 RETRIES = int(arg("--retries", "8"))             # on simulasyon elemesi: kabul edilmezse sonraki aday tohum
+STRIDE = 100000                                  # aday tohum adimi; kutuphane tohumlari 1,2,3... ile cakismasin
+STRICT = "--strict" in ARGV                      # kutuphane: hicbir aday kabul edilmezse render YOK (saat bosa gitmez)
 kind_mod = importlib.import_module(f"scene3d.kinds.{KIND}")
 
 
 def prepare(seed):
-    """Sahneyi kurar ve fizigi render'siz simule eder (saniyeler surer). Doner: sc, params, objs, extra, tracks."""
+    """Sahneyi kurar ve fizigi render'siz simule eder (saniyeler surer). Doner: sc, params, objs, extra, tracks.
+    Kare sayisi adaya gore degisebilir (sure tohumdan) -> global FRAMES burada kurulur."""
+    global FRAMES
     params = variants.pick(KIND, seed)
-    params["seconds"] = SECONDS                  # tur, inis zamanlarini klip suresine yayar
+    if SECONDS_ARG is not None:
+        params["seconds"] = float(SECONDS_ARG)   # elle verilen sure (test) dogal sureyi ezer
+    FRAMES = int(round(params["seconds"] * FPS))
     print("PARAM", json.dumps(params), flush=True)
     sc = core.reset(FRAMES, FPS, RES)
     bd = BACKDROPS[params["backdrop"]]
@@ -58,10 +65,11 @@ def prepare(seed):
     return sc, params, objs, extra, core.simulate(sc, objs, FRAMES)
 
 
-# aday tohumlar: istenen, sonra +1000, +2000, ... Fizik belirlenimli -> ayni istek hep ayni kullanilan tohumu verir.
+# aday tohumlar: istenen, sonra +STRIDE, +2*STRIDE ... Fizik belirlenimli -> ayni istek hep ayni kullanilan tohumu
+# verir. (12-17'ye kadar adim 1000'di: sort_boxes 4 -> 1004; 1000. kutuphane tohumunda cakisirdi.)
 screen = []
 for k in range(RETRIES + 1):
-    cand = SEED + 1000 * k
+    cand = SEED + STRIDE * k
     sc, params, objs, extra, tracks = prepare(cand)
     if not hasattr(kind_mod, "acceptable"):
         break
@@ -72,7 +80,9 @@ for k in range(RETRIES + 1):
     if ok:
         break
 else:
-    print(f"UYARI: {RETRIES + 1} aday tohumun hicbiri kabul edilmedi; sonuncusu render ediliyor", flush=True)
+    print(f"UYARI: {RETRIES + 1} aday tohumun hicbiri kabul edilmedi;",
+          "render YOK (--strict)" if STRICT else "sonuncusu render ediliyor", flush=True)
+accepted = (not screen) or screen[-1]["ok"]
 hits = events.impacts(tracks, FPS)
 print(f"CARPISMA {len(hits)} ilk {hits[0]['t'] if hits else '-'} sn", flush=True)
 
@@ -92,17 +102,19 @@ kind_metrics = kind_mod.metrics(tracks, params) if hasattr(kind_mod, "metrics") 
 if kind_metrics:
     print("OLCU", json.dumps(kind_metrics), flush=True)
 
-times = core.render(sc, OUT, FRAMES, BUDGET)
+os.makedirs(OUT, exist_ok=True)
+times = core.render(sc, OUT, FRAMES, BUDGET) if (accepted or not STRICT) else []
 n = len(times)
 meta = {
     "params": params,
     "seed_requested": SEED,
     "seed_used": params["seed"],
+    "accepted": accepted,
     "screen": screen,
     "extra": extra,
     "fps": FPS,
     "frames": FRAMES,
-    "seconds": SECONDS,
+    "seconds": params["seconds"],
     "resolution": f"{sc.render.resolution_x}x{sc.render.resolution_y}",
     "samples": SAMPLES,
     "events": hits,
@@ -113,8 +125,8 @@ meta = {
         "blender": bpy.app.version_string,
         "cpu": os.cpu_count(),
         "frames_done": n,
-        "first_s": round(times[0], 2),
-        "mean_s": round(sum(times[1:]) / max(1, n - 1), 2) if n > 1 else round(times[0], 2),
+        "first_s": round(times[0], 2) if n else None,
+        "mean_s": round(sum(times[1:]) / max(1, n - 1), 2) if n > 1 else (round(times[0], 2) if n else None),
         "total_min": round(sum(times) / 60, 1),
     },
 }
