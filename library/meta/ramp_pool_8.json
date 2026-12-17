@@ -1,0 +1,159 @@
+{
+ "params": {
+  "kind": "ramp_pool",
+  "seed": 8,
+  "backdrop": "mint_teal",
+  "lane_colors": [
+   "orange",
+   "yellow",
+   "red"
+  ],
+  "per_lane": 2,
+  "order": "round_robin",
+  "camera": "orbit_right",
+  "gravity": 6.13,
+  "concepts": [
+   "colors",
+   "matching",
+   "counting"
+  ],
+  "seconds": 7.0
+ },
+ "seed_requested": 8,
+ "seed_used": 8,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 8,
+   "ok": true,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 6,
+    "wrong_box": 0,
+    "outside": 0
+   }
+  }
+ ],
+ "extra": {
+  "release_plan": [
+   {
+    "obj": "orange_ball_00",
+    "lane": "orange",
+    "level": 0,
+    "release_frame": 8
+   },
+   {
+    "obj": "yellow_ball_01",
+    "lane": "yellow",
+    "level": 0,
+    "release_frame": 20
+   },
+   {
+    "obj": "red_ball_02",
+    "lane": "red",
+    "level": 0,
+    "release_frame": 32
+   },
+   {
+    "obj": "orange_ball_03",
+    "lane": "orange",
+    "level": 1,
+    "release_frame": 44
+   },
+   {
+    "obj": "yellow_ball_04",
+    "lane": "yellow",
+    "level": 1,
+    "release_frame": 56
+   },
+   {
+    "obj": "red_ball_05",
+    "lane": "red",
+    "level": 1,
+    "release_frame": 68
+   }
+  ],
+  "lane_x": {
+   "orange": -2.7,
+   "yellow": 0.0,
+   "red": 2.7
+  },
+  "slope_deg": 18.7
+ },
+ "fps": 24,
+ "frames": 168,
+ "seconds": 7.0,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 2.333,
+   "frame": 57,
+   "obj": "orange_ball_03",
+   "strength": 2.99
+  },
+  {
+   "t": 2.833,
+   "frame": 69,
+   "obj": "yellow_ball_04",
+   "strength": 2.99
+  },
+  {
+   "t": 2.917,
+   "frame": 71,
+   "obj": "orange_ball_00",
+   "strength": 2.43
+  },
+  {
+   "t": 3.333,
+   "frame": 81,
+   "obj": "red_ball_05",
+   "strength": 2.99
+  },
+  {
+   "t": 3.417,
+   "frame": 83,
+   "obj": "yellow_ball_01",
+   "strength": 2.58
+  },
+  {
+   "t": 3.917,
+   "frame": 95,
+   "obj": "red_ball_02",
+   "strength": 2.58
+  },
+  {
+   "t": 4.458,
+   "frame": 108,
+   "obj": "orange_ball_03",
+   "strength": 2.38
+  },
+  {
+   "t": 4.958,
+   "frame": 120,
+   "obj": "yellow_ball_04",
+   "strength": 2.27
+  },
+  {
+   "t": 5.458,
+   "frame": 132,
+   "obj": "red_ball_05",
+   "strength": 2.54
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "sorted_ratio": 1.0,
+  "own": 6,
+  "wrong_box": 0,
+  "outside": 0
+ },
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 168,
+  "first_s": 12.12,
+  "mean_s": 12.48,
+  "total_min": 34.9
+ }
+}

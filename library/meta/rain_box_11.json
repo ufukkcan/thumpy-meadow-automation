@@ -1,0 +1,392 @@
+{
+ "params": {
+  "kind": "rain_box",
+  "seed": 11,
+  "backdrop": "peach_orange",
+  "box_color": "pink",
+  "toy_colors": [
+   "red",
+   "purple"
+  ],
+  "shapes": [
+   "disc",
+   "cube"
+  ],
+  "count": 34,
+  "camera": "crane_down",
+  "gravity": 7.43,
+  "concepts": [
+   "colors",
+   "shapes"
+  ],
+  "seconds": 4.5
+ },
+ "seed_requested": 11,
+ "seed_used": 11,
+ "accepted": true,
+ "screen": [],
+ "extra": {
+  "toy_counts": {
+   "red_disc": 9,
+   "red_cube": 9,
+   "purple_disc": 8,
+   "purple_cube": 8
+  }
+ },
+ "fps": 24,
+ "frames": 108,
+ "seconds": 4.5,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 0.75,
+   "frame": 19,
+   "obj": "red_disc_00",
+   "strength": 3.28
+  },
+  {
+   "t": 0.833,
+   "frame": 21,
+   "obj": "red_cube_01",
+   "strength": 2.43
+  },
+  {
+   "t": 0.917,
+   "frame": 23,
+   "obj": "purple_disc_02",
+   "strength": 5.87
+  },
+  {
+   "t": 1.0,
+   "frame": 25,
+   "obj": "purple_cube_03",
+   "strength": 5.0
+  },
+  {
+   "t": 1.083,
+   "frame": 27,
+   "obj": "red_cube_05",
+   "strength": 6.17
+  },
+  {
+   "t": 1.083,
+   "frame": 27,
+   "obj": "red_disc_04",
+   "strength": 5.48
+  },
+  {
+   "t": 1.167,
+   "frame": 29,
+   "obj": "purple_disc_06",
+   "strength": 7.5
+  },
+  {
+   "t": 1.167,
+   "frame": 29,
+   "obj": "red_disc_00",
+   "strength": 3.03
+  },
+  {
+   "t": 1.208,
+   "frame": 30,
+   "obj": "purple_cube_07",
+   "strength": 6.07
+  },
+  {
+   "t": 1.25,
+   "frame": 31,
+   "obj": "red_disc_08",
+   "strength": 3.3
+  },
+  {
+   "t": 1.292,
+   "frame": 32,
+   "obj": "purple_disc_10",
+   "strength": 2.41
+  },
+  {
+   "t": 1.292,
+   "frame": 32,
+   "obj": "red_cube_09",
+   "strength": 4.28
+  },
+  {
+   "t": 1.375,
+   "frame": 34,
+   "obj": "purple_cube_11",
+   "strength": 3.64
+  },
+  {
+   "t": 1.458,
+   "frame": 36,
+   "obj": "red_cube_13",
+   "strength": 3.28
+  },
+  {
+   "t": 1.458,
+   "frame": 36,
+   "obj": "red_disc_12",
+   "strength": 7.13
+  },
+  {
+   "t": 1.5,
+   "frame": 37,
+   "obj": "purple_disc_14",
+   "strength": 2.98
+  },
+  {
+   "t": 1.542,
+   "frame": 38,
+   "obj": "purple_cube_15",
+   "strength": 7.28
+  },
+  {
+   "t": 1.625,
+   "frame": 40,
+   "obj": "purple_disc_18",
+   "strength": 2.67
+  },
+  {
+   "t": 1.625,
+   "frame": 40,
+   "obj": "red_cube_17",
+   "strength": 3.96
+  },
+  {
+   "t": 1.625,
+   "frame": 40,
+   "obj": "red_disc_16",
+   "strength": 6.75
+  },
+  {
+   "t": 1.667,
+   "frame": 41,
+   "obj": "purple_disc_10",
+   "strength": 3.76
+  },
+  {
+   "t": 1.708,
+   "frame": 42,
+   "obj": "purple_cube_19",
+   "strength": 6.21
+  },
+  {
+   "t": 1.75,
+   "frame": 43,
+   "obj": "red_disc_20",
+   "strength": 7.12
+  },
+  {
+   "t": 1.792,
+   "frame": 44,
+   "obj": "red_cube_17",
+   "strength": 3.05
+  },
+  {
+   "t": 1.792,
+   "frame": 44,
+   "obj": "red_cube_21",
+   "strength": 3.24
+  },
+  {
+   "t": 1.833,
+   "frame": 45,
+   "obj": "purple_disc_18",
+   "strength": 2.96
+  },
+  {
+   "t": 1.833,
+   "frame": 45,
+   "obj": "purple_disc_22",
+   "strength": 7.31
+  },
+  {
+   "t": 1.875,
+   "frame": 46,
+   "obj": "purple_cube_23",
+   "strength": 10.1
+  },
+  {
+   "t": 1.875,
+   "frame": 46,
+   "obj": "red_disc_24",
+   "strength": 6.26
+  },
+  {
+   "t": 1.917,
+   "frame": 47,
+   "obj": "red_cube_25",
+   "strength": 5.09
+  },
+  {
+   "t": 1.958,
+   "frame": 48,
+   "obj": "purple_disc_26",
+   "strength": 4.31
+  },
+  {
+   "t": 2.0,
+   "frame": 49,
+   "obj": "purple_cube_19",
+   "strength": 2.56
+  },
+  {
+   "t": 2.0,
+   "frame": 49,
+   "obj": "purple_cube_27",
+   "strength": 3.89
+  },
+  {
+   "t": 2.0,
+   "frame": 49,
+   "obj": "red_disc_28",
+   "strength": 4.08
+  },
+  {
+   "t": 2.083,
+   "frame": 51,
+   "obj": "red_cube_29",
+   "strength": 6.99
+  },
+  {
+   "t": 2.125,
+   "frame": 52,
+   "obj": "purple_disc_30",
+   "strength": 11.88
+  },
+  {
+   "t": 2.125,
+   "frame": 52,
+   "obj": "red_disc_20",
+   "strength": 2.33
+  },
+  {
+   "t": 2.167,
+   "frame": 53,
+   "obj": "purple_cube_27",
+   "strength": 2.29
+  },
+  {
+   "t": 2.167,
+   "frame": 53,
+   "obj": "purple_cube_31",
+   "strength": 11.08
+  },
+  {
+   "t": 2.167,
+   "frame": 53,
+   "obj": "red_disc_24",
+   "strength": 2.27
+  },
+  {
+   "t": 2.208,
+   "frame": 54,
+   "obj": "red_cube_33",
+   "strength": 2.71
+  },
+  {
+   "t": 2.208,
+   "frame": 54,
+   "obj": "red_disc_32",
+   "strength": 9.35
+  },
+  {
+   "t": 2.25,
+   "frame": 55,
+   "obj": "red_cube_25",
+   "strength": 2.3
+  }
+ ],
+ "fill": {
+  "final_inside_ratio": 1.0,
+  "curve": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.25,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.75,
+    0.059
+   ],
+   [
+    1.0,
+    0.176
+   ],
+   [
+    1.25,
+    0.294
+   ],
+   [
+    1.5,
+    0.441
+   ],
+   [
+    1.75,
+    0.618
+   ],
+   [
+    2.0,
+    0.794
+   ],
+   [
+    2.25,
+    1.0
+   ],
+   [
+    2.5,
+    1.0
+   ],
+   [
+    2.75,
+    1.0
+   ],
+   [
+    3.0,
+    1.0
+   ],
+   [
+    3.25,
+    1.0
+   ],
+   [
+    3.5,
+    1.0
+   ],
+   [
+    3.75,
+    1.0
+   ],
+   [
+    4.0,
+    1.0
+   ],
+   [
+    4.25,
+    1.0
+   ],
+   [
+    4.46,
+    1.0
+   ]
+  ],
+  "final_leaked": 0
+ },
+ "metrics": null,
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 108,
+  "first_s": 11.57,
+  "mean_s": 11.53,
+  "total_min": 20.8
+ }
+}

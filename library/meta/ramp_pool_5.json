@@ -1,0 +1,177 @@
+{
+ "params": {
+  "kind": "ramp_pool",
+  "seed": 5,
+  "backdrop": "mint_teal",
+  "lane_colors": [
+   "purple",
+   "yellow",
+   "orange"
+  ],
+  "per_lane": 3,
+  "order": "round_robin",
+  "camera": "orbit_left",
+  "gravity": 7.02,
+  "concepts": [
+   "colors",
+   "matching",
+   "counting"
+  ],
+  "seconds": 6.5
+ },
+ "seed_requested": 5,
+ "seed_used": 5,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 5,
+   "ok": true,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 9,
+    "wrong_box": 0,
+    "outside": 0
+   }
+  }
+ ],
+ "extra": {
+  "release_plan": [
+   {
+    "obj": "purple_ball_00",
+    "lane": "purple",
+    "level": 0,
+    "release_frame": 8
+   },
+   {
+    "obj": "yellow_ball_01",
+    "lane": "yellow",
+    "level": 0,
+    "release_frame": 15
+   },
+   {
+    "obj": "orange_ball_02",
+    "lane": "orange",
+    "level": 0,
+    "release_frame": 22
+   },
+   {
+    "obj": "purple_ball_03",
+    "lane": "purple",
+    "level": 1,
+    "release_frame": 29
+   },
+   {
+    "obj": "yellow_ball_04",
+    "lane": "yellow",
+    "level": 1,
+    "release_frame": 36
+   },
+   {
+    "obj": "orange_ball_05",
+    "lane": "orange",
+    "level": 1,
+    "release_frame": 43
+   },
+   {
+    "obj": "purple_ball_06",
+    "lane": "purple",
+    "level": 2,
+    "release_frame": 50
+   },
+   {
+    "obj": "yellow_ball_07",
+    "lane": "yellow",
+    "level": 2,
+    "release_frame": 57
+   },
+   {
+    "obj": "orange_ball_08",
+    "lane": "orange",
+    "level": 2,
+    "release_frame": 63
+   }
+  ],
+  "lane_x": {
+   "purple": -2.7,
+   "yellow": 0.0,
+   "orange": 2.7
+  },
+  "slope_deg": 18.7
+ },
+ "fps": 24,
+ "frames": 156,
+ "seconds": 6.5,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 1.667,
+   "frame": 41,
+   "obj": "purple_ball_03",
+   "strength": 3.24
+  },
+  {
+   "t": 1.958,
+   "frame": 48,
+   "obj": "yellow_ball_04",
+   "strength": 3.24
+  },
+  {
+   "t": 2.25,
+   "frame": 55,
+   "obj": "orange_ball_05",
+   "strength": 3.24
+  },
+  {
+   "t": 2.667,
+   "frame": 65,
+   "obj": "purple_ball_06",
+   "strength": 2.99
+  },
+  {
+   "t": 2.958,
+   "frame": 72,
+   "obj": "yellow_ball_07",
+   "strength": 2.99
+  },
+  {
+   "t": 3.208,
+   "frame": 78,
+   "obj": "orange_ball_08",
+   "strength": 2.99
+  },
+  {
+   "t": 3.625,
+   "frame": 88,
+   "obj": "purple_ball_03",
+   "strength": 3.43
+  },
+  {
+   "t": 3.917,
+   "frame": 95,
+   "obj": "yellow_ball_04",
+   "strength": 3.44
+  },
+  {
+   "t": 4.208,
+   "frame": 102,
+   "obj": "orange_ball_05",
+   "strength": 3.28
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "sorted_ratio": 1.0,
+  "own": 9,
+  "wrong_box": 0,
+  "outside": 0
+ },
+ "render": {
+  "blender": "5.0.1",
+  "cpu": 4,
+  "frames_done": 156,
+  "first_s": 11.8,
+  "mean_s": 11.21,
+  "total_min": 29.2
+ }
+}

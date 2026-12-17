@@ -1,0 +1,145 @@
+{
+ "params": {
+  "kind": "tower_topple",
+  "seed": 10,
+  "backdrop": "mint_teal",
+  "count": 4,
+  "block_colors": [
+   "blue",
+   "orange",
+   "pink",
+   "yellow"
+  ],
+  "ball_color": "purple",
+  "camera": "orbit_left",
+  "gravity": 6.04,
+  "concepts": [
+   "counting",
+   "colors",
+   "cause_effect"
+  ],
+  "seconds": 8.5
+ },
+ "seed_requested": 10,
+ "seed_used": 10,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 10,
+   "ok": true,
+   "metrics": {
+    "count": 4,
+    "stacked": 4,
+    "fallen": 3,
+    "hit_t": 5.58,
+    "end_move": 0.0
+   }
+  }
+ ],
+ "extra": {
+  "blocks": [
+   {
+    "k": 0,
+    "a": 8,
+    "b": 22,
+    "dyn": 24,
+    "z": 0.2125
+   },
+   {
+    "k": 1,
+    "a": 26,
+    "b": 40,
+    "dyn": 42,
+    "z": 0.6375
+   },
+   {
+    "k": 2,
+    "a": 43,
+    "b": 57,
+    "dyn": 59,
+    "z": 1.0625
+   },
+   {
+    "k": 3,
+    "a": 61,
+    "b": 75,
+    "dyn": 77,
+    "z": 1.4875
+   }
+  ],
+  "ball_release_frame": 89,
+  "tower_x": 1.0,
+  "block": 0.425
+ },
+ "fps": 24,
+ "frames": 204,
+ "seconds": 8.5,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 0.333,
+   "frame": 9,
+   "obj": "blue_cube_00",
+   "strength": 2.72
+  },
+  {
+   "t": 0.792,
+   "frame": 20,
+   "obj": "blue_cube_00",
+   "strength": 2.27
+  },
+  {
+   "t": 1.083,
+   "frame": 27,
+   "obj": "orange_cube_01",
+   "strength": 2.72
+  },
+  {
+   "t": 1.542,
+   "frame": 38,
+   "obj": "orange_cube_01",
+   "strength": 2.27
+  },
+  {
+   "t": 1.792,
+   "frame": 44,
+   "obj": "pink_cube_02",
+   "strength": 2.72
+  },
+  {
+   "t": 2.25,
+   "frame": 55,
+   "obj": "pink_cube_02",
+   "strength": 2.27
+  },
+  {
+   "t": 2.542,
+   "frame": 62,
+   "obj": "yellow_cube_03",
+   "strength": 2.72
+  },
+  {
+   "t": 3.0,
+   "frame": 73,
+   "obj": "yellow_cube_03",
+   "strength": 2.27
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "count": 4,
+  "stacked": 4,
+  "fallen": 3,
+  "hit_t": 5.58,
+  "end_move": 0.0
+ },
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 204,
+  "first_s": 10.43,
+  "mean_s": 10.47,
+  "total_min": 35.6
+ }
+}

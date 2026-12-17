@@ -1,0 +1,228 @@
+{
+ "params": {
+  "kind": "sort_boxes",
+  "seed": 6,
+  "backdrop": "sky_blue",
+  "box_colors": [
+   "pink",
+   "purple",
+   "green"
+  ],
+  "shapes": [
+   "ring",
+   "disc"
+  ],
+  "per_box": 4,
+  "order": "round_robin",
+  "camera": "orbit_right",
+  "gravity": 6.72,
+  "concepts": [
+   "colors",
+   "sorting",
+   "counting"
+  ],
+  "seconds": 6.5
+ },
+ "seed_requested": 6,
+ "seed_used": 6,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 6,
+   "ok": true,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 12,
+    "wrong_box": 0,
+    "outside": 0
+   }
+  }
+ ],
+ "extra": {
+  "drop_plan": [
+   {
+    "obj": "pink_ring_00",
+    "box": "pink",
+    "land_t": 1.2,
+    "release_frame": 4,
+    "late": false
+   },
+   {
+    "obj": "purple_disc_01",
+    "box": "purple",
+    "land_t": 1.5341,
+    "release_frame": 12,
+    "late": false
+   },
+   {
+    "obj": "green_ring_02",
+    "box": "green",
+    "land_t": 1.8682,
+    "release_frame": 20,
+    "late": false
+   },
+   {
+    "obj": "pink_disc_03",
+    "box": "pink",
+    "land_t": 2.2023,
+    "release_frame": 28,
+    "late": false
+   },
+   {
+    "obj": "purple_ring_04",
+    "box": "purple",
+    "land_t": 2.5364,
+    "release_frame": 36,
+    "late": false
+   },
+   {
+    "obj": "green_disc_05",
+    "box": "green",
+    "land_t": 2.8705,
+    "release_frame": 44,
+    "late": false
+   },
+   {
+    "obj": "pink_ring_06",
+    "box": "pink",
+    "land_t": 3.2045,
+    "release_frame": 50,
+    "late": false
+   },
+   {
+    "obj": "purple_disc_07",
+    "box": "purple",
+    "land_t": 3.5386,
+    "release_frame": 58,
+    "late": false
+   },
+   {
+    "obj": "green_ring_08",
+    "box": "green",
+    "land_t": 3.8727,
+    "release_frame": 66,
+    "late": false
+   },
+   {
+    "obj": "pink_disc_09",
+    "box": "pink",
+    "land_t": 4.2068,
+    "release_frame": 74,
+    "late": false
+   },
+   {
+    "obj": "purple_ring_10",
+    "box": "purple",
+    "land_t": 4.5409,
+    "release_frame": 82,
+    "late": false
+   },
+   {
+    "obj": "green_disc_11",
+    "box": "green",
+    "land_t": 4.875,
+    "release_frame": 90,
+    "late": false
+   }
+  ],
+  "box_x": {
+   "pink": -2.7,
+   "purple": 0.0,
+   "green": 2.7
+  }
+ },
+ "fps": 24,
+ "frames": 156,
+ "seconds": 6.5,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 1.167,
+   "frame": 29,
+   "obj": "pink_ring_00",
+   "strength": 5.74
+  },
+  {
+   "t": 1.5,
+   "frame": 37,
+   "obj": "purple_disc_01",
+   "strength": 2.58
+  },
+  {
+   "t": 1.833,
+   "frame": 45,
+   "obj": "green_ring_02",
+   "strength": 6.52
+  },
+  {
+   "t": 2.208,
+   "frame": 54,
+   "obj": "pink_disc_03",
+   "strength": 2.69
+  },
+  {
+   "t": 2.5,
+   "frame": 61,
+   "obj": "purple_ring_04",
+   "strength": 6.56
+  },
+  {
+   "t": 2.833,
+   "frame": 69,
+   "obj": "green_disc_05",
+   "strength": 3.19
+  },
+  {
+   "t": 3.167,
+   "frame": 77,
+   "obj": "pink_ring_06",
+   "strength": 6.89
+  },
+  {
+   "t": 3.542,
+   "frame": 86,
+   "obj": "purple_disc_07",
+   "strength": 5.98
+  },
+  {
+   "t": 3.875,
+   "frame": 94,
+   "obj": "green_ring_08",
+   "strength": 4.25
+  },
+  {
+   "t": 4.208,
+   "frame": 102,
+   "obj": "pink_disc_09",
+   "strength": 5.76
+  },
+  {
+   "t": 4.5,
+   "frame": 109,
+   "obj": "purple_ring_10",
+   "strength": 6.37
+  },
+  {
+   "t": 4.875,
+   "frame": 118,
+   "obj": "green_disc_11",
+   "strength": 5.45
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "sorted_ratio": 1.0,
+  "own": 12,
+  "wrong_box": 0,
+  "outside": 0
+ },
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 156,
+  "first_s": 20.9,
+  "mean_s": 21.29,
+  "total_min": 55.3
+ }
+}

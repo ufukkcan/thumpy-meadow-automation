@@ -1,0 +1,165 @@
+{
+ "params": {
+  "kind": "ramp_pool",
+  "seed": 7,
+  "backdrop": "mint_teal",
+  "lane_colors": [
+   "yellow",
+   "pink",
+   "blue"
+  ],
+  "per_lane": 3,
+  "order": "shuffled",
+  "camera": "dolly_in",
+  "gravity": 7.49,
+  "concepts": [
+   "colors",
+   "matching",
+   "counting"
+  ],
+  "seconds": 8.0
+ },
+ "seed_requested": 7,
+ "seed_used": 7,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 7,
+   "ok": true,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 9,
+    "wrong_box": 0,
+    "outside": 0
+   }
+  }
+ ],
+ "extra": {
+  "release_plan": [
+   {
+    "obj": "blue_ball_00",
+    "lane": "blue",
+    "level": 0,
+    "release_frame": 8
+   },
+   {
+    "obj": "yellow_ball_01",
+    "lane": "yellow",
+    "level": 0,
+    "release_frame": 17
+   },
+   {
+    "obj": "yellow_ball_02",
+    "lane": "yellow",
+    "level": 1,
+    "release_frame": 26
+   },
+   {
+    "obj": "blue_ball_03",
+    "lane": "blue",
+    "level": 1,
+    "release_frame": 34
+   },
+   {
+    "obj": "pink_ball_04",
+    "lane": "pink",
+    "level": 0,
+    "release_frame": 43
+   },
+   {
+    "obj": "pink_ball_05",
+    "lane": "pink",
+    "level": 1,
+    "release_frame": 52
+   },
+   {
+    "obj": "pink_ball_06",
+    "lane": "pink",
+    "level": 2,
+    "release_frame": 60
+   },
+   {
+    "obj": "blue_ball_07",
+    "lane": "blue",
+    "level": 2,
+    "release_frame": 69
+   },
+   {
+    "obj": "yellow_ball_08",
+    "lane": "yellow",
+    "level": 2,
+    "release_frame": 78
+   }
+  ],
+  "lane_x": {
+   "yellow": -2.7,
+   "pink": 0.0,
+   "blue": 2.7
+  },
+  "slope_deg": 18.7
+ },
+ "fps": 24,
+ "frames": 192,
+ "seconds": 8.0,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 3.083,
+   "frame": 75,
+   "obj": "pink_ball_06",
+   "strength": 3.18
+  },
+  {
+   "t": 3.458,
+   "frame": 84,
+   "obj": "blue_ball_07",
+   "strength": 3.18
+  },
+  {
+   "t": 3.458,
+   "frame": 84,
+   "obj": "yellow_ball_02",
+   "strength": 3.16
+  },
+  {
+   "t": 3.75,
+   "frame": 91,
+   "obj": "blue_ball_03",
+   "strength": 3.69
+  },
+  {
+   "t": 3.833,
+   "frame": 93,
+   "obj": "yellow_ball_08",
+   "strength": 3.18
+  },
+  {
+   "t": 4.5,
+   "frame": 109,
+   "obj": "pink_ball_05",
+   "strength": 2.72
+  },
+  {
+   "t": 4.75,
+   "frame": 115,
+   "obj": "pink_ball_06",
+   "strength": 3.32
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "sorted_ratio": 1.0,
+  "own": 9,
+  "wrong_box": 0,
+  "outside": 0
+ },
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 192,
+  "first_s": 11.96,
+  "mean_s": 12.55,
+  "total_min": 40.2
+ }
+}
