@@ -1,0 +1,141 @@
+{
+ "params": {
+  "kind": "ramp_pool",
+  "seed": 2,
+  "backdrop": "peach_orange",
+  "lane_colors": [
+   "purple",
+   "blue",
+   "pink"
+  ],
+  "per_lane": 2,
+  "order": "shuffled",
+  "camera": "orbit_left",
+  "gravity": 6.69,
+  "concepts": [
+   "colors",
+   "matching",
+   "counting"
+  ],
+  "seconds": 8.0
+ },
+ "seed_requested": 2,
+ "seed_used": 2,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 2,
+   "ok": true,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 6,
+    "wrong_box": 0,
+    "outside": 0
+   }
+  }
+ ],
+ "extra": {
+  "release_plan": [
+   {
+    "obj": "pink_ball_00",
+    "lane": "pink",
+    "level": 0,
+    "release_frame": 8
+   },
+   {
+    "obj": "purple_ball_01",
+    "lane": "purple",
+    "level": 0,
+    "release_frame": 22
+   },
+   {
+    "obj": "blue_ball_02",
+    "lane": "blue",
+    "level": 0,
+    "release_frame": 36
+   },
+   {
+    "obj": "pink_ball_03",
+    "lane": "pink",
+    "level": 1,
+    "release_frame": 50
+   },
+   {
+    "obj": "blue_ball_04",
+    "lane": "blue",
+    "level": 1,
+    "release_frame": 64
+   },
+   {
+    "obj": "purple_ball_05",
+    "lane": "purple",
+    "level": 1,
+    "release_frame": 78
+   }
+  ],
+  "lane_x": {
+   "purple": -2.7,
+   "blue": 0.0,
+   "pink": 2.7
+  },
+  "slope_deg": 18.7
+ },
+ "fps": 24,
+ "frames": 192,
+ "seconds": 8.0,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 2.792,
+   "frame": 68,
+   "obj": "pink_ball_00",
+   "strength": 2.64
+  },
+  {
+   "t": 3.375,
+   "frame": 82,
+   "obj": "purple_ball_01",
+   "strength": 2.64
+  },
+  {
+   "t": 3.958,
+   "frame": 96,
+   "obj": "blue_ball_02",
+   "strength": 2.64
+  },
+  {
+   "t": 4.583,
+   "frame": 111,
+   "obj": "pink_ball_03",
+   "strength": 2.29
+  },
+  {
+   "t": 5.167,
+   "frame": 125,
+   "obj": "blue_ball_04",
+   "strength": 2.4
+  },
+  {
+   "t": 5.75,
+   "frame": 139,
+   "obj": "purple_ball_05",
+   "strength": 2.39
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "sorted_ratio": 1.0,
+  "own": 6,
+  "wrong_box": 0,
+  "outside": 0
+ },
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 192,
+  "first_s": 12.34,
+  "mean_s": 12.41,
+  "total_min": 39.7
+ }
+}

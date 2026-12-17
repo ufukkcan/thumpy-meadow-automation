@@ -1,0 +1,218 @@
+{
+ "clips": [
+  {
+   "name": "rain_box_1",
+   "kind": "rain_box",
+   "seed_requested": 1,
+   "seed_used": 1,
+   "status": "ok",
+   "asset": "rain_box_1.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 5.0,
+   "frames": 120,
+   "backdrop": "peach_orange",
+   "colors": [
+    "green",
+    "purple",
+    "yellow"
+   ],
+   "concepts": [
+    "colors",
+    "shapes"
+   ],
+   "camera": "orbit_right",
+   "events": 34,
+   "first_event_t": 0.708,
+   "metrics": null,
+   "spf": 21.75,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "49985225948",
+   "job": 1,
+   "uses": []
+  },
+  {
+   "name": "tower_topple_1",
+   "kind": "tower_topple",
+   "seed_requested": 1,
+   "seed_used": 1,
+   "status": "ok",
+   "asset": "tower_topple_1.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 8.0,
+   "frames": 192,
+   "backdrop": "pink_purple",
+   "colors": [
+    "blue",
+    "green",
+    "orange",
+    "yellow"
+   ],
+   "concepts": [
+    "counting",
+    "colors",
+    "cause_effect"
+   ],
+   "camera": "orbit_left",
+   "events": 6,
+   "first_event_t": 0.333,
+   "metrics": {
+    "count": 3,
+    "stacked": 3,
+    "fallen": 2,
+    "hit_t": 5.08,
+    "end_move": 0.0
+   },
+   "spf": 20.43,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "49985225948",
+   "job": 1,
+   "uses": []
+  },
+  {
+   "name": "ramp_pool_1",
+   "kind": "ramp_pool",
+   "seed_requested": 1,
+   "seed_used": 1,
+   "status": "ok",
+   "asset": "ramp_pool_1.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 7.5,
+   "frames": 180,
+   "backdrop": "pink_purple",
+   "colors": [
+    "blue",
+    "green",
+    "orange"
+   ],
+   "concepts": [
+    "colors",
+    "matching",
+    "counting"
+   ],
+   "camera": "orbit_right",
+   "events": 13,
+   "first_event_t": 1.833,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 9,
+    "wrong_box": 0,
+    "outside": 0
+   },
+   "spf": 12.46,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "49985225948",
+   "job": 2,
+   "uses": []
+  },
+  {
+   "name": "ramp_pool_2",
+   "kind": "ramp_pool",
+   "seed_requested": 2,
+   "seed_used": 2,
+   "status": "ok",
+   "asset": "ramp_pool_2.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 8.0,
+   "frames": 192,
+   "backdrop": "peach_orange",
+   "colors": [
+    "blue",
+    "pink",
+    "purple"
+   ],
+   "concepts": [
+    "colors",
+    "matching",
+    "counting"
+   ],
+   "camera": "orbit_left",
+   "events": 6,
+   "first_event_t": 2.792,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 6,
+    "wrong_box": 0,
+    "outside": 0
+   },
+   "spf": 12.41,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "49985225948",
+   "job": 2,
+   "uses": []
+  },
+  {
+   "name": "rain_box_2",
+   "kind": "rain_box",
+   "seed_requested": 2,
+   "seed_used": 2,
+   "status": "ok",
+   "asset": "rain_box_2.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 4.5,
+   "frames": 108,
+   "backdrop": "sky_blue",
+   "colors": [
+    "green",
+    "orange",
+    "pink",
+    "yellow"
+   ],
+   "concepts": [
+    "colors",
+    "shapes"
+   ],
+   "camera": "orbit_right",
+   "events": 31,
+   "first_event_t": 0.75,
+   "metrics": null,
+   "spf": 12.61,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "49985225948",
+   "job": 3,
+   "uses": []
+  },
+  {
+   "name": "sort_boxes_1",
+   "kind": "sort_boxes",
+   "seed_requested": 1,
+   "seed_used": 1,
+   "status": "ok",
+   "asset": "sort_boxes_1.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 6.5,
+   "frames": 156,
+   "backdrop": "pink_purple",
+   "colors": [
+    "blue",
+    "green",
+    "orange"
+   ],
+   "concepts": [
+    "colors",
+    "sorting",
+    "counting"
+   ],
+   "camera": "orbit_right",
+   "events": 12,
+   "first_event_t": 1.208,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 12,
+    "wrong_box": 0,
+    "outside": 0
+   },
+   "spf": 12.28,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "49985225948",
+   "job": 3,
+   "uses": []
+  }
+ ],
+ "updated": "2026-12-17"
+}

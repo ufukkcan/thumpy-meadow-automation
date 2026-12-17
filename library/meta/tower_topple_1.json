@@ -1,0 +1,125 @@
+{
+ "params": {
+  "kind": "tower_topple",
+  "seed": 1,
+  "backdrop": "pink_purple",
+  "count": 3,
+  "block_colors": [
+   "green",
+   "orange",
+   "blue"
+  ],
+  "ball_color": "yellow",
+  "camera": "orbit_left",
+  "gravity": 6.02,
+  "concepts": [
+   "counting",
+   "colors",
+   "cause_effect"
+  ],
+  "seconds": 8.0
+ },
+ "seed_requested": 1,
+ "seed_used": 1,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 1,
+   "ok": true,
+   "metrics": {
+    "count": 3,
+    "stacked": 3,
+    "fallen": 2,
+    "hit_t": 5.08,
+    "end_move": 0.0
+   }
+  }
+ ],
+ "extra": {
+  "blocks": [
+   {
+    "k": 0,
+    "a": 8,
+    "b": 22,
+    "dyn": 24,
+    "z": 0.2125
+   },
+   {
+    "k": 1,
+    "a": 29,
+    "b": 43,
+    "dyn": 45,
+    "z": 0.6375
+   },
+   {
+    "k": 2,
+    "a": 49,
+    "b": 63,
+    "dyn": 65,
+    "z": 1.0625
+   }
+  ],
+  "ball_release_frame": 77,
+  "tower_x": 1.0,
+  "block": 0.425
+ },
+ "fps": 24,
+ "frames": 192,
+ "seconds": 8.0,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 0.333,
+   "frame": 9,
+   "obj": "green_cube_00",
+   "strength": 2.72
+  },
+  {
+   "t": 0.792,
+   "frame": 20,
+   "obj": "green_cube_00",
+   "strength": 2.27
+  },
+  {
+   "t": 1.208,
+   "frame": 30,
+   "obj": "orange_cube_01",
+   "strength": 2.72
+  },
+  {
+   "t": 1.667,
+   "frame": 41,
+   "obj": "orange_cube_01",
+   "strength": 2.27
+  },
+  {
+   "t": 2.042,
+   "frame": 50,
+   "obj": "blue_cube_02",
+   "strength": 2.72
+  },
+  {
+   "t": 2.5,
+   "frame": 61,
+   "obj": "blue_cube_02",
+   "strength": 2.27
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "count": 3,
+  "stacked": 3,
+  "fallen": 2,
+  "hit_t": 5.08,
+  "end_move": 0.0
+ },
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 192,
+  "first_s": 20.0,
+  "mean_s": 20.43,
+  "total_min": 65.4
+ }
+}
