@@ -14,8 +14,9 @@ if ROOT not in sys.path:
 
 from scene3d import variants  # noqa: E402
 
-# Render sn/kare tahmini: olculen en kotu deger (K1-K3 run'lari: yagmur 11-16, siralama 11-21, havuz 14-24, kule 15).
-SPF = {"rain_box": 18.0, "sort_boxes": 22.0, "ramp_pool": 24.0, "tower_topple": 18.0}
+# Render sn/kare tahmini: olculen en kotu deger. Hiz ture degil makineye bagli: K5d (run 49985225948) ayni gece
+# is 1'de yagmur 21,75 / kule 20,43, is 2-3'te tum turler ~12,4 sn/kare. K3: havuz 24'e kadar.
+SPF = {"rain_box": 22.0, "sort_boxes": 22.0, "ramp_pool": 24.0, "tower_topple": 22.0}
 CLIP_OVERHEAD = 180.0      # sn: Blender acilisi + on simulasyon elemesi (<= 9 aday) + ffmpeg + yukleme
 SETUP = 300.0              # sn: is basi Blender kurulumu
 
