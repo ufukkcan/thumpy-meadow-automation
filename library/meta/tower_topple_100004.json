@@ -1,0 +1,162 @@
+{
+ "params": {
+  "kind": "tower_topple",
+  "seed": 100004,
+  "backdrop": "mint_teal",
+  "count": 4,
+  "block_colors": [
+   "blue",
+   "red",
+   "purple",
+   "orange"
+  ],
+  "ball_color": "yellow",
+  "camera": "orbit_left",
+  "gravity": 7.24,
+  "concepts": [
+   "counting",
+   "colors",
+   "cause_effect"
+  ],
+  "seconds": 8.0
+ },
+ "seed_requested": 4,
+ "seed_used": 100004,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 4,
+   "ok": false,
+   "metrics": {
+    "count": 4,
+    "stacked": 4,
+    "fallen": 3,
+    "hit_t": 5.46,
+    "end_move": 0.0129
+   }
+  },
+  {
+   "seed": 100004,
+   "ok": true,
+   "metrics": {
+    "count": 4,
+    "stacked": 4,
+    "fallen": 3,
+    "hit_t": 4.92,
+    "end_move": 0.0
+   }
+  }
+ ],
+ "extra": {
+  "blocks": [
+   {
+    "k": 0,
+    "a": 8,
+    "b": 22,
+    "dyn": 24,
+    "z": 0.2125
+   },
+   {
+    "k": 1,
+    "a": 22,
+    "b": 36,
+    "dyn": 38,
+    "z": 0.6375
+   },
+   {
+    "k": 2,
+    "a": 35,
+    "b": 49,
+    "dyn": 51,
+    "z": 1.0625
+   },
+   {
+    "k": 3,
+    "a": 49,
+    "b": 63,
+    "dyn": 65,
+    "z": 1.4875
+   }
+  ],
+  "ball_release_frame": 77,
+  "tower_x": 1.0,
+  "block": 0.425
+ },
+ "fps": 24,
+ "frames": 192,
+ "seconds": 8.0,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 0.333,
+   "frame": 9,
+   "obj": "blue_cube_00",
+   "strength": 2.72
+  },
+  {
+   "t": 0.792,
+   "frame": 20,
+   "obj": "blue_cube_00",
+   "strength": 2.27
+  },
+  {
+   "t": 0.917,
+   "frame": 23,
+   "obj": "red_cube_01",
+   "strength": 2.72
+  },
+  {
+   "t": 1.375,
+   "frame": 34,
+   "obj": "red_cube_01",
+   "strength": 2.27
+  },
+  {
+   "t": 1.458,
+   "frame": 36,
+   "obj": "purple_cube_02",
+   "strength": 2.72
+  },
+  {
+   "t": 1.917,
+   "frame": 47,
+   "obj": "purple_cube_02",
+   "strength": 2.27
+  },
+  {
+   "t": 2.042,
+   "frame": 50,
+   "obj": "orange_cube_03",
+   "strength": 2.72
+  },
+  {
+   "t": 2.5,
+   "frame": 61,
+   "obj": "orange_cube_03",
+   "strength": 2.27
+  },
+  {
+   "t": 5.875,
+   "frame": 142,
+   "obj": "purple_cube_02",
+   "strength": 3.12
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "count": 4,
+  "stacked": 4,
+  "fallen": 3,
+  "hit_t": 4.92,
+  "end_move": 0.0
+ },
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 192,
+  "first_s": 14.31,
+  "mean_s": 14.52,
+  "total_min": 46.5
+ }
+}

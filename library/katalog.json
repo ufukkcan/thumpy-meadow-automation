@@ -212,6 +212,404 @@
    "run_id": "49985225948",
    "job": 3,
    "uses": []
+  },
+  {
+   "name": "rain_box_4",
+   "kind": "rain_box",
+   "seed_requested": 4,
+   "seed_used": 4,
+   "status": "ok",
+   "asset": "rain_box_4.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 4.0,
+   "frames": 96,
+   "backdrop": "sky_blue",
+   "colors": [
+    "green",
+    "orange",
+    "purple"
+   ],
+   "concepts": [
+    "colors",
+    "shapes"
+   ],
+   "camera": "orbit_right",
+   "events": 29,
+   "first_event_t": 0.792,
+   "metrics": null,
+   "spf": 15.84,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 1,
+   "uses": []
+  },
+  {
+   "name": "rain_box_5",
+   "kind": "rain_box",
+   "seed_requested": 5,
+   "seed_used": 5,
+   "status": "ok",
+   "asset": "rain_box_5.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 4.5,
+   "frames": 108,
+   "backdrop": "peach_orange",
+   "colors": [
+    "green",
+    "pink",
+    "purple"
+   ],
+   "concepts": [
+    "colors",
+    "shapes"
+   ],
+   "camera": "orbit_right",
+   "events": 32,
+   "first_event_t": 0.833,
+   "metrics": null,
+   "spf": 15.75,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 1,
+   "uses": []
+  },
+  {
+   "name": "sort_boxes_2",
+   "kind": "sort_boxes",
+   "seed_requested": 2,
+   "seed_used": 2,
+   "status": "ok",
+   "asset": "sort_boxes_2.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 7.0,
+   "frames": 168,
+   "backdrop": "peach_orange",
+   "colors": [
+    "green",
+    "purple",
+    "red"
+   ],
+   "concepts": [
+    "colors",
+    "sorting",
+    "counting"
+   ],
+   "camera": "orbit_right",
+   "events": 9,
+   "first_event_t": 1.167,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 9,
+    "wrong_box": 0,
+    "outside": 0
+   },
+   "spf": 15.35,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 1,
+   "uses": []
+  },
+  {
+   "name": "tower_topple_2",
+   "kind": "tower_topple",
+   "seed_requested": 2,
+   "seed_used": 2,
+   "status": "ok",
+   "asset": "tower_topple_2.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 8.5,
+   "frames": 204,
+   "backdrop": "peach_orange",
+   "colors": [
+    "blue",
+    "green",
+    "purple",
+    "red",
+    "yellow"
+   ],
+   "concepts": [
+    "counting",
+    "colors",
+    "cause_effect"
+   ],
+   "camera": "orbit_right",
+   "events": 8,
+   "first_event_t": 0.333,
+   "metrics": {
+    "count": 4,
+    "stacked": 4,
+    "fallen": 3,
+    "hit_t": 5.54,
+    "end_move": 0.0
+   },
+   "spf": 14.62,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 2,
+   "uses": []
+  },
+  {
+   "name": "tower_topple_100004",
+   "kind": "tower_topple",
+   "seed_requested": 4,
+   "seed_used": 100004,
+   "status": "ok",
+   "asset": "tower_topple_100004.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 8.0,
+   "frames": 192,
+   "backdrop": "mint_teal",
+   "colors": [
+    "blue",
+    "orange",
+    "purple",
+    "red",
+    "yellow"
+   ],
+   "concepts": [
+    "counting",
+    "colors",
+    "cause_effect"
+   ],
+   "camera": "orbit_left",
+   "events": 9,
+   "first_event_t": 0.333,
+   "metrics": {
+    "count": 4,
+    "stacked": 4,
+    "fallen": 3,
+    "hit_t": 4.92,
+    "end_move": 0.0
+   },
+   "spf": 14.52,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 2,
+   "uses": []
+  },
+  {
+   "name": "rain_box_3",
+   "kind": "rain_box",
+   "seed_requested": 3,
+   "seed_used": 3,
+   "status": "ok",
+   "asset": "rain_box_3.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 4.0,
+   "frames": 96,
+   "backdrop": "mint_teal",
+   "colors": [
+    "blue",
+    "orange",
+    "pink"
+   ],
+   "concepts": [
+    "colors",
+    "shapes"
+   ],
+   "camera": "orbit_left",
+   "events": 32,
+   "first_event_t": 0.792,
+   "metrics": null,
+   "spf": 10.15,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 3,
+   "uses": []
+  },
+  {
+   "name": "tower_topple_3",
+   "kind": "tower_topple",
+   "seed_requested": 3,
+   "seed_used": 3,
+   "status": "ok",
+   "asset": "tower_topple_3.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 8.0,
+   "frames": 192,
+   "backdrop": "sky_blue",
+   "colors": [
+    "green",
+    "orange",
+    "pink",
+    "purple",
+    "yellow"
+   ],
+   "concepts": [
+    "counting",
+    "colors",
+    "cause_effect"
+   ],
+   "camera": "dolly_in",
+   "events": 9,
+   "first_event_t": 0.333,
+   "metrics": {
+    "count": 4,
+    "stacked": 4,
+    "fallen": 3,
+    "hit_t": 4.92,
+    "end_move": 0.0015
+   },
+   "spf": 9.43,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 3,
+   "uses": []
+  },
+  {
+   "name": "ramp_pool_3",
+   "kind": "ramp_pool",
+   "seed_requested": 3,
+   "seed_used": 3,
+   "status": "ok",
+   "asset": "ramp_pool_3.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 7.5,
+   "frames": 180,
+   "backdrop": "sky_blue",
+   "colors": [
+    "pink",
+    "purple",
+    "yellow"
+   ],
+   "concepts": [
+    "colors",
+    "matching",
+    "counting"
+   ],
+   "camera": "dolly_in",
+   "events": 8,
+   "first_event_t": 2.417,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 6,
+    "wrong_box": 0,
+    "outside": 0
+   },
+   "spf": 14.27,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 4,
+   "uses": []
+  },
+  {
+   "name": "sort_boxes_100004",
+   "kind": "sort_boxes",
+   "seed_requested": 4,
+   "seed_used": 100004,
+   "status": "ok",
+   "asset": "sort_boxes_100004.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 7.0,
+   "frames": 168,
+   "backdrop": "peach_orange",
+   "colors": [
+    "green",
+    "purple",
+    "red"
+   ],
+   "concepts": [
+    "colors",
+    "sorting",
+    "counting"
+   ],
+   "camera": "orbit_right",
+   "events": 9,
+   "first_event_t": 1.167,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 9,
+    "wrong_box": 0,
+    "outside": 0
+   },
+   "spf": 13.04,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 4,
+   "uses": []
+  },
+  {
+   "name": "ramp_pool_4",
+   "kind": "ramp_pool",
+   "seed_requested": 4,
+   "seed_used": 4,
+   "status": "ok",
+   "asset": "ramp_pool_4.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 7.5,
+   "frames": 180,
+   "backdrop": "peach_orange",
+   "colors": [
+    "green",
+    "purple",
+    "red"
+   ],
+   "concepts": [
+    "colors",
+    "matching",
+    "counting"
+   ],
+   "camera": "orbit_right",
+   "events": 9,
+   "first_event_t": 2.833,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 9,
+    "wrong_box": 0,
+    "outside": 0
+   },
+   "spf": 23.62,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 5,
+   "uses": []
+  },
+  {
+   "name": "sort_boxes_3",
+   "kind": "sort_boxes",
+   "seed_requested": 3,
+   "seed_used": 3,
+   "status": "ok",
+   "asset": "sort_boxes_3.mp4",
+   "release": "kutuphane-2026-12",
+   "seconds": 6.0,
+   "frames": 144,
+   "backdrop": "mint_teal",
+   "colors": [
+    "blue",
+    "purple",
+    "red"
+   ],
+   "concepts": [
+    "colors",
+    "sorting",
+    "counting"
+   ],
+   "camera": "dolly_in",
+   "events": 9,
+   "first_event_t": 1.208,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 9,
+    "wrong_box": 0,
+    "outside": 0
+   },
+   "spf": 21.31,
+   "error": null,
+   "date": "2026-12-17",
+   "run_id": "50001459292",
+   "job": 5,
+   "uses": []
   }
  ],
  "updated": "2026-12-17"

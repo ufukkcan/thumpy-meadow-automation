@@ -1,0 +1,198 @@
+{
+ "params": {
+  "kind": "sort_boxes",
+  "seed": 100004,
+  "backdrop": "peach_orange",
+  "box_colors": [
+   "green",
+   "red",
+   "purple"
+  ],
+  "shapes": [
+   "disc"
+  ],
+  "per_box": 3,
+  "order": "round_robin",
+  "camera": "orbit_right",
+  "gravity": 6.78,
+  "concepts": [
+   "colors",
+   "sorting",
+   "counting"
+  ],
+  "seconds": 7.0
+ },
+ "seed_requested": 4,
+ "seed_used": 100004,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 4,
+   "ok": false,
+   "metrics": {
+    "sorted_ratio": 0.917,
+    "own": 11,
+    "wrong_box": 0,
+    "outside": 1
+   }
+  },
+  {
+   "seed": 100004,
+   "ok": true,
+   "metrics": {
+    "sorted_ratio": 1.0,
+    "own": 9,
+    "wrong_box": 0,
+    "outside": 0
+   }
+  }
+ ],
+ "extra": {
+  "drop_plan": [
+   {
+    "obj": "green_disc_00",
+    "box": "green",
+    "land_t": 1.2,
+    "release_frame": 4,
+    "late": false
+   },
+   {
+    "obj": "red_disc_01",
+    "box": "red",
+    "land_t": 1.7062,
+    "release_frame": 17,
+    "late": false
+   },
+   {
+    "obj": "purple_disc_02",
+    "box": "purple",
+    "land_t": 2.2125,
+    "release_frame": 29,
+    "late": false
+   },
+   {
+    "obj": "green_disc_03",
+    "box": "green",
+    "land_t": 2.7188,
+    "release_frame": 41,
+    "late": false
+   },
+   {
+    "obj": "red_disc_04",
+    "box": "red",
+    "land_t": 3.225,
+    "release_frame": 53,
+    "late": false
+   },
+   {
+    "obj": "purple_disc_05",
+    "box": "purple",
+    "land_t": 3.7313,
+    "release_frame": 65,
+    "late": false
+   },
+   {
+    "obj": "green_disc_06",
+    "box": "green",
+    "land_t": 4.2375,
+    "release_frame": 75,
+    "late": false
+   },
+   {
+    "obj": "red_disc_07",
+    "box": "red",
+    "land_t": 4.7437,
+    "release_frame": 87,
+    "late": false
+   },
+   {
+    "obj": "purple_disc_08",
+    "box": "purple",
+    "land_t": 5.25,
+    "release_frame": 99,
+    "late": false
+   }
+  ],
+  "box_x": {
+   "green": -2.7,
+   "red": 0.0,
+   "purple": 2.7
+  }
+ },
+ "fps": 24,
+ "frames": 168,
+ "seconds": 7.0,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 1.167,
+   "frame": 29,
+   "obj": "green_disc_00",
+   "strength": 4.48
+  },
+  {
+   "t": 1.708,
+   "frame": 42,
+   "obj": "red_disc_01",
+   "strength": 4.49
+  },
+  {
+   "t": 2.208,
+   "frame": 54,
+   "obj": "purple_disc_02",
+   "strength": 4.04
+  },
+  {
+   "t": 2.75,
+   "frame": 67,
+   "obj": "green_disc_03",
+   "strength": 7.27
+  },
+  {
+   "t": 3.208,
+   "frame": 78,
+   "obj": "red_disc_04",
+   "strength": 4.48
+  },
+  {
+   "t": 3.708,
+   "frame": 90,
+   "obj": "purple_disc_05",
+   "strength": 2.93
+  },
+  {
+   "t": 4.208,
+   "frame": 102,
+   "obj": "green_disc_06",
+   "strength": 2.29
+  },
+  {
+   "t": 4.75,
+   "frame": 115,
+   "obj": "red_disc_07",
+   "strength": 4.36
+  },
+  {
+   "t": 5.25,
+   "frame": 127,
+   "obj": "purple_disc_08",
+   "strength": 6.69
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "sorted_ratio": 1.0,
+  "own": 9,
+  "wrong_box": 0,
+  "outside": 0
+ },
+ "render": {
+  "blender": "4.2.3 LTS",
+  "cpu": 4,
+  "frames_done": 168,
+  "first_s": 12.92,
+  "mean_s": 13.04,
+  "total_min": 36.5
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "params": {
+  "kind": "tower_topple",
+  "seed": 3,
+  "backdrop": "sky_blue",
+  "count": 4,
+  "block_colors": [
+   "yellow",
+   "orange",
+   "pink",
+   "purple"
+  ],
+  "ball_color": "green",
+  "camera": "dolly_in",
+  "gravity": 7.1,
+  "concepts": [
+   "counting",
+   "colors",
+   "cause_effect"
+  ],
+  "seconds": 8.0
+ },
+ "seed_requested": 3,
+ "seed_used": 3,
+ "accepted": true,
+ "screen": [
+  {
+   "seed": 3,
+   "ok": true,
+   "metrics": {
+    "count": 4,
+    "stacked": 4,
+    "fallen": 3,
+    "hit_t": 4.92,
+    "end_move": 0.0015
+   }
+  }
+ ],
+ "extra": {
+  "blocks": [
+   {
+    "k": 0,
+    "a": 8,
+    "b": 22,
+    "dyn": 24,
+    "z": 0.2125
+   },
+   {
+    "k": 1,
+    "a": 22,
+    "b": 36,
+    "dyn": 38,
+    "z": 0.6375
+   },
+   {
+    "k": 2,
+    "a": 35,
+    "b": 49,
+    "dyn": 51,
+    "z": 1.0625
+   },
+   {
+    "k": 3,
+    "a": 49,
+    "b": 63,
+    "dyn": 65,
+    "z": 1.4875
+   }
+  ],
+  "ball_release_frame": 77,
+  "tower_x": 1.0,
+  "block": 0.425
+ },
+ "fps": 24,
+ "frames": 192,
+ "seconds": 8.0,
+ "resolution": "1280x720",
+ "samples": 16,
+ "events": [
+  {
+   "t": 0.333,
+   "frame": 9,
+   "obj": "yellow_cube_00",
+   "strength": 2.72
+  },
+  {
+   "t": 0.792,
+   "frame": 20,
+   "obj": "yellow_cube_00",
+   "strength": 2.27
+  },
+  {
+   "t": 0.917,
+   "frame": 23,
+   "obj": "orange_cube_01",
+   "strength": 2.72
+  },
+  {
+   "t": 1.375,
+   "frame": 34,
+   "obj": "orange_cube_01",
+   "strength": 2.27
+  },
+  {
+   "t": 1.458,
+   "frame": 36,
+   "obj": "pink_cube_02",
+   "strength": 2.72
+  },
+  {
+   "t": 1.917,
+   "frame": 47,
+   "obj": "pink_cube_02",
+   "strength": 2.27
+  },
+  {
+   "t": 2.042,
+   "frame": 50,
+   "obj": "purple_cube_03",
+   "strength": 2.72
+  },
+  {
+   "t": 2.5,
+   "frame": 61,
+   "obj": "purple_cube_03",
+   "strength": 2.27
+  },
+  {
+   "t": 5.875,
+   "frame": 142,
+   "obj": "pink_cube_02",
+   "strength": 2.5
+  }
+ ],
+ "fill": null,
+ "metrics": {
+  "count": 4,
+  "stacked": 4,
+  "fallen": 3,
+  "hit_t": 4.92,
+  "end_move": 0.0015
+ },
+ "render": {
+  "blender": "5.0.1",
+  "cpu": 4,
+  "frames_done": 192,
+  "first_s": 9.19,
+  "mean_s": 9.43,
+  "total_min": 30.2
+ }
+}
