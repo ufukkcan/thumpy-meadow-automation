@@ -69,7 +69,8 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TTS_VOICE: "en-US-AnaNeural"
-          AUTO_TRIGGER_TIME: "11:00"
+          # 12-21: Claude API kredisi yok -> gunluk otomatik tetikleme kapali ("off"); kredi gelince "11:00"
+          AUTO_TRIGGER_TIME: "off"
         run: python check_and_produce.py
 
       - name: State kaydet

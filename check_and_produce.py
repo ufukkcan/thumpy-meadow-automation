@@ -31,7 +31,7 @@ OFFSET = STATE_DIR / "telegram_offset.json"
 META = STATE_DIR / "meta.json"
 
 ISTANBUL = ZoneInfo("Europe/Istanbul")
-AUTO_TRIGGER_TIME = os.environ.get("AUTO_TRIGGER_TIME", "11:00")
+AUTO_TRIGGER_TIME = os.environ.get("AUTO_TRIGGER_TIME", "11:00")   # "off": gunluk otomatik tetikleme yok
 MAX_REWRITES = int(os.environ.get("MAX_REWRITES", "5"))
 TRIGGERS = {"video üret", "video uret", "/yeni", "yeni bölüm", "yeni bolum"}
 
@@ -198,7 +198,7 @@ def handle(state: dict, evts: list[dict]) -> dict:
 
     # aktif dongu yok: gunluk otomatik tetikleme (gunde bir kez)
     today = datetime.now(ISTANBUL).date().isoformat()
-    if status in ("idle", "done", "error") and state.get("trigger_date") != today \
+    if AUTO_TRIGGER_TIME != "off" and status in ("idle", "done", "error") and state.get("trigger_date") != today \
             and datetime.now(ISTANBUL).strftime("%H:%M") >= AUTO_TRIGGER_TIME:
         return start_cycle(state)
     return state
@@ -220,11 +220,17 @@ def run() -> None:
         new_state = handle(state, tg.events(updates))
     except Exception as exc:
         traceback.print_exc()
-        new_state = {**state, "status": "error"}
+        # trigger_date bugun: basarisiz otomatik tetikleme her 5 dk'da yeniden denenmesin (12-21 hatasi:
+        # 4 Ara'dan beri 11:00 sonrasi her calistirmada ayni kredi hatasi Telegram'a gidiyordu)
+        new_state = {**state, "status": "error", "trigger_date": datetime.now(ISTANBUL).date().isoformat()}
         buttons = [[("Tekrar dene", f"retry:{state.get('batch')}")]] if state.get("episode") else None
-        tg.send_message(f"Hata olustu: {str(exc)[:500]}\n"
-                        f"{'Onayli senaryoyu tekrar denemek icin butona bas, ' if buttons else ''}"
-                        f"yeni baslamak icin 'video uret' yaz.", buttons)
+        if "credit balance is too low" in str(exc):
+            tg.send_message("Claude API kredisi bitti: bot fikir/senaryo uretemiyor. Bolumler simdilik sohbette "
+                            "yazilip onaylaniyor. Kredi yuklenince 'video uret' yeniden calisir.", buttons)
+        else:
+            tg.send_message(f"Hata olustu: {str(exc)[:500]}\n"
+                            f"{'Onayli senaryoyu tekrar denemek icin butona bas, ' if buttons else ''}"
+                            f"yeni baslamak icin 'video uret' yaz.", buttons)
     _save(PENDING, new_state)
 
 
