@@ -1,0 +1,433 @@
+{
+  "title": "Boo Boo Song | Boo Boo, Bunny! | Thumpy Meadow",
+  "title_phrases": [
+    "boo boo song",
+    "boo boo song for kids",
+    "feel better song for kids",
+    "brave kids song",
+    "nursery rhymes for toddlers"
+  ],
+  "title_rest": "Boo Boo, Bunny!",
+  "description_intro": "Bunny slips off her sled, Chick bumps her head and Piglet trips on a rock, but a hug from a friend makes every boo boo feel better. Sing along with Bunny, Chick, Piglet and Cow and learn to be brave and kind!",
+  "learning_points": [
+    "Saying when something hurts",
+    "Helping and comforting a friend",
+    "Being brave after a fall",
+    "Playing safely and slowly"
+  ],
+  "tags": [
+    "boo boo song",
+    "boo boo song for kids",
+    "feel better song",
+    "kids songs",
+    "nursery rhymes",
+    "toddler songs",
+    "preschool learning",
+    "jingle bells for kids",
+    "old macdonald",
+    "mary had a little lamb",
+    "frere jacques",
+    "good habits for kids",
+    "kids cartoon",
+    "bunny chick piglet cow",
+    "Thumpy Meadow"
+  ],
+  "hashtags": [
+    "BooBooSong",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "thumbnail_texts": [
+    "",
+    "",
+    ""
+  ],
+  "localizations": {
+    "es": {
+      "title": "Ay, Conejito! Cancion para Sentirse Mejor | Thumpy Meadow",
+      "description": "Conejito se cae del trineo, Pollito se golpea la cabeza y Cerdito tropieza con una piedra, pero un abrazo de un amigo lo cura todo. Canta con Conejito, Pollito, Cerdito y Vaquita!"
+    },
+    "pt": {
+      "title": "Dodoi, Coelhinho! Musica do Dodoi | Thumpy Meadow",
+      "description": "Coelhinho cai do treno, Pintinho bate a cabeca e Porquinho tropeca numa pedra, mas um abraco de um amigo faz o dodoi passar. Cante com Coelhinho, Pintinho, Porquinho e Vaquinha!"
+    },
+    "tr": {
+      "title": "Uf Oldu, Tavsancik! Uf Oldu Sarkisi | Thumpy Meadow",
+      "description": "Tavsan kizaktan dusuyor, Civciv basini carpiyor, Domuzcuk bir tasa takiliyor; ama arkadasinin sarilmasi her ufu gecirir. Tavsan, Civciv, Domuzcuk ve Inek ile birlikte soyle!"
+    },
+    "id": {
+      "title": "Aduh, Kelinci! Lagu Cepat Sembuh | Thumpy Meadow",
+      "description": "Kelinci jatuh dari kereta salju, Anak Ayam terbentur kepalanya dan Babi tersandung batu, tetapi pelukan teman membuat semuanya lebih baik. Bernyanyilah bersama Kelinci, Anak Ayam, Babi dan Sapi!"
+    }
+  },
+  "stories": [
+    {
+      "name": "Boo Boo, Bunny!",
+      "song_title": "Boo Boo Song",
+      "place": "snow",
+      "weather": "snow",
+      "clears": false,
+      "melody": "jingle",
+      "cast": [
+        "bunny",
+        "cow"
+      ],
+      "props": [
+        "sled"
+      ],
+      "hook": [
+        {
+          "who": "bunny",
+          "say": "Ouch! I fell off the sled!",
+          "feel": "sad",
+          "do": "cry"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Bunny on the sled,",
+            "Down the hill she goes so fast, oh no!",
+            "Bump! She falls in the snow!",
+            "Jingle bells, jingle bells,",
+            "Ouch, my little paw!",
+            "Bunny has a boo boo on her paw,",
+            "Bunny wants a hug!"
+          ],
+          "focus": "bunny",
+          "do": "cry",
+          "feel": "sad",
+          "show": "sled"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Cow comes running fast,",
+            "Dino hurries, too, across the snow,",
+            "Are you okay, Bunny?",
+            "Jingle bells, jingle bells,",
+            "Let me see your paw,",
+            "Just a little bump, you will be fine,",
+            "Here's a great big hug!"
+          ],
+          "focus": "cow",
+          "do": "run",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Hug, hug, all better!",
+            "Bunny smiles and wiggles her soft nose,",
+            "Thank you, thank you, my friends!",
+            "Jingle bells, jingle bells,",
+            "Up she hops again!",
+            "Let us ride the sled more slowly now,",
+            "Slowly down we go!"
+          ],
+          "focus": "bunny",
+          "do": "jump",
+          "feel": "happy",
+          "show": "heart"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Sliding nice and slow,",
+            "Bunny, Cow and Dino, side by side,",
+            "Oh, what a happy ride!",
+            "Jingle bells, jingle bells,",
+            "Hugs make boo boos go,",
+            "When you fall, a friend will help you up,",
+            "Hip hip hip hooray!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "bunny",
+        "say": "Yay! My boo boo is all better!",
+        "feel": "neutral",
+        "do": "hug"
+      },
+      "trouble": {
+        "who": "bunny",
+        "look": "sad",
+        "until": 2
+      },
+      "next": "Oh! Is little Chick okay?"
+    },
+    {
+      "name": "Bump on the Head, Chick!",
+      "song_title": "Bump Bump Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "mary",
+      "cast": [
+        "chick",
+        "piglet"
+      ],
+      "props": [
+        "books"
+      ],
+      "hook": [
+        {
+          "who": "chick",
+          "say": "Ouch! I bumped my little head!",
+          "feel": "sad",
+          "do": "cry"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Chick is running with her ball,",
+            "With her ball, with her ball,",
+            "Chick runs and bumps her little head,",
+            "Ouch, ouch, ouch, oh no!"
+          ],
+          "focus": "chick",
+          "do": "run",
+          "feel": "surprised",
+          "show": "ball"
+        },
+        {
+          "lines": [
+            "Little Chick begins to cry,",
+            "Oh, it hurts, oh, it hurts,",
+            "I have a boo boo on my head,",
+            "Who can help me now?"
+          ],
+          "focus": "chick",
+          "do": "cry",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Piglet hears and runs to Chick,",
+            "Runs to Chick, runs to Chick,",
+            "Piglet says, Come here, let me see,",
+            "Just a little bump."
+          ],
+          "focus": "piglet",
+          "do": "run",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Dino gives a great big hug,",
+            "Great big hug, great big hug,",
+            "Hugs and kisses make it better,",
+            "Chick feels all better!"
+          ],
+          "focus": "dino",
+          "do": "hug",
+          "feel": "happy",
+          "show": "heart"
+        },
+        {
+          "lines": [
+            "When you have a boo boo, say,",
+            "Ouch, ouch, ouch! Ouch, ouch, ouch!",
+            "Friends will come and give you a hug,",
+            "Now you feel better!"
+          ],
+          "focus": "chick",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "chick",
+        "say": "Hooray! I feel all better!",
+        "feel": "neutral",
+        "do": "dance"
+      },
+      "trouble": {
+        "who": "chick",
+        "look": "sad",
+        "until": 3
+      },
+      "next": "Oh! What happened to Piglet?"
+    },
+    {
+      "name": "Scraped Knee, Piglet!",
+      "song_title": "Brave Piglet Song",
+      "place": "farm",
+      "weather": null,
+      "clears": false,
+      "melody": "jacques",
+      "cast": [
+        "piglet",
+        "cow"
+      ],
+      "props": [],
+      "hook": [
+        {
+          "who": "piglet",
+          "say": "Ouch! I tripped on a rock!",
+          "feel": "sad",
+          "do": "cry"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Run run, Piglet! Run run, Piglet!",
+            "Running round the big farm,",
+            "Oops, a rock! A little rock! She trips and falls down,",
+            "Ouch, my knee! Ouch, my knee!"
+          ],
+          "focus": "piglet",
+          "do": "run",
+          "feel": "surprised",
+          "show": "rock"
+        },
+        {
+          "lines": [
+            "Little Piglet, little Piglet,",
+            "Sitting on the cold ground,",
+            "Her knee is sore, her knee is sore, she needs a friend,",
+            "Who will come and help her?"
+          ],
+          "focus": "piglet",
+          "do": "cry",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Here comes Cow now! Here comes Cow now!",
+            "Moo moo, I am here now!",
+            "Dino blows upon the knee, so soft and so slow,",
+            "Blow, blow, blow, there you go!"
+          ],
+          "focus": "cow",
+          "do": "run",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Piglet stands up! Piglet stands up!",
+            "I am brave, I am brave!",
+            "It hurts a little bit, but I feel better now,",
+            "Thank you, thank you, my friends!"
+          ],
+          "focus": "piglet",
+          "do": "jump",
+          "feel": "happy",
+          "show": "heart"
+        },
+        {
+          "lines": [
+            "When you fall down, when you fall down,",
+            "Get up, try it again!",
+            "Friends will help you, friends will hug you, friends will be there,",
+            "Hip hip hip hip hooray!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "piglet",
+        "say": "Hooray! I am so brave!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "piglet",
+        "look": "sad",
+        "until": 3
+      },
+      "next": "Let's have a big hug party!"
+    },
+    {
+      "name": "Big Hug Party!",
+      "song_title": "Hug Song",
+      "place": "meadow",
+      "weather": null,
+      "clears": false,
+      "melody": "oldmac",
+      "cast": [
+        "bunny",
+        "chick",
+        "piglet"
+      ],
+      "props": [],
+      "hook": [
+        {
+          "who": "bunny",
+          "say": "Let's all have a big hug!",
+          "feel": "happy",
+          "do": "clap"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Bunny had a boo boo paw,",
+            "E I E I O",
+            "And with a hug it's all better,",
+            "E I E I O",
+            "With a hug hug here and a hug hug there,",
+            "Here a hug, there a hug, everywhere a hug hug,",
+            "Bunny had a boo boo paw,",
+            "E I E I O"
+          ],
+          "focus": "bunny",
+          "do": "hug",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Chick had a bump on her head,",
+            "E I E I O",
+            "And with a kiss it's all better,",
+            "E I E I O",
+            "With a kiss kiss here and a kiss kiss there,",
+            "Here a kiss, there a kiss, everywhere a kiss kiss,",
+            "Chick had a bump on her head,",
+            "E I E I O"
+          ],
+          "focus": "chick",
+          "do": "flap",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Piglet had a sore, sore knee,",
+            "E I E I O",
+            "And with a blow it's all better,",
+            "E I E I O",
+            "With a blow blow here and a blow blow there,",
+            "Here a blow, there a blow, everywhere a blow blow,",
+            "Friends make boo boos all better,",
+            "E I E I O"
+          ],
+          "focus": "piglet",
+          "do": "dance",
+          "feel": "happy",
+          "show": "heart"
+        }
+      ],
+      "ending": {
+        "who": "dino",
+        "say": "Hooray! Hugs make us happy!",
+        "feel": "neutral",
+        "do": "hug"
+      }
+    }
+  ],
+  "goodbye": "Bye bye, friends! See you next time!",
+  "song_issues": [],
+  "title_report": [
+    "Gercek aranan sorgu: 120 adet bulundu",
+    "- \"boo boo song\": ilk 10 medyan izlenme 95.4M, medyan abone 16.4M",
+    "SECILEN: \"boo boo song\" (gercek aranan, rekabet en dusuk)"
+  ]
+}
