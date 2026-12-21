@@ -1,0 +1,447 @@
+{
+  "title": "Christmas Tree Song for Kids | Decorate the Tree, Kitten! | Thumpy Meadow",
+  "title_phrases": [
+    "christmas tree song for kids",
+    "decorate the christmas tree song",
+    "christmas songs for toddlers",
+    "sharing song for kids",
+    "jingle bells for kids"
+  ],
+  "title_rest": "Decorate the Tree, Kitten!",
+  "description_intro": "Dino and his friends decorate the Christmas tree together: Kitten reaches for the star, Puppy gets tangled in a ribbon and Piglet learns to share her cookies. Sing along with Kitten, Puppy, Chick and Piglet and light up the tree!",
+  "learning_points": [
+    "Helping a friend reach something high",
+    "Teamwork: untangling a ribbon together",
+    "Sharing cookies with friends",
+    "Christmas words: star, ribbon, bell, cookies, lights"
+  ],
+  "tags": [
+    "christmas tree song",
+    "christmas tree song for kids",
+    "decorate the christmas tree",
+    "christmas song for kids",
+    "christmas songs for toddlers",
+    "sharing song for kids",
+    "jingle bells for kids",
+    "twinkle twinkle",
+    "old macdonald",
+    "nursery rhymes",
+    "toddler songs",
+    "preschool learning",
+    "kids cartoon",
+    "kitten puppy chick piglet",
+    "Thumpy Meadow"
+  ],
+  "hashtags": [
+    "ChristmasTreeSong",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "thumbnail_texts": [
+    "",
+    "",
+    ""
+  ],
+  "localizations": {
+    "es": {
+      "title": "A Decorar el Arbol, Gatito! Cancion del Arbol de Navidad | Thumpy Meadow",
+      "description": "Dino y sus amigos decoran el arbol de Navidad: Gatito alcanza la estrella, Perrito se enreda en una cinta y Cerdito aprende a compartir sus galletas. Canta con Gatito, Perrito, Pollito y Cerdito!"
+    },
+    "pt": {
+      "title": "Vamos Enfeitar a Arvore, Gatinho! Cancao da Arvore de Natal | Thumpy Meadow",
+      "description": "Dino e seus amigos enfeitam a arvore de Natal: Gatinho alcanca a estrela, Cachorrinho se enrola na fita e Porquinho aprende a dividir os biscoitos. Cante com Gatinho, Cachorrinho, Pintinho e Porquinho!"
+    },
+    "tr": {
+      "title": "Agaci Susleyelim, Kedicik! Yilbasi Agaci Sarkisi | Thumpy Meadow",
+      "description": "Dino ve arkadaslari yilbasi agacini birlikte susluyor: Kedi yildiza uzaniyor, Kopek kurdeleye dolaniyor ve Domuzcuk kurabiyelerini paylasmayi ogreniyor. Kedi, Kopek, Civciv ve Domuzcuk ile birlikte soyle!"
+    },
+    "id": {
+      "title": "Ayo Hias Pohon Natal, Anak Kucing! Lagu Pohon Natal | Thumpy Meadow",
+      "description": "Dino dan teman-temannya menghias pohon Natal bersama: Kucing meraih bintang, Anjing terbelit pita dan Babi belajar berbagi kue. Bernyanyilah bersama Kucing, Anjing, Anak Ayam dan Babi!"
+    }
+  },
+  "stories": [
+    {
+      "name": "Decorate the Tree, Kitten!",
+      "song_title": "Christmas Star Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "twinkle",
+      "cast": [
+        "kitten",
+        "chick"
+      ],
+      "props": [
+        "christmas_tree",
+        "gift"
+      ],
+      "hook": [
+        {
+          "who": "kitten",
+          "say": "Oh no! I can't reach the top!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Kitten has a shiny star,",
+            "Up so high, the top is far,",
+            "Kitten jumps and jumps again,",
+            "Still too short to reach the top,",
+            "Kitten has a shiny star,",
+            "Who can help her? Here we are!"
+          ],
+          "focus": "kitten",
+          "do": "jump",
+          "feel": "sad",
+          "show": "star"
+        },
+        {
+          "lines": [
+            "Little Chick can flap and fly,",
+            "Flap, flap, flap, up to the sky!",
+            "But the star is big and bright,",
+            "Chick is small, it's not quite right,",
+            "Little Chick can flap and fly,",
+            "Let us find a way to try!"
+          ],
+          "focus": "chick",
+          "do": "flap",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Dino says, I know a way,",
+            "Climb up on my back today!",
+            "Kitten climbs up nice and slow,",
+            "Up and up and up we go,",
+            "Higher, higher, on the way,",
+            "Kitten laughs, Hip hip hooray!"
+          ],
+          "focus": "dino",
+          "do": "think",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Kitten puts the star on top,",
+            "Twinkle, twinkle, never stop,",
+            "Shining bright and having fun,",
+            "Merry Christmas, everyone!",
+            "Kitten puts the star on top,",
+            "Thank you, Dino! Hop, hop, hop!"
+          ],
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy",
+          "show": "star"
+        }
+      ],
+      "ending": {
+        "who": "kitten",
+        "say": "Yay! The star is on the tree!",
+        "feel": "neutral",
+        "do": "dance"
+      },
+      "trouble": {
+        "who": "kitten",
+        "look": "sad",
+        "until": 2
+      },
+      "next": "Oh! Who is wiggling in the ribbon?"
+    },
+    {
+      "name": "Ribbon Tangle, Puppy!",
+      "song_title": "Ribbon Tangle Song",
+      "place": "snow",
+      "weather": "snow",
+      "clears": false,
+      "melody": "jingle",
+      "cast": [
+        "puppy",
+        "kitten"
+      ],
+      "props": [
+        "snowman"
+      ],
+      "hook": [
+        {
+          "who": "puppy",
+          "say": "Help! I am all tangled up!",
+          "feel": "scared",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Puppy runs and spins!",
+            "Round and round the long red ribbon goes,",
+            "Oh no, Puppy is stuck!",
+            "Jingle bells, jingle bells,",
+            "Wiggle, wiggle, help!",
+            "Puppy cannot move his little paws,",
+            "Who can help him now?"
+          ],
+          "focus": "puppy",
+          "do": "shiver",
+          "feel": "scared",
+          "show": "ribbon"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Kitten hears him call,",
+            "Kitten finds the end and gives a pull,",
+            "Pull, pull, round and around,",
+            "Jingle bells, jingle bells,",
+            "Spin the other way!",
+            "Puppy spins and spins the other way,",
+            "Ribbon, come undone!"
+          ],
+          "focus": "kitten",
+          "do": "run",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Puppy hops out, free!",
+            "He is laughing, rolling in the snow,",
+            "Thank you, thank you, my friends!",
+            "Jingle bells, jingle bells,",
+            "Ribbon, here we go!",
+            "Let us take the ribbon to the tree,",
+            "Round and round we go!"
+          ],
+          "focus": "puppy",
+          "do": "jump",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Ribbon on the tree!",
+            "Red and shiny, round and round it goes,",
+            "Oh, what a pretty tree!",
+            "Jingle bells, jingle bells,",
+            "Snowy friends at play,",
+            "Dancing in the snow, it's Christmas time,",
+            "Hip hip hip hooray!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy",
+          "show": "ribbon"
+        }
+      ],
+      "ending": {
+        "who": "puppy",
+        "say": "Hooray! Thank you, friends!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "puppy",
+        "look": "scared",
+        "until": 2
+      },
+      "next": "Mmm! What smells so yummy?"
+    },
+    {
+      "name": "Share the Cookies, Piglet!",
+      "song_title": "Sharing Cookies Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "mary",
+      "cast": [
+        "piglet",
+        "chick"
+      ],
+      "props": [
+        "christmas_tree"
+      ],
+      "hook": [
+        {
+          "who": "piglet",
+          "say": "Mine! All the cookies are mine!",
+          "feel": "happy",
+          "do": "jump"
+        },
+        {
+          "who": "chick",
+          "say": "Can I have some, please?",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Piglet has some cookies, yum!",
+            "Cookies, yum, cookies, yum,",
+            "Piglet says, These are all for me!",
+            "Mine, mine, mine, all mine!"
+          ],
+          "focus": "piglet",
+          "do": "jump",
+          "feel": "happy",
+          "show": "cookie"
+        },
+        {
+          "lines": [
+            "Little Chick would like one too,",
+            "Like one too, like one too,",
+            "Chick says softly, Can I have one?",
+            "Piglet shakes her head."
+          ],
+          "focus": "chick",
+          "do": "look",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Dino says, It's nice to share,",
+            "Nice to share, nice to share,",
+            "Sharing makes your friends so happy,",
+            "Try it, Piglet, try!"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "heart"
+        },
+        {
+          "lines": [
+            "Piglet shares the cookies now,",
+            "Cookies now, cookies now,",
+            "Some for Chick and some for Dino,",
+            "Yummy, yummy, yum!"
+          ],
+          "focus": "piglet",
+          "do": "clap",
+          "feel": "happy",
+          "show": "cookie"
+        },
+        {
+          "lines": [
+            "Hang the cookies on the tree,",
+            "On the tree, on the tree,",
+            "Sharing is so much fun, you see,",
+            "Merry Christmas, friends!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "chick",
+        "say": "Hooray! Thank you, Piglet!",
+        "feel": "neutral",
+        "do": "hug"
+      },
+      "trouble": {
+        "who": "chick",
+        "look": "sad",
+        "until": 3
+      },
+      "next": "Look! Let's light up the Christmas tree!"
+    },
+    {
+      "name": "Light Up the Tree!",
+      "song_title": "Christmas Tree Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "oldmac",
+      "cast": [
+        "kitten",
+        "chick",
+        "puppy"
+      ],
+      "props": [
+        "christmas_tree",
+        "gift"
+      ],
+      "hook": [
+        {
+          "who": "kitten",
+          "say": "Let's make our tree so pretty!",
+          "feel": "happy",
+          "do": "clap"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Kitten has a Christmas tree,",
+            "E I E I O",
+            "And on that tree she has a star,",
+            "E I E I O",
+            "With a shine shine here and a shine shine there,",
+            "Here a shine, there a shine, everywhere a shine shine,",
+            "Kitten has a Christmas tree,",
+            "E I E I O"
+          ],
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy",
+          "show": "star"
+        },
+        {
+          "lines": [
+            "Chick can help to trim the tree,",
+            "E I E I O",
+            "And on the tree she hangs a bell,",
+            "E I E I O",
+            "With a ding dong here and a ding dong there,",
+            "Here a ding, there a dong, everywhere a ding dong,",
+            "Chick can help to trim the tree,",
+            "E I E I O"
+          ],
+          "focus": "chick",
+          "do": "flap",
+          "feel": "happy",
+          "show": "bell"
+        },
+        {
+          "lines": [
+            "Dino lights the Christmas tree,",
+            "E I E I O",
+            "And all the lights go on so bright,",
+            "E I E I O",
+            "With a glow glow here and a glow glow there,",
+            "Here a glow, there a glow, everywhere a glow glow,",
+            "Merry Christmas, everyone,",
+            "E I E I O"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy",
+          "show": "lightbulb"
+        }
+      ],
+      "ending": {
+        "who": "dino",
+        "say": "Hooray! Our tree is so pretty!",
+        "feel": "neutral",
+        "do": "hug"
+      }
+    }
+  ],
+  "goodbye": "Bye bye, friends! Merry Christmas!",
+  "song_issues": [],
+  "title_report": [
+    "Gercek aranan sorgu: 120 adet bulundu",
+    "- \"christmas tree song for kids\": ilk 10 medyan izlenme 4.0M, medyan abone 604K",
+    "- \"decorate the christmas tree song\": ilk 10 medyan izlenme 4.0M, medyan abone 1.6M",
+    "- \"sharing song for kids\": ilk 10 medyan izlenme 4.8M, medyan abone 2.1M",
+    "SECILEN: \"christmas tree song for kids\" (gercek aranan, rekabet en dusuk)"
+  ]
+}
