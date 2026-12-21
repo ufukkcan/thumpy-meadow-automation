@@ -89,6 +89,26 @@ def next_publish_time(now_utc: datetime | None = None) -> tuple[str, str, str]:
     return utc.strftime("%Y-%m-%dT%H:%M:%SZ"), f"{day_type}:{slot}", human
 
 
+MAX_AHEAD = timedelta(days=30)
+
+
+def fixed_publish_time(publish_at_utc: str, now_utc: datetime | None = None) -> tuple[str, str, str]:
+    """Istekte verilen sabit yayin ani (publish/request.json "publish_at", "YYYY-MM-DDTHH:MM:SSZ").
+    Gecmis (simdi + MIN_LEAD'den once) ya da MAX_AHEAD'den ileri ise hata. Slot "fixed": aday saat ogrenmesine
+    katilmaz. Donus next_publish_time ile ayni bicimde."""
+    now_utc = now_utc or datetime.now(timezone.utc)
+    utc = datetime.strptime(publish_at_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    if utc < now_utc + MIN_LEAD:
+        raise ValueError(f"publish_at gecmiste ya da cok yakin: {publish_at_utc}")
+    if utc > now_utc + MAX_AHEAD:
+        raise ValueError(f"publish_at {MAX_AHEAD.days} gunden ileri: {publish_at_utc}")
+    local = utc.astimezone(TARGET_TZ)
+    day_type = _day_type(local)
+    human = (f"{local.strftime('%a %d %b %H:%M')} ABD Dogu = "
+             f"{utc.astimezone(ISTANBUL).strftime('%d %b %H:%M')} Turkiye ({day_type}, istekte sabit)")
+    return publish_at_utc, f"{day_type}:fixed", human
+
+
 def record_upload(video_id: str, publish_at_utc: str, slot_label: str) -> None:
     day_type, slot = slot_label.split(":", 1)
     videos = _load()

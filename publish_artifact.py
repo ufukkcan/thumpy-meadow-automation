@@ -1,8 +1,9 @@
 """
 Onceden render edilmis (ve kullanicinin IZLEYIP ONAYLADIGI) bir test ciktisini YouTube'a yukler; yeniden render yok.
-Istek: publish/request.json -> {"id", "run_id", "title", "thumbnail"}. Artifact: published_in/ (is akisi indirir).
+Istek: publish/request.json -> {"id", "run_id", "title", "thumbnail"} + istege bagli "publish_at" (UTC,
+"YYYY-MM-DDTHH:MM:SSZ"; yoksa scheduler ayni gune zamanlar). Artifact: published_in/ (is akisi indirir).
 Ayni istek iki kez yuklenmez (state/published.json). Akis check_and_produce ile ayni: kanal dogrulamasi,
-gizli + zamanlanmis (ayni gun, scheduler), made for kids, kucuk resim, Shorts +1/+2 gun, Telegram'a link.
+gizli + zamanlanmis, made for kids, kucuk resim, Shorts +1/+2 gun, Telegram'a link.
 """
 import json
 import re
@@ -43,8 +44,11 @@ def main() -> None:
     ep["title"] = req["title"]
     description = gen.build_description(ep, chapters)
     localizations = gen.build_localizations(ep, chapters)
+    if req.get("publish_at"):
+        publish_at, slot, human = scheduler.fixed_publish_time(req["publish_at"])
+    else:
+        publish_at, slot, human = scheduler.next_publish_time()
     yt.verify_channel()
-    publish_at, slot, human = scheduler.next_publish_time()
     video_id = yt.upload(str(IN / "episode.mp4"), ep["title"], description, ep["tags"], publish_at, localizations)
     thumb_ok, thumb_msg = yt.set_thumbnail(video_id, str(ROOT / req["thumbnail"]))
     scheduler.record_upload(video_id, publish_at, slot)
