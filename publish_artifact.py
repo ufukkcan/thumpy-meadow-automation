@@ -1,7 +1,9 @@
 """
 Onceden render edilmis (ve kullanicinin IZLEYIP ONAYLADIGI) bir test ciktisini YouTube'a yukler; yeniden render yok.
 Istek: publish/request.json -> {"id", "run_id", "title", "thumbnail"} + istege bagli "publish_at" (UTC,
-"YYYY-MM-DDTHH:MM:SSZ"; yoksa scheduler ayni gune zamanlar). Artifact: published_in/ (is akisi indirir).
+"YYYY-MM-DDTHH:MM:SSZ"; yoksa scheduler ayni gune zamanlar) + istege bagli "auto_check": true (kullanici
+izlemeden: rapor kapisi, bkz. auto_check). Artifact: published_in/ (is akisi indirir; kaynak render bitene
+kadar bekler). "thumbnail" artifact'taki afis olabilir (or. "published_in/thumb_A.jpg").
 Ayni istek iki kez yuklenmez (state/published.json). Akis check_and_produce ile ayni: kanal dogrulamasi,
 gizli + zamanlanmis, made for kids, kucuk resim, Shorts +1/+2 gun, Telegram'a link.
 """
@@ -31,14 +33,39 @@ def chapters_from_report(text: str) -> list[tuple[float, str]]:
     return out
 
 
+def auto_check(report: str) -> list[str]:
+    """Kullanici izlemeden yuklenecekse (istekte "auto_check": true) rapordan otomatik kapi.
+    Bos liste = gecti. Gorsel kontrol YAPILMAZ (kullanicinin bilerek kabul ettigi risk, 2026-12-21)."""
+    problems = []
+    m = re.search(r"^Sarki sorunlari: (.*)$", report, re.M)
+    if not m or m.group(1).strip() != "[]":
+        problems.append(f"sarki/hece sorunu: {m.group(1)[:300] if m else 'rapor satiri yok'}")
+    d = re.search(r"gercek sure ([\d.]+) dk", report)
+    if not d or not 7.0 <= float(d.group(1)) <= 12.0:
+        problems.append(f"sure 7-12 dk disinda: {d.group(1) if d else 'olculmedi'}")
+    if not (IN / "episode.mp4").exists():
+        problems.append("episode.mp4 yok")
+    return problems
+
+
 def main() -> None:
     req = json.loads(REQ.read_text(encoding="utf-8"))
     done = json.loads(DONE.read_text(encoding="utf-8")) if DONE.exists() else {}
     if req["id"] in done:
         print(f"Zaten yuklendi: {done[req['id']]}")
         return
+    report = (IN / "rapor.txt").read_text(encoding="utf-8")
+    if req.get("auto_check"):
+        problems = auto_check(report)
+        if problems:
+            msg = f"YUKLENMEDI ({req['id']}): otomatik kontrol gecmedi\n" + "\n".join(problems)
+            try:
+                tg.send_message(msg)
+            except Exception as exc:
+                print(f"Telegram bildirimi gonderilemedi: {exc}")
+            raise RuntimeError(msg)
     ep = json.loads((IN / "senaryo.json").read_text(encoding="utf-8"))
-    chapters = chapters_from_report((IN / "rapor.txt").read_text(encoding="utf-8"))
+    chapters = chapters_from_report(report)
     if len(chapters) < 3 or chapters[0][0] != 0:
         raise RuntimeError(f"Bolum listesi gecersiz: {chapters}")
     ep["title"] = req["title"]

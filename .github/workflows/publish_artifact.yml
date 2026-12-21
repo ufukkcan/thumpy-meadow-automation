@@ -17,7 +17,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 210                 # 150 dk render bekleme + yukleme
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,6 +32,22 @@ jobs:
       - name: Istek
         id: req
         run: echo "run_id=$(python -c "import json; print(json.load(open('publish/request.json'))['run_id'])")" >> "$GITHUB_OUTPUT"
+      # Istek render bitmeden gonderilebilir (kullanici PC'den ayrilirken): kaynak run bitene kadar bekle.
+      - name: Kaynak render bitene kadar bekle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          id=${{ steps.req.outputs.run_id }}
+          for i in $(seq 1 75); do
+            st=$(gh api "repos/${{ github.repository }}/actions/runs/$id" --jq '.status + " " + (.conclusion // "")')
+            echo "$(date -u +%H:%M) run $id: $st"
+            case "$st" in
+              "completed success") exit 0 ;;
+              completed*) echo "::error title=render basarisiz::run $id $st"; exit 1 ;;
+            esac
+            sleep 120
+          done
+          echo "::error title=render zaman asimi::run $id"; exit 1
       - name: Test ciktisini indir
         uses: actions/download-artifact@v4
         with:
