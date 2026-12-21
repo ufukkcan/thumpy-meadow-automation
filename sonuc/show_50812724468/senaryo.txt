@@ -1,0 +1,152 @@
+BASLIK: Bath Time, Piglet! Bubble Bath Song | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 97 adet bulundu
+Olcum yapilamadi (bolume uyan gercek sorgu secilemedi); Claude'un basligi kaldi.
+Tahmini sure: ~9.2 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: Bath Time, Piglet! -- yer: farm, melodi: London Bridge, kadro: Dino + piglet, duck ===
+  [sahnede: bathtub]
+  [sorunda: piglet (stuck), 3. kitada kurtulur]
+- piglet: Help! I am stuck in the mud!
+  ~ Kita 1 (odak: piglet, hareket: jump)
+    Piglet jumps in muddy mud,
+    Muddy mud, muddy mud,
+    Piglet jumps in muddy mud,
+    Now she is stuck!
+  ~ Kita 2 (odak: piglet, hareket: shiver)
+    Piglet cannot move her legs,
+    Move her legs, move her legs,
+    Piglet calls out, Help me, please!
+    I am so stuck!
+  ~ Kita 3 (odak: duck, hareket: flap)
+    Duck and Dino pull and pull,
+    Pull and pull, pull and pull,
+    Pop! Out comes the muddy pig,
+    Hip hip hooray!
+  ~ Kita 4 (odak: duck, hareket: point, gorunur: bathtub)
+    Piglet, you are muddy now,
+    Muddy now, muddy now,
+    Time to take a bubble bath!
+    Piglet says, No!
+  ~ Kita 5 (odak: dino, hareket: think, gorunur: soap)
+    Dino says, The bath is fun,
+    Bath is fun, bath is fun,
+    Bubbles, soap and warm water,
+    Come on, let's go!
+  ~ Kita 6 (odak: piglet, hareket: dance, gorunur: bathtub)
+    Piglet jumps into the tub,
+    Splash, splash, splash, splash, splash, splash!
+    Pink and clean and happy now,
+    Bath time is fun!
+- piglet: Yay! I love my bubble bath!  [hep birlikte: dance]
+- dino: Oh! Where is the soap going?  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Catch the Soap, Duck! -- yer: home, melodi: Twinkle Twinkle, kadro: Dino + duck, lamb ===
+  [sahnede: bathtub]
+  [sorunda: duck (sad), 3. kitada kurtulur]
+- duck: Oh no! The soap jumped away!
+  ~ Kita 1 (odak: duck, hareket: look, gorunur: soap)
+    Little Duck is in the tub,
+    Rub a dub and scrub a dub,
+    Oops! The soap slips from her wing,
+    Up it jumps, a funny thing!
+    Little Duck is in the tub,
+    Where, oh where did the soap go?
+  ~ Kita 2 (odak: lamb, hareket: point)
+    Lamb says, Look, the soap is there!
+    Soap is sliding everywhere!
+    Duck flaps over, flap flap flap,
+    Slip! It slides away, zip zap!
+    Lamb says, Look, the soap is there!
+    Soap is sliding everywhere!
+  ~ Kita 3 (odak: dino, hareket: jump)
+    Dino has a bubble plan,
+    Catch it, catch it, if you can!
+    Lamb goes left and Duck goes right,
+    Dino jumps and holds it tight!
+    Dino has a bubble plan,
+    Got it! Hooray! Yes, we can!
+  ~ Kita 4 (odak: duck, hareket: dance, gorunur: soap)
+    Rub a dub and scrub a dub,
+    Duck is happy in the tub,
+    Bubbles here and bubbles there,
+    Bubbles floating in the air,
+    Rub a dub and scrub a dub,
+    Thank you, friends, for all the fun!
+- duck: Hooray! I caught the soap!  [hep birlikte: clap]
+- dino: Oh! Where is Puppy hiding?  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Puppy Hides from the Bath! -- yer: home, melodi: The Farmer in the Dell, kadro: Dino + puppy, lamb ===
+  [sahnede: bathtub, bed]
+  [sorunda: puppy (scared), 4. kitada kurtulur]
+- puppy: No bath for me! I will hide!
+  ~ Kita 1 (odak: puppy, hareket: shiver)
+    Puppy runs to hide now,
+    Puppy runs to hide now,
+    No bath for me, no, no!
+    Puppy runs to hide now!
+  ~ Kita 2 (odak: lamb, hareket: look)
+    Where, oh where is Puppy?
+    Where, oh where is Puppy?
+    Lamb looks high and looks low,
+    Where, oh where is Puppy?
+  ~ Kita 3 (odak: lamb, hareket: point, gorunur: bed)
+    There he is, I see you!
+    Hiding under the bed,
+    Come on, little Puppy,
+    There he is, I see you!
+  ~ Kita 4 (odak: dino, hareket: hug, gorunur: soap)
+    Dino holds his paw now,
+    The bath is warm and nice,
+    Lamb shows him the bubbles,
+    Puppy wants to try it!
+  ~ Kita 5 (odak: puppy, hareket: dance, gorunur: bathtub)
+    Puppy jumps in the tub,
+    Puppy jumps in the tub,
+    Splash, splash, what a fun bath!
+    Puppy jumps in the tub!
+- puppy: Woof! Bath time is fun!  [hep birlikte: jump]
+- dino: Let's have a bubble party!  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Bubble Party! -- yer: home, melodi: Old MacDonald, kadro: Dino + lamb, piglet, duck ===
+  [sahnede: bathtub]
+  [sorunda: lamb (scared), sonda kurtulur]
+- lamb: Let's wash with lots of bubbles!
+  ~ Kita 1 (odak: lamb, hareket: dance, gorunur: soap)
+    Lamb is in the bubble bath,
+    E I E I O
+    And with the soap she her wool,  [7/8 hece]
+    E I E I O
+    With a scrub scrub here and a scrub scrub there,
+    Here a scrub, there a scrub, everywhere a scrub scrub,
+    Lamb is in the bubble bath,
+    E I E I O
+  ~ Kita 2 (odak: piglet, hareket: jump)
+    Piglet in the bubble bath,
+    E I E I O
+    And in the tub she splashes, too,
+    E I E I O
+    With a splash splash here and a splash splash there,
+    Here a splash, there a splash, everywhere a splash splash,
+    Piglet in the bubble bath,
+    E I E I O
+  ~ Kita 3 (odak: duck, hareket: flap)
+    Duck is clean and shiny now,
+    E I E I O
+    And all the friends are clean and dry,
+    E I E I O
+    With a rub rub here and a rub rub there,
+    Here a rub, there a rub, everywhere a rub rub,
+    Bath time is a lot of fun,
+    E I E I O
+- dino: Hooray! We are all so clean!  [hep birlikte: hug]
+
+- dino: Bye bye, friends! See you next time!
+
+ETIKETLER: bath song, bath song for kids, bath time song, bubble bath song, kids routine song, good habits for kids, toddler songs, nursery rhymes, preschool learning, twinkle twinkle, london bridge, old macdonald, kids cartoon, piglet duck puppy lamb, Thumpy Meadow
+HASHTAG: #BathSong #KidsSongs #ThumpyMeadow
+DIL BASLIKLARI: es: Hora del Bano, Cerdito! Cancion del Bano de Burbujas | Thumpy Meadow | pt: Hora do Banho, Porquinho! Musica do Banho de Espuma | Thumpy Meadow | tr: Banyo Zamani, Domuzcuk! Kopuk Banyosu Sarkisi | Thumpy Meadow | id: Waktunya Mandi, Babi! Lagu Mandi Busa | Thumpy Meadow
+
+SARKI UYARILARI (duzeltilemedi; sarki yine soylenir ama bu satirlarda hece kayabilir):
+- 4. hikaye, 1. kita, 3. satir: "And with the soap she her wool," (hece 7 = And(1) + with(1) + the(1) + soap(1) + she(1) + her(1) + wool(1); hedef 8)

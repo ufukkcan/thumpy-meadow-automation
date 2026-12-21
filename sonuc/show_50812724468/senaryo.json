@@ -1,0 +1,444 @@
+{
+  "title": "Bath Time, Piglet! Bubble Bath Song | Thumpy Meadow",
+  "title_phrases": [
+    "bath song for kids",
+    "bath time song",
+    "bubble bath song for kids",
+    "kids routine song",
+    "toddler bath time song"
+  ],
+  "title_rest": "Bath Time, Piglet!",
+  "description_intro": "Piglet gets stuck in the mud, the soap slips away and Puppy hides from the bath, but bath time turns into a bubble party with friends! Sing along with Piglet, Duck, Puppy and Lamb and learn that bath time is fun.",
+  "learning_points": [
+    "Bath time routine: wash, scrub and splash",
+    "Helping a friend who is stuck",
+    "Trying something new even when a little scared",
+    "Bath words: soap, bubbles, tub, splash, scrub"
+  ],
+  "tags": [
+    "bath song",
+    "bath song for kids",
+    "bath time song",
+    "bubble bath song",
+    "kids routine song",
+    "good habits for kids",
+    "toddler songs",
+    "nursery rhymes",
+    "preschool learning",
+    "twinkle twinkle",
+    "london bridge",
+    "old macdonald",
+    "kids cartoon",
+    "piglet duck puppy lamb",
+    "Thumpy Meadow"
+  ],
+  "hashtags": [
+    "BathSong",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "thumbnail_texts": [
+    "",
+    "",
+    ""
+  ],
+  "localizations": {
+    "es": {
+      "title": "Hora del Bano, Cerdito! Cancion del Bano de Burbujas | Thumpy Meadow",
+      "description": "Cerdito se atasca en el barro, el jabon se escapa y Perrito se esconde del bano, pero la hora del bano se convierte en una fiesta de burbujas! Canta con Cerdito, Patito, Perrito y Corderito."
+    },
+    "pt": {
+      "title": "Hora do Banho, Porquinho! Musica do Banho de Espuma | Thumpy Meadow",
+      "description": "Porquinho fica preso na lama, o sabonete escorrega e Cachorrinho se esconde do banho, mas a hora do banho vira uma festa de bolhas! Cante com Porquinho, Patinho, Cachorrinho e Cordeirinho."
+    },
+    "tr": {
+      "title": "Banyo Zamani, Domuzcuk! Kopuk Banyosu Sarkisi | Thumpy Meadow",
+      "description": "Domuzcuk camura saplaniyor, sabun kayip kaciyor, Kopek banyodan saklaniyor; ama banyo zamani arkadaslarla kopuk partisine donuyor! Domuzcuk, Ordek, Kopek ve Kuzu ile birlikte soyle."
+    },
+    "id": {
+      "title": "Waktunya Mandi, Babi! Lagu Mandi Busa | Thumpy Meadow",
+      "description": "Babi terjebak di lumpur, sabun meluncur pergi dan Anjing bersembunyi dari mandi, tetapi waktu mandi menjadi pesta busa bersama teman! Bernyanyilah bersama Babi, Bebek, Anjing dan Domba."
+    }
+  },
+  "stories": [
+    {
+      "name": "Bath Time, Piglet!",
+      "song_title": "Muddy Piglet Song",
+      "place": "farm",
+      "weather": null,
+      "clears": false,
+      "melody": "london",
+      "cast": [
+        "piglet",
+        "duck"
+      ],
+      "props": [
+        "bathtub"
+      ],
+      "hook": [
+        {
+          "who": "piglet",
+          "say": "Help! I am stuck in the mud!",
+          "feel": "scared",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Piglet jumps in muddy mud,",
+            "Muddy mud, muddy mud,",
+            "Piglet jumps in muddy mud,",
+            "Now she is stuck!"
+          ],
+          "focus": "piglet",
+          "do": "jump",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Piglet cannot move her legs,",
+            "Move her legs, move her legs,",
+            "Piglet calls out, Help me, please!",
+            "I am so stuck!"
+          ],
+          "focus": "piglet",
+          "do": "shiver",
+          "feel": "scared"
+        },
+        {
+          "lines": [
+            "Duck and Dino pull and pull,",
+            "Pull and pull, pull and pull,",
+            "Pop! Out comes the muddy pig,",
+            "Hip hip hooray!"
+          ],
+          "focus": "duck",
+          "do": "flap",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Piglet, you are muddy now,",
+            "Muddy now, muddy now,",
+            "Time to take a bubble bath!",
+            "Piglet says, No!"
+          ],
+          "focus": "duck",
+          "do": "point",
+          "feel": "happy",
+          "show": "bathtub"
+        },
+        {
+          "lines": [
+            "Dino says, The bath is fun,",
+            "Bath is fun, bath is fun,",
+            "Bubbles, soap and warm water,",
+            "Come on, let's go!"
+          ],
+          "focus": "dino",
+          "do": "think",
+          "feel": "happy",
+          "show": "soap"
+        },
+        {
+          "lines": [
+            "Piglet jumps into the tub,",
+            "Splash, splash, splash, splash, splash, splash!",
+            "Pink and clean and happy now,",
+            "Bath time is fun!"
+          ],
+          "focus": "piglet",
+          "do": "dance",
+          "feel": "happy",
+          "show": "bathtub"
+        }
+      ],
+      "ending": {
+        "who": "piglet",
+        "say": "Yay! I love my bubble bath!",
+        "feel": "neutral",
+        "do": "dance"
+      },
+      "trouble": {
+        "who": "piglet",
+        "look": "stuck",
+        "until": 2
+      },
+      "next": "Oh! Where is the soap going?"
+    },
+    {
+      "name": "Catch the Soap, Duck!",
+      "song_title": "Bubble Soap Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "twinkle",
+      "cast": [
+        "duck",
+        "lamb"
+      ],
+      "props": [
+        "bathtub"
+      ],
+      "hook": [
+        {
+          "who": "duck",
+          "say": "Oh no! The soap jumped away!",
+          "feel": "surprised",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Little Duck is in the tub,",
+            "Rub a dub and scrub a dub,",
+            "Oops! The soap slips from her wing,",
+            "Up it jumps, a funny thing!",
+            "Little Duck is in the tub,",
+            "Where, oh where did the soap go?"
+          ],
+          "focus": "duck",
+          "do": "look",
+          "feel": "surprised",
+          "show": "soap"
+        },
+        {
+          "lines": [
+            "Lamb says, Look, the soap is there!",
+            "Soap is sliding everywhere!",
+            "Duck flaps over, flap flap flap,",
+            "Slip! It slides away, zip zap!",
+            "Lamb says, Look, the soap is there!",
+            "Soap is sliding everywhere!"
+          ],
+          "focus": "lamb",
+          "do": "point",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Dino has a bubble plan,",
+            "Catch it, catch it, if you can!",
+            "Lamb goes left and Duck goes right,",
+            "Dino jumps and holds it tight!",
+            "Dino has a bubble plan,",
+            "Got it! Hooray! Yes, we can!"
+          ],
+          "focus": "dino",
+          "do": "jump",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Rub a dub and scrub a dub,",
+            "Duck is happy in the tub,",
+            "Bubbles here and bubbles there,",
+            "Bubbles floating in the air,",
+            "Rub a dub and scrub a dub,",
+            "Thank you, friends, for all the fun!"
+          ],
+          "focus": "duck",
+          "do": "dance",
+          "feel": "happy",
+          "show": "soap"
+        }
+      ],
+      "ending": {
+        "who": "duck",
+        "say": "Hooray! I caught the soap!",
+        "feel": "neutral",
+        "do": "clap"
+      },
+      "trouble": {
+        "who": "duck",
+        "look": "sad",
+        "until": 2
+      },
+      "next": "Oh! Where is Puppy hiding?"
+    },
+    {
+      "name": "Puppy Hides from the Bath!",
+      "song_title": "Bath Time Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "farmer",
+      "cast": [
+        "puppy",
+        "lamb"
+      ],
+      "props": [
+        "bathtub",
+        "bed"
+      ],
+      "hook": [
+        {
+          "who": "puppy",
+          "say": "No bath for me! I will hide!",
+          "feel": "scared",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Puppy runs to hide now,",
+            "Puppy runs to hide now,",
+            "No bath for me, no, no!",
+            "Puppy runs to hide now!"
+          ],
+          "focus": "puppy",
+          "do": "shiver",
+          "feel": "scared"
+        },
+        {
+          "lines": [
+            "Where, oh where is Puppy?",
+            "Where, oh where is Puppy?",
+            "Lamb looks high and looks low,",
+            "Where, oh where is Puppy?"
+          ],
+          "focus": "lamb",
+          "do": "look",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "There he is, I see you!",
+            "Hiding under the bed,",
+            "Come on, little Puppy,",
+            "There he is, I see you!"
+          ],
+          "focus": "lamb",
+          "do": "point",
+          "feel": "happy",
+          "show": "bed"
+        },
+        {
+          "lines": [
+            "Dino holds his paw now,",
+            "The bath is warm and nice,",
+            "Lamb shows him the bubbles,",
+            "Puppy wants to try it!"
+          ],
+          "focus": "dino",
+          "do": "hug",
+          "feel": "happy",
+          "show": "soap"
+        },
+        {
+          "lines": [
+            "Puppy jumps in the tub,",
+            "Puppy jumps in the tub,",
+            "Splash, splash, what a fun bath!",
+            "Puppy jumps in the tub!"
+          ],
+          "focus": "puppy",
+          "do": "dance",
+          "feel": "happy",
+          "show": "bathtub"
+        }
+      ],
+      "ending": {
+        "who": "puppy",
+        "say": "Woof! Bath time is fun!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "puppy",
+        "look": "scared",
+        "until": 3
+      },
+      "next": "Let's have a bubble party!"
+    },
+    {
+      "name": "Bubble Party!",
+      "song_title": "Bubble Bath Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "oldmac",
+      "cast": [
+        "lamb",
+        "piglet",
+        "duck"
+      ],
+      "props": [
+        "bathtub"
+      ],
+      "hook": [
+        {
+          "who": "lamb",
+          "say": "Let's wash with lots of bubbles!",
+          "feel": "happy",
+          "do": "clap"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Lamb is in the bubble bath,",
+            "E I E I O",
+            "And with the soap she her wool,",
+            "E I E I O",
+            "With a scrub scrub here and a scrub scrub there,",
+            "Here a scrub, there a scrub, everywhere a scrub scrub,",
+            "Lamb is in the bubble bath,",
+            "E I E I O"
+          ],
+          "focus": "lamb",
+          "do": "dance",
+          "feel": "happy",
+          "show": "soap"
+        },
+        {
+          "lines": [
+            "Piglet in the bubble bath,",
+            "E I E I O",
+            "And in the tub she splashes, too,",
+            "E I E I O",
+            "With a splash splash here and a splash splash there,",
+            "Here a splash, there a splash, everywhere a splash splash,",
+            "Piglet in the bubble bath,",
+            "E I E I O"
+          ],
+          "focus": "piglet",
+          "do": "jump",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Duck is clean and shiny now,",
+            "E I E I O",
+            "And all the friends are clean and dry,",
+            "E I E I O",
+            "With a rub rub here and a rub rub there,",
+            "Here a rub, there a rub, everywhere a rub rub,",
+            "Bath time is a lot of fun,",
+            "E I E I O"
+          ],
+          "focus": "duck",
+          "do": "flap",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "dino",
+        "say": "Hooray! We are all so clean!",
+        "feel": "neutral",
+        "do": "hug"
+      }
+    }
+  ],
+  "goodbye": "Bye bye, friends! See you next time!",
+  "song_issues": [
+    "4. hikaye, 1. kita, 3. satir: \"And with the soap she her wool,\" (hece 7 = And(1) + with(1) + the(1) + soap(1) + she(1) + her(1) + wool(1); hedef 8)"
+  ],
+  "title_report": [
+    "Gercek aranan sorgu: 97 adet bulundu",
+    "Olcum yapilamadi (bolume uyan gercek sorgu secilemedi); Claude'un basligi kaldi."
+  ]
+}
