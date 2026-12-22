@@ -1,0 +1,150 @@
+BASLIK: Boo Boo Song | Boo Boo, Bunny! | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 120 adet bulundu
+- "boo boo song": ilk 10 medyan izlenme 78.8M, medyan abone 8.7M
+SECILEN: "boo boo song" (gercek aranan, rekabet en dusuk)
+Tahmini sure: ~9.3 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: Boo Boo, Bunny! -- yer: snow, hava: snow, melodi: Jingle Bells, kadro: Dino + bunny, cow ===
+  [sahnede: sled]
+  [sorunda: bunny (sad), 3. kitada kurtulur]
+- bunny: Ouch! I fell off the sled!
+  ~ Kita 1 (odak: bunny, hareket: cry, gorunur: sled)
+    Jingle bells, jingle bells,
+    Bunny on the sled,
+    Down the hill she goes so fast, oh no!
+    Bump! She falls in the snow!
+    Jingle bells, jingle bells,
+    Ouch, my little paw!
+    Bunny has a boo boo on her paw,
+    Bunny wants a hug!
+  ~ Kita 2 (odak: cow, hareket: run)
+    Jingle bells, jingle bells,
+    Cow comes running fast,
+    Dino hurries, too, across the snow,
+    Are you okay, Bunny?
+    Jingle bells, jingle bells,
+    Let me see your paw,
+    Just a little bump, you will be fine,
+    Here's a great big hug!
+  ~ Kita 3 (odak: bunny, hareket: jump, gorunur: heart)
+    Jingle bells, jingle bells,
+    Hug, hug, all better!
+    Bunny smiles and wiggles her soft nose,
+    Thank you, thank you, my friends!
+    Jingle bells, jingle bells,
+    Up she hops again!
+    Let us ride the sled more slowly now,
+    Slowly down we go!
+  ~ Kita 4 (odak: dino, hareket: dance)
+    Jingle bells, jingle bells,
+    Sliding nice and slow,
+    Bunny, Cow and Dino, side by side,
+    Oh, what a happy ride!
+    Jingle bells, jingle bells,
+    Hugs make boo boos go,
+    When you fall, a friend will help you up,
+    Hip hip hip hooray!
+- bunny: Yay! My boo boo is all better!  [hep birlikte: hug]
+- dino: Oh! Is little Chick okay?  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Bump on the Head, Chick! -- yer: home, melodi: Mary Had a Little Lamb, kadro: Dino + chick, piglet ===
+  [sahnede: books]
+  [sorunda: chick (sad), 4. kitada kurtulur]
+- chick: Ouch! I bumped my little head!
+  ~ Kita 1 (odak: chick, hareket: run, gorunur: ball)
+    Chick is running with her ball,
+    With her ball, with her ball,
+    Chick runs and bumps her little head,
+    Ouch, ouch, ouch, oh no!
+  ~ Kita 2 (odak: chick, hareket: cry)
+    Little Chick begins to cry,
+    Oh, it hurts, oh, it hurts,
+    I have a boo boo on my head,
+    Who can help me now?
+  ~ Kita 3 (odak: piglet, hareket: run)
+    Piglet hears and runs to Chick,
+    Runs to Chick, runs to Chick,
+    Piglet says, Come here, let me see,
+    Just a little bump.
+  ~ Kita 4 (odak: dino, hareket: hug, gorunur: heart)
+    Dino gives a great big hug,
+    Great big hug, great big hug,
+    Hugs and kisses make it better,
+    Chick feels all better!
+  ~ Kita 5 (odak: chick, hareket: dance)
+    When you have a boo boo, say,
+    Ouch, ouch, ouch! Ouch, ouch, ouch!
+    Friends will come and give you a hug,
+    Now you feel better!
+- chick: Hooray! I feel all better!  [hep birlikte: dance]
+- dino: Oh! What happened to Piglet?  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Scraped Knee, Piglet! -- yer: farm, melodi: Frere Jacques, kadro: Dino + piglet, cow ===
+  [sorunda: piglet (sad), 4. kitada kurtulur]
+- piglet: Ouch! I tripped on a rock!
+  ~ Kita 1 (odak: piglet, hareket: run, gorunur: rock)
+    Run run, Piglet! Run run, Piglet!
+    Running round the big farm,
+    Oops, a rock! A little rock! She trips and falls down,
+    Ouch, my knee! Ouch, my knee!
+  ~ Kita 2 (odak: piglet, hareket: cry)
+    Little Piglet, little Piglet,
+    Sitting on the cold ground,
+    Her knee is sore, her knee is sore, she needs a friend,
+    Who will come and help her?
+  ~ Kita 3 (odak: cow, hareket: run)
+    Here comes Cow now! Here comes Cow now!
+    Moo moo, I am here now!
+    Dino blows upon the knee, so soft and so slow,
+    Blow, blow, blow, there you go!
+  ~ Kita 4 (odak: piglet, hareket: jump, gorunur: heart)
+    Piglet stands up! Piglet stands up!
+    I am brave, I am brave!
+    It hurts a little bit, but I feel better now,
+    Thank you, thank you, my friends!
+  ~ Kita 5 (odak: dino, hareket: dance)
+    When you fall down, when you fall down,
+    Get up, try it again!
+    Friends will help you, friends will hug you, friends will be there,
+    Hip hip hip hip hooray!
+- piglet: Hooray! I am so brave!  [hep birlikte: jump]
+- dino: Let's have a big hug party!  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Big Hug Party! -- yer: meadow, melodi: Old MacDonald, kadro: Dino + bunny, chick, piglet ===
+- dino: Let's all have a big hug!
+  ~ Kita 1 (odak: bunny, hareket: hug)
+    Bunny had a boo boo paw,
+    E I E I O
+    And with a hug it's all better,
+    E I E I O
+    With a hug hug here and a hug hug there,
+    Here a hug, there a hug, everywhere a hug hug,
+    Bunny had a boo boo paw,
+    E I E I O
+  ~ Kita 2 (odak: chick, hareket: flap)
+    Chick had a bump on her head,
+    E I E I O
+    And with a kiss it's all better,
+    E I E I O
+    With a kiss kiss here and a kiss kiss there,
+    Here a kiss, there a kiss, everywhere a kiss kiss,
+    Chick had a bump on her head,
+    E I E I O
+  ~ Kita 3 (odak: piglet, hareket: dance, gorunur: heart)
+    Piglet had a sore, sore knee,
+    E I E I O
+    And with a blow it's all better,
+    E I E I O
+    With a blow blow here and a blow blow there,
+    Here a blow, there a blow, everywhere a blow blow,
+    Friends make boo boos all better,
+    E I E I O
+- dino: Hooray! Hugs make us happy!  [hep birlikte: hug]
+
+- dino: Bye bye, friends! See you next time!
+
+ETIKETLER: boo boo song, boo boo song for kids, feel better song, kids songs, nursery rhymes, toddler songs, preschool learning, jingle bells for kids, old macdonald, mary had a little lamb, frere jacques, good habits for kids, kids cartoon, bunny chick piglet cow, Thumpy Meadow
+HASHTAG: #BooBooSong #KidsSongs #ThumpyMeadow
+DIL BASLIKLARI: es: Ay, Conejito! Cancion para Sentirse Mejor | Thumpy Meadow | pt: Dodoi, Coelhinho! Musica do Dodoi | Thumpy Meadow | tr: Uf Oldu, Tavsancik! Uf Oldu Sarkisi | Thumpy Meadow | id: Aduh, Kelinci! Lagu Cepat Sembuh | Thumpy Meadow
