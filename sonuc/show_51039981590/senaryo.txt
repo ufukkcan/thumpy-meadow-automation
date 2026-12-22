@@ -1,0 +1,157 @@
+BASLIK: Who Says Moo? Animal Sounds Song | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 120 adet bulundu
+Olcum yapilamadi (bolume uyan gercek sorgu secilemedi); Claude'un basligi kaldi.
+Tahmini sure: ~9.6 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: Who Says Moo? -- yer: farm, melodi: Old MacDonald, kadro: Dino + cow, chick ===
+  [sorunda: cow (stuck), 3. kitada kurtulur]
+- cow: [gercek ses]
+- dino: Hmm? Who says moo? Where are you?
+  ~ Kita 1 (odak: chick, hareket: look)
+    Listen! Who is calling moo?
+    E I E I O
+    It's Cow! She's stuck down in the mud!
+    E I E I O
+    With a moo moo here and a moo moo there,
+    Here a moo, there a moo, everywhere a moo moo,
+    Cow is stuck down in the mud,
+    E I E I O
+- chick: [gercek ses]
+  ~ Kita 2 (odak: chick, hareket: flap)
+    Little Chick says, peep peep peep,
+    E I E I O
+    I'll get some friends to help you out!
+    E I E I O
+    With a peep peep here and a peep peep there,
+    Here a peep, there a peep, everywhere a peep peep,
+    Chick runs off to find a friend,
+    E I E I O
+  ~ Kita 3 (odak: dino, hareket: jump)
+    Dino comes to pull and push,
+    E I E I O
+    They push and pull and out she pops!
+    E I E I O
+    With a push push here and a pull pull there,
+    Here a push, there a pull, everywhere a push pull,
+    Cow is out! Hip hip hooray!
+    E I E I O
+- cow: [gercek ses]
+  ~ Kita 4 (odak: cow, hareket: dance)
+    Thank you, friends! says happy Cow,
+    E I E I O
+    Now let's all sing a moo moo song!
+    E I E I O
+    With a moo moo here and a moo moo there,
+    Here a moo, there a moo, everywhere a moo moo,
+    Cow says moo, and so do you!
+    E I E I O
+- cow: Moo! Thank you, friends!  [hep birlikte: jump]
+- dino: Hmm? Who says baa?  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Who Says Baa? -- yer: meadow, hava: rain, melodi: London Bridge, kadro: Dino + lamb, duck ===
+  [sorunda: lamb (scared), 4. kitada kurtulur]
+- lamb: [gercek ses]
+- lamb: The rain is so loud! I am scared!
+  ~ Kita 1 (odak: lamb, hareket: shiver)
+    Who is crying in the rain?
+    In the rain, in the rain,
+    Who is crying in the rain?
+    It's little Lamb!
+  ~ Kita 2 (odak: lamb, hareket: shiver)
+    Lamb is scared of all the rain,
+    All the rain, all the rain,
+    Lamb is scared of all the rain,
+    Drip, drop, drip, drop!
+- duck: [gercek ses]
+  ~ Kita 3 (odak: duck, hareket: jump)
+    Duck says, Quack! The rain is fun!
+    Rain is fun, rain is fun,
+    Splash in puddles, everyone!
+    Come on and play!
+  ~ Kita 4 (odak: lamb, hareket: hop)
+    Lamb jumps in a puddle, splash!
+    Splash, splash, splash, splash, splash, splash!
+    Lamb jumps in a puddle, splash!
+    Wow, this is fun!
+  ~ Kita 5 (odak: dino, hareket: point)
+    Now the rain has gone away,
+    Gone away, gone away,
+    Look, a rainbow! Hip hooray!
+    Quack, quack, hooray!
+- lamb: Baa! I love rainy days now!  [hep birlikte: jump]
+- dino: Hmm? Who says woof?  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Who Says Woof? -- yer: home, melodi: Mary Had a Little Lamb, kadro: Dino + puppy, kitten ===
+  [sahnede: music_note, bell]
+  [sorunda: puppy (sad), 4. kitada kurtulur]
+- puppy: [gercek ses]
+- puppy: I can only woof. I can not sing a song.
+  ~ Kita 1 (odak: puppy, hareket: look)
+    Puppy wants to sing a song,
+    Sing a song, sing a song,
+    But all that Puppy says is woof!
+    Woof, woof, woof, woof, woof!
+- kitten: [gercek ses]
+  ~ Kita 2 (odak: kitten, hareket: point)
+    Kitten says, Meow, me too!
+    Meow, meow, meow,
+    I only sing meow, meow!
+    Let's sing together!
+  ~ Kita 3 (odak: dino, hareket: clap, gorunur: music_note)
+    Dino says, Your sounds are great!
+    Sounds are great, sounds are great,
+    Woof and meow can make a song!
+    Let's try it right now!
+- puppy: [gercek ses]
+  ~ Kita 4 (odak: puppy, hareket: dance)
+    Woof woof woof, meow, meow,
+    Meow, meow, meow,
+    Puppy and Kitten sing a song!
+    What a happy song!
+  ~ Kita 5 (odak: kitten, hareket: dance, gorunur: bell)
+    Your own voice is special, too,
+    Special, too, special, too,
+    So sing your sound out loud and proud!
+    Woof! Meow! Hooray!
+- puppy: Woof woof! I love my woof!  [hep birlikte: jump]
+- dino: Let's play a sound game!  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Guess the Sound! -- yer: farm, melodi: The Farmer in the Dell, kadro: Dino + cow, duck, chick ===
+- dino: Let's play a game! Listen and guess who it is!
+  ~ Kita 1 (odak: dino, hareket: clap)
+    Listen, listen, my friends,
+    Who is that? Can you guess?
+    Listen, what is that sound?
+    Shout it out, who is it?
+- cow: [gercek ses]
+  ~ Kita 2 (odak: cow, hareket: jump)
+    Who is saying moo, moo?
+    Who is saying moo, moo?
+    It is the cow, hooray!
+    The cow says moo, moo, moo!
+- duck: [gercek ses]
+  ~ Kita 3 (odak: duck, hareket: flap)
+    Who is saying quack, quack?
+    Who is saying quack, quack?
+    It is the duck, hooray!
+    The duck says quack, quack, quack!
+- chick: [gercek ses]
+  ~ Kita 4 (odak: chick, hareket: hop)
+    Who is saying peep, peep?
+    Who is saying peep, peep?
+    It is the chick, hooray!
+    The chick says peep, peep, peep!
+  ~ Kita 5 (odak: dino, hareket: dance)
+    Moo, moo, quack, quack, peep, peep,
+    Woof, woof, meow, meow,
+    All the friends sing along,
+    What a happy farm song!
+- dino: Hooray! You guessed them all!  [hep birlikte: hug]
+
+- dino: Bye bye, friends! See you next time!
+
+ETIKETLER: animal sounds song, animal sounds for kids, farm animals song, animal sounds, guess the animal, learn animal sounds, toddler songs, nursery rhymes, preschool learning, old macdonald, london bridge, mary had a little lamb, farmer in the dell, kids cartoon, cow duck lamb puppy, Thumpy Meadow
+HASHTAG: #AnimalSounds #KidsSongs #ThumpyMeadow
+DIL BASLIKLARI: es: Quien Dice Muu? Cancion de Sonidos de Animales | Thumpy Meadow | pt: Quem Faz Muu? Musica dos Sons dos Animais | Thumpy Meadow | tr: Kim Moo Diyor? Hayvan Sesleri Sarkisi | Thumpy Meadow | id: Siapa Bilang Moo? Lagu Suara Hewan | Thumpy Meadow
