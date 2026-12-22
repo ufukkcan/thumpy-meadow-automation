@@ -205,7 +205,7 @@
       "cast": ["bunny", "chick", "piglet"],
       "props": [],
       "hook": [
-        {"who": "bunny", "say": "Let's all have a big hug!", "feel": "happy", "do": "clap"}
+        {"who": "dino", "say": "Let's all have a big hug!", "feel": "happy", "do": "clap"}
       ],
       "verses": [
         {"focus": "bunny", "do": "hug", "feel": "happy", "lines": [
