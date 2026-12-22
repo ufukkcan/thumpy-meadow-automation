@@ -207,7 +207,7 @@
       "cast": ["puppy", "lamb", "bunny"],
       "props": ["christmas_tree", "gift"],
       "hook": [
-        {"who": "puppy", "say": "Let's say thank you to our friends!", "feel": "happy", "do": "clap"}
+        {"who": "dino", "say": "Let's say thank you to our friends!", "feel": "happy", "do": "clap"}
       ],
       "verses": [
         {"focus": "puppy", "do": "clap", "feel": "happy", "show": "train", "lines": [
