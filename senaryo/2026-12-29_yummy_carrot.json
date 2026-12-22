@@ -68,7 +68,7 @@
       "hook": [
         {"who": "bunny", "say": "Oh no! My carrot will not come out!", "feel": "sad", "do": "look"}
       ],
-      "trouble": {"who": "bunny", "look": "sad", "until": 2},
+      "trouble": {"who": "bunny", "look": "sad", "until": 3},
       "verses": [
         {"focus": "bunny", "do": "stomp", "feel": "sad", "lines": [
           "Bunny has a big carrot,",
@@ -122,7 +122,7 @@
       "hook": [
         {"who": "kitten", "say": "Corn? No, no! I do not want it!", "feel": "scared", "do": "shiver"}
       ],
-      "trouble": {"who": "kitten", "look": "scared", "until": 3},
+      "trouble": {"who": "kitten", "look": "scared", "until": 4},
       "verses": [
         {"focus": "kitten", "do": "look", "feel": "scared", "show": "corn", "lines": [
           "Kitten sees the yellow corn,",
@@ -165,7 +165,7 @@
       "hook": [
         {"who": "duck", "say": "Oh, my tummy is rumbling! I am so hungry!", "feel": "sad", "do": "look"}
       ],
-      "trouble": {"who": "duck", "look": "sad", "until": 2},
+      "trouble": {"who": "duck", "look": "sad", "until": 3},
       "verses": [
         {"focus": "duck", "do": "look", "feel": "sad", "lines": [
           "Little Duck is hungry now,",
