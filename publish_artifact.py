@@ -6,9 +6,11 @@ izlemeden: rapor kapisi, bkz. auto_check). Artifact: published_in/ (is akisi ind
 kadar bekler). "thumbnail" artifact'taki afis olabilir (or. "published_in/thumb_A.jpg").
 Ayni istek iki kez yuklenmez (state/published.json). Akis check_and_produce ile ayni: kanal dogrulamasi,
 gizli + zamanlanmis, made for kids, kucuk resim, Shorts +1/+2 gun, Telegram'a link.
+Afis kapisi (12-22): secilen kucuk resim kanaldaki uzun videolarin afislerine (algisal ozet) cok benziyorsa yuklenmez.
 """
 import json
 import re
+import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -21,6 +23,10 @@ ROOT = Path(__file__).resolve().parent
 REQ = ROOT / "publish" / "request.json"
 IN = ROOT / "published_in"
 DONE = ROOT / "state" / "published.json"
+CHANNEL_ID = "UC9_bFi-Pyp8hTlclZYkcz-Q"
+# dHash (64 bit) Hamming esigi: ayni afis YouTube'un yeniden sikistirmasindan sonra da birkac bit icinde kalir;
+# farkli karakter/renk/yon cok daha uzakta. 12-22: V0-xnR346pU afisi 6ynazdArqok ile piksel ayni cikti.
+THUMB_SIM = 6
 
 
 def chapters_from_report(text: str) -> list[tuple[float, str]]:
@@ -48,6 +54,61 @@ def auto_check(report: str) -> list[str]:
     return problems
 
 
+def dhash(img) -> int:
+    """Algisal ozet: 320x180'e (YouTube mqdefault olcusu) indir, gri 9x8, yatay komsu farki -> 64 bit."""
+    from PIL import Image
+    g = img.convert("RGB").resize((320, 180), Image.LANCZOS).convert("L").resize((9, 8), Image.LANCZOS)
+    px = list(g.getdata())
+    bits = 0
+    for y in range(8):
+        for x in range(8):
+            bits = (bits << 1) | int(px[y * 9 + x] > px[y * 9 + x + 1])
+    return bits
+
+
+def _url_hash(url: str) -> int | None:
+    import io
+    from PIL import Image
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            return dhash(Image.open(io.BytesIO(r.read())))
+    except Exception:
+        return None                                  # gizli/zamanlanmis video: kayitli ozet kullanilir
+
+
+def channel_long_ids() -> list[str]:
+    """Kanalin son uzun videolari (UULF oynatma listesi RSS; Shorts haric). Okunamazsa bos."""
+    url = f"https://www.youtube.com/feeds/videos.xml?playlist_id=UULF{CHANNEL_ID[2:]}"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            return re.findall(r"<yt:videoId>([^<]+)</yt:videoId>", r.read().decode("utf-8", "ignore"))
+    except Exception as exc:
+        print(f"Kanal RSS okunamadi: {exc}")
+        return []
+
+
+def thumb_conflicts(thumb_path: Path, done: dict) -> tuple[int, list[str]]:
+    """Secilen afisin ozeti + cok benzedigi videolar (bos = gecti). Karsilastirma: kanalin canli afisleri
+    (i.ytimg mqdefault) ve bu sistemle yuklenenlerin kayitli ozeti (henuz yayinda olmayanlar icin)."""
+    from PIL import Image
+    mine = dhash(Image.open(thumb_path))
+    refs: dict[str, set[int]] = {}
+    for v in done.values():
+        if v.get("thumb_dhash"):
+            refs.setdefault(v["video_id"], set()).add(int(v["thumb_dhash"], 16))
+    for vid in dict.fromkeys(channel_long_ids() + [v["video_id"] for v in done.values()]):
+        h = _url_hash(f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg")
+        if h is not None:
+            refs.setdefault(vid, set()).add(h)
+    out = []
+    for vid, hs in refs.items():
+        d = min(bin(mine ^ h).count("1") for h in hs)
+        print(f"Afis mesafesi {vid}: {d}")
+        if d <= THUMB_SIM:
+            out.append(f"{vid} (mesafe {d}/64)")
+    return mine, out
+
+
 def main() -> None:
     req = json.loads(REQ.read_text(encoding="utf-8"))
     done = json.loads(DONE.read_text(encoding="utf-8")) if DONE.exists() else {}
@@ -64,6 +125,15 @@ def main() -> None:
             except Exception as exc:
                 print(f"Telegram bildirimi gonderilemedi: {exc}")
             raise RuntimeError(msg)
+    thumb_hash, same = thumb_conflicts(ROOT / req["thumbnail"], done)
+    if same:
+        msg = (f"YUKLENMEDI ({req['id']}): kucuk resim kanaldaki bir videonunkiyle ayni/cok benzer: "
+               + ", ".join(same) + "\nBaska afis (A/B/C) secip istegi yeniden gonderin.")
+        try:
+            tg.send_message(msg)
+        except Exception as exc:
+            print(f"Telegram bildirimi gonderilemedi: {exc}")
+        raise RuntimeError(msg)
     ep = json.loads((IN / "senaryo.json").read_text(encoding="utf-8"))
     chapters = chapters_from_report(report)
     if len(chapters) < 3 or chapters[0][0] != 0:
@@ -92,7 +162,8 @@ def main() -> None:
             lines.append(f"Short {k} yuklenemedi: {str(exc)[:200]}")
     gen.remember_topic(ep["title"])
     gen.remember_story_episode(ep)
-    done[req["id"]] = {"video_id": video_id, "publish_at": publish_at, "title": ep["title"], "run_id": req["run_id"]}
+    done[req["id"]] = {"video_id": video_id, "publish_at": publish_at, "title": ep["title"], "run_id": req["run_id"],
+                       "thumbnail": req["thumbnail"], "thumb_dhash": f"{thumb_hash:016x}"}
     DONE.parent.mkdir(parents=True, exist_ok=True)
     DONE.write_text(json.dumps(done, ensure_ascii=False, indent=2), encoding="utf-8")
     msg = (f"Yuklendi (gizli, zamanlanmis): https://youtu.be/{video_id}\nBaslik: {ep['title']}\n"
