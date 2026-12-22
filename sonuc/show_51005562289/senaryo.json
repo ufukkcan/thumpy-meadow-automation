@@ -1,0 +1,460 @@
+{
+  "title": "Yummy Carrot, Bunny! Vegetable Song | Thumpy Meadow",
+  "title_phrases": [
+    "vegetable song for kids",
+    "healthy food song",
+    "eat your vegetables song",
+    "fruit and vegetables song for kids",
+    "toddler healthy eating song"
+  ],
+  "title_rest": "Yummy Carrot, Bunny!",
+  "description_intro": "Bunny's big carrot will not come out of the ground, Kitten is scared to try corn and Duck's tummy is rumbling! Sing along with Bunny, Cow, Kitten, Chick, Duck, Piglet, Lamb and Puppy, make a rainbow fruit salad and grow a garden together.",
+  "learning_points": [
+    "Trying new foods, one little bite at a time",
+    "Fruit colors: red, yellow, orange, green and purple",
+    "How a garden grows: seeds, rain and sun",
+    "Working together and sharing food with friends"
+  ],
+  "tags": [
+    "vegetable song",
+    "vegetable song for kids",
+    "healthy food song",
+    "healthy eating for kids",
+    "fruit song",
+    "colors song",
+    "toddler songs",
+    "nursery rhymes",
+    "preschool learning",
+    "old macdonald",
+    "mary had a little lamb",
+    "twinkle twinkle",
+    "london bridge",
+    "kids cartoon",
+    "bunny kitten duck lamb",
+    "Thumpy Meadow"
+  ],
+  "hashtags": [
+    "VegetableSong",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "thumbnail_texts": [
+    "",
+    "",
+    ""
+  ],
+  "localizations": {
+    "es": {
+      "title": "Zanahoria Rica, Conejito! Cancion de Verduras | Thumpy Meadow",
+      "description": "La gran zanahoria de Conejito no sale de la tierra, Gatito tiene miedo de probar el maiz y a Patito le ruge la pancita! Canta con Conejito, Vaquita, Gatito, Pollito, Patito, Cerdito, Corderito y Perrito, haz una ensalada arcoiris y cultiva un huerto."
+    },
+    "pt": {
+      "title": "Cenoura Gostosa, Coelhinho! Musica dos Legumes | Thumpy Meadow",
+      "description": "A cenoura grande do Coelhinho nao sai da terra, Gatinho tem medo de provar o milho e a barriguinha do Patinho ronca! Cante com Coelhinho, Vaquinha, Gatinho, Pintinho, Patinho, Porquinho, Cordeirinho e Cachorrinho, faca uma salada arco-iris e plante uma horta."
+    },
+    "tr": {
+      "title": "Nefis Havuc, Tavsan! Sebze Sarkisi | Thumpy Meadow",
+      "description": "Tavsanin kocaman havucu topraktan cikmiyor, Kedicik misiri tatmaya korkuyor, Ordegin karni guruldiyor! Tavsan, Inek, Kedicik, Civciv, Ordek, Domuzcuk, Kuzu ve Kopek ile birlikte soyle, gokkusagi meyve salatasi yap ve bahce yetistir."
+    },
+    "id": {
+      "title": "Wortel Enak, Kelinci! Lagu Sayuran | Thumpy Meadow",
+      "description": "Wortel besar Kelinci tidak mau keluar dari tanah, Anak Kucing takut mencoba jagung dan perut Bebek keroncongan! Bernyanyilah bersama Kelinci, Sapi, Anak Kucing, Anak Ayam, Bebek, Babi, Domba dan Anjing, buat salad buah pelangi dan tanam kebun bersama."
+    }
+  },
+  "stories": [
+    {
+      "name": "Yummy Carrot, Bunny!",
+      "song_title": "Big Carrot Song",
+      "place": "farm",
+      "weather": null,
+      "clears": false,
+      "melody": "oldmac",
+      "cast": [
+        "bunny",
+        "cow"
+      ],
+      "props": [
+        "carrot"
+      ],
+      "hook": [
+        {
+          "who": "bunny",
+          "say": "Oh no! My carrot will not come out!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Bunny has a big carrot,",
+            "E I E I O",
+            "But it is stuck down in the ground,",
+            "E I E I O",
+            "With a pull pull here and a pull pull there,",
+            "Here a pull, there a pull, everywhere a pull pull,",
+            "Bunny has a big carrot,",
+            "E I E I O"
+          ],
+          "focus": "bunny",
+          "do": "stomp",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Cow comes over, moo moo moo,",
+            "E I E I O",
+            "She holds on tight and pulls and pulls,",
+            "E I E I O",
+            "With a tug tug here and a tug tug there,",
+            "Here a tug, there a tug, everywhere a tug tug,",
+            "But the carrot will not move,",
+            "E I E I O"
+          ],
+          "focus": "cow",
+          "do": "march",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Dino helps his friends to pull,",
+            "E I E I O",
+            "They pull so hard and pop, it's out!",
+            "E I E I O",
+            "With a pop pop here and a pop pop there,",
+            "Here a pop, there a pop, everywhere a pop pop,",
+            "What a big and yummy treat,",
+            "E I E I O"
+          ],
+          "focus": "dino",
+          "do": "jump",
+          "feel": "surprised",
+          "show": "carrot"
+        },
+        {
+          "lines": [
+            "Bunny shares her big carrot,",
+            "E I E I O",
+            "And all her friends can have a bite,",
+            "E I E I O",
+            "With a crunch crunch here and a crunch crunch there,",
+            "Here a crunch, there a crunch, everywhere a crunch crunch,",
+            "Carrots make us big and strong,",
+            "E I E I O"
+          ],
+          "focus": "bunny",
+          "do": "dance",
+          "feel": "happy",
+          "show": "carrot"
+        }
+      ],
+      "ending": {
+        "who": "bunny",
+        "say": "Crunch crunch! Carrots are yummy!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "bunny",
+        "look": "sad",
+        "until": 1
+      },
+      "next": "Oh! Kitten does not want to eat!"
+    },
+    {
+      "name": "Try the Corn, Kitten!",
+      "song_title": "Try It Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "mary",
+      "cast": [
+        "kitten",
+        "chick"
+      ],
+      "props": [
+        "corn"
+      ],
+      "hook": [
+        {
+          "who": "kitten",
+          "say": "Corn? No, no! I do not want it!",
+          "feel": "scared",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Kitten sees the yellow corn,",
+            "Yellow corn, yellow corn,",
+            "Kitten says, No, I will not try!",
+            "No, no, not for me!"
+          ],
+          "focus": "kitten",
+          "do": "look",
+          "feel": "scared",
+          "show": "corn"
+        },
+        {
+          "lines": [
+            "Little Chick comes hopping in,",
+            "Hopping in, hopping in,",
+            "Chick says, Can you try a small bite?",
+            "It is so yummy!"
+          ],
+          "focus": "chick",
+          "do": "hop",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Dino takes a little bite,",
+            "Crunch, crunch, crunch, crunch, crunch, crunch,",
+            "Dino smiles and says, It's so sweet!",
+            "Come try it, Kitten!"
+          ],
+          "focus": "dino",
+          "do": "laugh",
+          "feel": "happy",
+          "show": "corn"
+        },
+        {
+          "lines": [
+            "Kitten takes a tiny bite,",
+            "Tiny bite, tiny bite,",
+            "Kitten says, Oh wow, I like it!",
+            "Yum, yum, yummy corn!"
+          ],
+          "focus": "kitten",
+          "do": "look",
+          "feel": "surprised",
+          "show": "corn"
+        },
+        {
+          "lines": [
+            "Trying new food can be fun,",
+            "Can be fun, can be fun,",
+            "Just take a little bite and see,",
+            "It can be yummy!"
+          ],
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "kitten",
+        "say": "Meow! I like corn now!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "kitten",
+        "look": "scared",
+        "until": 2
+      },
+      "next": "Oh! Who has a rumbly tummy?"
+    },
+    {
+      "name": "Rainbow Fruit Salad!",
+      "song_title": "Fruit Colors Song",
+      "place": "meadow",
+      "weather": null,
+      "clears": false,
+      "melody": "twinkle",
+      "cast": [
+        "duck",
+        "piglet"
+      ],
+      "props": [
+        "apple",
+        "banana"
+      ],
+      "hook": [
+        {
+          "who": "duck",
+          "say": "Oh, my tummy is rumbling! I am so hungry!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Little Duck is hungry now,",
+            "Her tummy rumbles, oh wow!",
+            "What is good for Duck to eat?",
+            "Something yummy, something sweet!",
+            "Little Duck is hungry now,",
+            "Who can help her? Tell me how!"
+          ],
+          "focus": "duck",
+          "do": "look",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Red apple, crunchy and sweet,",
+            "Yellow banana, a treat,",
+            "Orange orange, round and bright,",
+            "Green pear, juicy, what a bite!",
+            "Purple grapes, a bunch to share,",
+            "Fruit is yummy everywhere!"
+          ],
+          "focus": "piglet",
+          "do": "point",
+          "feel": "happy",
+          "show": "apple"
+        },
+        {
+          "lines": [
+            "Dino mixes, round and round,",
+            "Fruits all jumping up and down,",
+            "Red and yellow, green and blue,",
+            "Purple grapes and berries, too!",
+            "Rainbow salad, look at that!",
+            "Duck says, Yummy! Quack, quack, quack!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy",
+          "show": "banana"
+        },
+        {
+          "lines": [
+            "Little Duck eats bite by bite,",
+            "Crunchy, juicy, sweet and bright,",
+            "Eat a rainbow, yum yum yay!",
+            "Healthy food helps us to play!",
+            "Little Duck eats bite by bite,",
+            "Thank you, friends! It tastes just right!"
+          ],
+          "focus": "duck",
+          "do": "flap",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "duck",
+        "say": "Quack! My tummy is happy now!",
+        "feel": "neutral",
+        "do": "hug"
+      },
+      "trouble": {
+        "who": "duck",
+        "look": "sad",
+        "until": 1
+      },
+      "next": "Let's grow a garden!"
+    },
+    {
+      "name": "Grow, Little Garden!",
+      "song_title": "Garden Song",
+      "place": "farm",
+      "weather": "rain",
+      "clears": true,
+      "melody": "london",
+      "cast": [
+        "lamb",
+        "puppy",
+        "cow"
+      ],
+      "props": [
+        "carrot",
+        "corn"
+      ],
+      "hook": [
+        {
+          "who": "dino",
+          "say": "Let's grow a garden together!",
+          "feel": "happy",
+          "do": "clap"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Lamb puts seeds into the ground,",
+            "In the ground, in the ground,",
+            "Lamb puts seeds into the ground,",
+            "Little seeds, grow!"
+          ],
+          "focus": "lamb",
+          "do": "point",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Drip, drop, drip, drop, here comes rain,",
+            "Here comes rain, here comes rain,",
+            "Puppy splashes in the rain,",
+            "Drink, little seeds!"
+          ],
+          "focus": "puppy",
+          "do": "jump",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Now the sun comes out to shine,",
+            "Out to shine, out to shine,",
+            "Look, a rainbow, oh so fine!",
+            "Grow, grow, grow, grow!"
+          ],
+          "focus": "cow",
+          "do": "look",
+          "feel": "happy",
+          "clear": true
+        },
+        {
+          "lines": [
+            "Look, the carrots popping up,",
+            "Popping up, popping up,",
+            "Orange carrots popping up,",
+            "Hip hip hooray!"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "surprised",
+          "show": "carrot"
+        },
+        {
+          "lines": [
+            "Yellow corn is growing tall,",
+            "Growing tall, growing tall,",
+            "Yellow corn is growing tall,",
+            "Let's pick it all!"
+          ],
+          "focus": "lamb",
+          "do": "hop",
+          "feel": "happy",
+          "show": "corn"
+        },
+        {
+          "lines": [
+            "Vegetables are good to eat,",
+            "Good to eat, good to eat,",
+            "Carrots, corn and peas, so sweet!",
+            "Yum, yum, yum, yum!"
+          ],
+          "focus": "puppy",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "dino",
+        "say": "Hooray! We love our garden!",
+        "feel": "neutral",
+        "do": "hug"
+      }
+    }
+  ],
+  "goodbye": "Bye bye, friends! See you next time!",
+  "song_issues": [],
+  "title_report": [
+    "Gercek aranan sorgu: 120 adet bulundu",
+    "Olcum yapilamadi (bolume uyan gercek sorgu secilemedi); Claude'un basligi kaldi."
+  ]
+}
