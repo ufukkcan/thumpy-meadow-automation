@@ -1,0 +1,449 @@
+{
+  "title": "Choo Choo Train Song | All Aboard, Puppy! | Thumpy Meadow",
+  "title_phrases": [
+    "train song for kids",
+    "vehicles song for kids",
+    "choo choo train song",
+    "transportation song for kids",
+    "toddler vehicle song"
+  ],
+  "title_rest": "All Aboard, Puppy!",
+  "description_intro": "Puppy misses the train, Kitten is scared to ride her new bike and Chick can not swim across the pond! Ride along with trains, bikes, boats, cars and tractors and sing with Puppy, Bunny, Kitten, Lamb, Duck, Chick, Cow and Piglet.",
+  "learning_points": [
+    "Vehicles and their sounds: train, car, tractor, bike and boat",
+    "Trying again when something feels hard",
+    "Helping a friend who is left behind",
+    "Sitting safely and holding on tight"
+  ],
+  "tags": [
+    "train song",
+    "choo choo train",
+    "vehicles song for kids",
+    "transportation song",
+    "car song",
+    "tractor song",
+    "bicycle song",
+    "boat song",
+    "toddler songs",
+    "nursery rhymes",
+    "preschool learning",
+    "frere jacques",
+    "old macdonald",
+    "kids cartoon",
+    "puppy kitten duck chick",
+    "Thumpy Meadow"
+  ],
+  "hashtags": [
+    "TrainSong",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "thumbnail_texts": [
+    "",
+    "",
+    ""
+  ],
+  "localizations": {
+    "es": {
+      "title": "Todos a Bordo, Perrito! Cancion del Tren Chu Chu | Thumpy Meadow",
+      "description": "Perrito pierde el tren, Gatito tiene miedo de montar su bici nueva y Pollito no sabe nadar para cruzar el estanque! Viaja en trenes, bicis, barcos, coches y tractores y canta con Perrito, Conejito, Gatito, Corderito, Patito, Pollito, Vaquita y Cerdito."
+    },
+    "pt": {
+      "title": "Todos a Bordo, Cachorrinho! Musica do Trem Piui | Thumpy Meadow",
+      "description": "Cachorrinho perde o trem, Gatinho tem medo de andar na bicicleta nova e Pintinho nao sabe nadar para atravessar o lago! Passeie de trem, bicicleta, barco, carro e trator e cante com Cachorrinho, Coelhinho, Gatinho, Cordeirinho, Patinho, Pintinho, Vaquinha e Porquinho."
+    },
+    "tr": {
+      "title": "Herkes Trene, Kopek! Cuf Cuf Tren Sarkisi | Thumpy Meadow",
+      "description": "Kopek treni kaciriyor, Kedicik yeni bisikletine binmeye korkuyor, Civciv goletin karsisina yuzemiyor! Tren, bisiklet, tekne, araba ve traktorle yolculuga cik; Kopek, Tavsan, Kedicik, Kuzu, Ordek, Civciv, Inek ve Domuzcuk ile birlikte soyle."
+    },
+    "id": {
+      "title": "Ayo Naik, Anjing! Lagu Kereta Tut Tut | Thumpy Meadow",
+      "description": "Anjing ketinggalan kereta, Anak Kucing takut naik sepeda barunya dan Anak Ayam tidak bisa berenang menyeberangi kolam! Naik kereta, sepeda, perahu, mobil dan traktor dan bernyanyilah bersama Anjing, Kelinci, Anak Kucing, Domba, Bebek, Anak Ayam, Sapi dan Babi."
+    }
+  },
+  "stories": [
+    {
+      "name": "All Aboard, Puppy!",
+      "song_title": "Choo Choo Train Song",
+      "place": "meadow",
+      "weather": null,
+      "clears": false,
+      "melody": "jacques",
+      "cast": [
+        "puppy",
+        "bunny"
+      ],
+      "props": [
+        "train"
+      ],
+      "hook": [
+        {
+          "who": "puppy",
+          "say": "Oh no! The train is leaving without me!",
+          "feel": "sad",
+          "do": "run"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "There it goes, there it goes, choo choo!",
+            "Big red train, big red train,",
+            "All aboard, all aboard, friends are on the big train!",
+            "But where is Puppy now?"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "train"
+        },
+        {
+          "lines": [
+            "Puppy runs to catch the train now,",
+            "Wait for me! Wait for me!",
+            "But the train is going, going, far, far away!",
+            "Oh no! Puppy is sad!"
+          ],
+          "focus": "puppy",
+          "do": "run",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Bunny sees him from the window,",
+            "Stop the train! Stop the train!",
+            "Puppy is still waiting, let's go back and get him!",
+            "Toot, toot, toot! Let's go back!"
+          ],
+          "focus": "bunny",
+          "do": "wave",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Back it comes, back it comes, choo choo!",
+            "Here you are! Hop on board!",
+            "Puppy hops on and says, Thank you, my friend Bunny!",
+            "Choo, choo, choo, hip hooray!"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy",
+          "show": "train"
+        },
+        {
+          "lines": [
+            "Riding on the train together,",
+            "Choo choo choo, choo choo choo,",
+            "Up the hill and through the tunnel, off we go now!",
+            "Toot toot toot, choo choo choo!"
+          ],
+          "focus": "puppy",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "puppy",
+        "say": "Woof! Thank you for waiting for me!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "puppy",
+        "look": "sad",
+        "until": 3
+      },
+      "next": "Oh! Who has a new bike?"
+    },
+    {
+      "name": "Ride the Bike, Kitten!",
+      "song_title": "Bike Ride Song",
+      "place": "forest",
+      "weather": null,
+      "clears": false,
+      "melody": "mary",
+      "cast": [
+        "kitten",
+        "lamb"
+      ],
+      "props": [
+        "bicycle",
+        "bell"
+      ],
+      "hook": [
+        {
+          "who": "kitten",
+          "say": "A new bike! But what if I fall down?",
+          "feel": "scared",
+          "do": "shiver"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Kitten has a brand new bike,",
+            "Brand new bike, brand new bike,",
+            "But Kitten is too scared to ride,",
+            "What if I fall down?"
+          ],
+          "focus": "kitten",
+          "do": "look",
+          "feel": "scared",
+          "show": "bicycle"
+        },
+        {
+          "lines": [
+            "Wobble, wobble, here we go,",
+            "Here we go, here we go,",
+            "Oops! Kitten tips from side to side,",
+            "Help me, please, help me!"
+          ],
+          "focus": "kitten",
+          "do": "shiver",
+          "feel": "scared"
+        },
+        {
+          "lines": [
+            "Lamb says, I will hold your bike,",
+            "Hold your bike, hold your bike,",
+            "Push the pedals, slow and steady,",
+            "I'm right here with you!"
+          ],
+          "focus": "lamb",
+          "do": "hug",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Look at Kitten, she can ride!",
+            "She can ride, she can ride,",
+            "Lamb lets go and Kitten zooms off!",
+            "Ring, ring, ring, hooray!"
+          ],
+          "focus": "kitten",
+          "do": "run",
+          "feel": "surprised",
+          "show": "bell"
+        },
+        {
+          "lines": [
+            "Try again, you can do it,",
+            "Yes, yes, you can do it,",
+            "Little by little, you will learn,",
+            "Kitten rides, hooray!"
+          ],
+          "focus": "kitten",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "kitten",
+        "say": "Ring ring! I can ride my bike!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "kitten",
+        "look": "scared",
+        "until": 3
+      },
+      "next": "Oh! Who wants to cross the pond?"
+    },
+    {
+      "name": "Row the Boat, Duck!",
+      "song_title": "Little Boat Song",
+      "place": "pond",
+      "weather": null,
+      "clears": false,
+      "melody": "twinkle",
+      "cast": [
+        "chick",
+        "duck"
+      ],
+      "props": [
+        "boat"
+      ],
+      "hook": [
+        {
+          "who": "chick",
+          "say": "I want to play over there, but I can not swim!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Little Chick wants to go play,",
+            "On the other side today,",
+            "But the pond is big and wide,",
+            "How can Chick get to the side?",
+            "Little Chick can't swim, oh no!",
+            "Who can help the Chick to go?"
+          ],
+          "focus": "chick",
+          "do": "look",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Duck says, Quack! I have a boat!",
+            "Come aboard and we will float!",
+            "Chick hops in and holds on tight,",
+            "Everybody sit just right!",
+            "Duck says, Quack! I have a boat!",
+            "Come aboard and we will float!"
+          ],
+          "focus": "duck",
+          "do": "flap",
+          "feel": "happy",
+          "show": "boat"
+        },
+        {
+          "lines": [
+            "Row, row, row across the pond,",
+            "Gently, gently, on and on,",
+            "Splash, splash, little fishes play,",
+            "Chick says, What a happy day!",
+            "Row, row, row across the pond,",
+            "Look, we're almost there! Go on!"
+          ],
+          "focus": "dino",
+          "do": "wave",
+          "feel": "happy",
+          "show": "boat"
+        },
+        {
+          "lines": [
+            "Here we are, the other side,",
+            "Thank you, Duck, for such a ride!",
+            "Now we play and run and hop,",
+            "Chick is happy, hip hip hop!",
+            "Here we are, the other side,",
+            "Thank you, Duck, for such a ride!"
+          ],
+          "focus": "chick",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "chick",
+        "say": "Peep peep! Thank you, Duck!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "chick",
+        "look": "sad",
+        "until": 2
+      },
+      "next": "Let's all go for a ride!"
+    },
+    {
+      "name": "Beep Beep Party!",
+      "song_title": "Vehicle Sounds Song",
+      "place": "farm",
+      "weather": null,
+      "clears": false,
+      "melody": "oldmac",
+      "cast": [
+        "cow",
+        "piglet",
+        "bunny"
+      ],
+      "props": [
+        "car",
+        "tractor"
+      ],
+      "hook": [
+        {
+          "who": "dino",
+          "say": "Let's all go for a ride! Beep beep!",
+          "feel": "happy",
+          "do": "clap"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Dino drives a little car,",
+            "E I E I O",
+            "And on the road it goes beep beep,",
+            "E I E I O",
+            "With a beep beep here and a beep beep there,",
+            "Here a beep, there a beep, everywhere a beep beep,",
+            "Dino drives a little car,",
+            "E I E I O"
+          ],
+          "focus": "dino",
+          "do": "march",
+          "feel": "happy",
+          "show": "car"
+        },
+        {
+          "lines": [
+            "Cow is on the big tractor,",
+            "E I E I O",
+            "And on the farm it goes putt putt,",
+            "E I E I O",
+            "With a putt putt here and a putt putt there,",
+            "Here a putt, there a putt, everywhere a putt putt,",
+            "Cow is on the big tractor,",
+            "E I E I O"
+          ],
+          "focus": "cow",
+          "do": "march",
+          "feel": "happy",
+          "show": "tractor"
+        },
+        {
+          "lines": [
+            "Piglet rides the choo choo train,",
+            "E I E I O",
+            "And on the tracks it goes choo choo,",
+            "E I E I O",
+            "With a choo choo here and a choo choo there,",
+            "Here a choo, there a choo, everywhere a choo choo,",
+            "Piglet rides the choo choo train,",
+            "E I E I O"
+          ],
+          "focus": "piglet",
+          "do": "jump",
+          "feel": "happy",
+          "show": "train"
+        },
+        {
+          "lines": [
+            "All the friends go for a ride,",
+            "E I E I O",
+            "And off we go with zoom, zoom, zoom,",
+            "E I E I O",
+            "With a zoom zoom here and a zoom zoom there,",
+            "Here a zoom, there a zoom, everywhere a zoom zoom,",
+            "Beep beep! Choo choo! Hip hooray!",
+            "E I E I O"
+          ],
+          "focus": "bunny",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "dino",
+        "say": "Hooray! What a fun ride!",
+        "feel": "neutral",
+        "do": "hug"
+      }
+    }
+  ],
+  "goodbye": "Bye bye, friends! See you next time!",
+  "song_issues": [],
+  "title_report": [
+    "Gercek aranan sorgu: 120 adet bulundu",
+    "- \"choo choo train song\": ilk 10 medyan izlenme 4.0M, medyan abone 1.9M",
+    "SECILEN: \"choo choo train song\" (gercek aranan, rekabet en dusuk)"
+  ]
+}
