@@ -1,0 +1,245 @@
+{
+  "title": "Who Says Moo? Animal Sounds Song | Thumpy Meadow",
+  "title_rest": "Who Says Moo?",
+  "title_phrases": [
+    "animal sounds song",
+    "animal sounds for kids",
+    "farm animal sounds song",
+    "guess the animal sound",
+    "toddler animal sounds"
+  ],
+  "description_intro": "Cow is stuck in the mud, Lamb is scared of the rain and Puppy thinks he cannot sing! Listen to real animal sounds, guess who is calling and sing along with Cow, Chick, Lamb, Duck, Puppy and Kitten.",
+  "learning_points": [
+    "Animal sounds: moo, peep, baa, quack, woof and meow",
+    "Listening and guessing: who makes that sound?",
+    "Rain can be fun: puddles and rainbows",
+    "Every voice is special"
+  ],
+  "tags": [
+    "animal sounds song",
+    "animal sounds for kids",
+    "farm animals song",
+    "animal sounds",
+    "guess the animal",
+    "learn animal sounds",
+    "toddler songs",
+    "nursery rhymes",
+    "preschool learning",
+    "old macdonald",
+    "london bridge",
+    "mary had a little lamb",
+    "farmer in the dell",
+    "kids cartoon",
+    "cow duck lamb puppy"
+  ],
+  "hashtags": [
+    "AnimalSounds",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "localizations": {
+    "es": {
+      "title": "Quien Dice Muu? Cancion de Sonidos de Animales | Thumpy Meadow",
+      "description": "Vaquita se atasca en el barro, Corderito tiene miedo de la lluvia y Perrito cree que no sabe cantar! Escucha sonidos reales de animales, adivina quien llama y canta con Vaquita, Pollito, Corderito, Patito, Perrito y Gatito."
+    },
+    "pt": {
+      "title": "Quem Faz Muu? Musica dos Sons dos Animais | Thumpy Meadow",
+      "description": "Vaquinha fica presa na lama, Cordeirinho tem medo da chuva e Cachorrinho acha que nao sabe cantar! Ouca sons reais de animais, adivinhe quem esta chamando e cante com Vaquinha, Pintinho, Cordeirinho, Patinho, Cachorrinho e Gatinho."
+    },
+    "tr": {
+      "title": "Kim Moo Diyor? Hayvan Sesleri Sarkisi | Thumpy Meadow",
+      "description": "Inek camura saplaniyor, Kuzu yagmurdan korkuyor, Kopek sarki soyleyemedigini saniyor! Gercek hayvan seslerini dinle, kimin seslendigini tahmin et; Inek, Civciv, Kuzu, Ordek, Kopek ve Kedicik ile birlikte soyle."
+    },
+    "id": {
+      "title": "Siapa Bilang Moo? Lagu Suara Hewan | Thumpy Meadow",
+      "description": "Sapi terjebak di lumpur, Domba takut hujan dan Anjing mengira ia tidak bisa bernyanyi! Dengarkan suara hewan asli, tebak siapa yang memanggil dan bernyanyilah bersama Sapi, Anak Ayam, Domba, Bebek, Anjing dan Anak Kucing."
+    }
+  },
+  "stories": [
+    {
+      "name": "Who Says Moo?",
+      "song_title": "Moo Moo Song",
+      "place": "farm",
+      "weather": null,
+      "clears": false,
+      "melody": "oldmac",
+      "cast": ["cow", "chick"],
+      "props": [],
+      "hook": [
+        {"who": "cow", "sound": true},
+        {"who": "dino", "say": "Hmm? Who says moo? Where are you?", "feel": "surprised", "do": "look"}
+      ],
+      "trouble": {"who": "cow", "look": "stuck", "until": 3},
+      "verses": [
+        {"focus": "chick", "do": "look", "feel": "surprised", "lines": [
+          "Listen! Who is calling moo?",
+          "E I E I O",
+          "It's Cow! She's stuck down in the mud!",
+          "E I E I O",
+          "With a moo moo here and a moo moo there,",
+          "Here a moo, there a moo, everywhere a moo moo,",
+          "Cow is stuck down in the mud,",
+          "E I E I O"]},
+        {"focus": "chick", "do": "flap", "feel": "happy", "talk": [{"who": "chick", "sound": true}], "lines": [
+          "Little Chick says, peep peep peep,",
+          "E I E I O",
+          "I'll get some friends to help you out!",
+          "E I E I O",
+          "With a peep peep here and a peep peep there,",
+          "Here a peep, there a peep, everywhere a peep peep,",
+          "Chick runs off to find a friend,",
+          "E I E I O"]},
+        {"focus": "dino", "do": "jump", "feel": "surprised", "lines": [
+          "Dino comes to pull and push,",
+          "E I E I O",
+          "They push and pull and out she pops!",
+          "E I E I O",
+          "With a push push here and a pull pull there,",
+          "Here a push, there a pull, everywhere a push pull,",
+          "Cow is out! Hip hip hooray!",
+          "E I E I O"]},
+        {"focus": "cow", "do": "dance", "feel": "happy", "talk": [{"who": "cow", "sound": true}], "lines": [
+          "Thank you, friends! says happy Cow,",
+          "E I E I O",
+          "Now let's all sing a moo moo song!",
+          "E I E I O",
+          "With a moo moo here and a moo moo there,",
+          "Here a moo, there a moo, everywhere a moo moo,",
+          "Cow says moo, and so do you!",
+          "E I E I O"]}
+      ],
+      "ending": {"who": "cow", "say": "Moo! Thank you, friends!", "do": "jump"},
+      "next": "Hmm? Who says baa?"
+    },
+    {
+      "name": "Who Says Baa?",
+      "song_title": "Rainy Day Song",
+      "place": "meadow",
+      "weather": "rain",
+      "clears": true,
+      "melody": "london",
+      "cast": ["lamb", "duck"],
+      "props": [],
+      "hook": [
+        {"who": "lamb", "sound": true},
+        {"who": "lamb", "say": "The rain is so loud! I am scared!", "feel": "scared", "do": "shiver"}
+      ],
+      "trouble": {"who": "lamb", "look": "scared", "until": 4},
+      "verses": [
+        {"focus": "lamb", "do": "shiver", "feel": "scared", "lines": [
+          "Who is crying in the rain?",
+          "In the rain, in the rain,",
+          "Who is crying in the rain?",
+          "It's little Lamb!"]},
+        {"focus": "lamb", "do": "shiver", "feel": "scared", "lines": [
+          "Lamb is scared of all the rain,",
+          "All the rain, all the rain,",
+          "Lamb is scared of all the rain,",
+          "Drip, drop, drip, drop!"]},
+        {"focus": "duck", "do": "jump", "feel": "happy", "talk": [{"who": "duck", "sound": true}], "lines": [
+          "Duck says, Quack! The rain is fun!",
+          "Rain is fun, rain is fun,",
+          "Splash in puddles, everyone!",
+          "Come on and play!"]},
+        {"focus": "lamb", "do": "hop", "feel": "happy", "lines": [
+          "Lamb jumps in a puddle, splash!",
+          "Splash, splash, splash, splash, splash, splash!",
+          "Lamb jumps in a puddle, splash!",
+          "Wow, this is fun!"]},
+        {"focus": "dino", "do": "point", "feel": "happy", "clear": true, "lines": [
+          "Now the rain has gone away,",
+          "Gone away, gone away,",
+          "Look, a rainbow! Hip hooray!",
+          "Quack, quack, hooray!"]}
+      ],
+      "ending": {"who": "lamb", "say": "Baa! I love rainy days now!", "do": "jump"},
+      "next": "Hmm? Who says woof?"
+    },
+    {
+      "name": "Who Says Woof?",
+      "song_title": "Woof and Meow Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "mary",
+      "cast": ["puppy", "kitten"],
+      "props": ["music_note", "bell"],
+      "hook": [
+        {"who": "puppy", "sound": true},
+        {"who": "puppy", "say": "I can only woof. I can not sing a song.", "feel": "sad", "do": "look"}
+      ],
+      "trouble": {"who": "puppy", "look": "sad", "until": 4},
+      "verses": [
+        {"focus": "puppy", "do": "look", "feel": "sad", "lines": [
+          "Puppy wants to sing a song,",
+          "Sing a song, sing a song,",
+          "But all that Puppy says is woof!",
+          "Woof, woof, woof, woof, woof!"]},
+        {"focus": "kitten", "do": "point", "feel": "happy", "talk": [{"who": "kitten", "sound": true}], "lines": [
+          "Kitten says, Meow, me too!",
+          "Meow, meow, meow,",
+          "I only sing meow, meow!",
+          "Let's sing together!"]},
+        {"focus": "dino", "do": "clap", "feel": "happy", "show": "music_note", "lines": [
+          "Dino says, Your sounds are great!",
+          "Sounds are great, sounds are great,",
+          "Woof and meow can make a song!",
+          "Let's try it right now!"]},
+        {"focus": "puppy", "do": "dance", "feel": "happy", "talk": [{"who": "puppy", "sound": true}], "lines": [
+          "Woof woof woof, meow, meow,",
+          "Meow, meow, meow,",
+          "Puppy and Kitten sing a song!",
+          "What a happy song!"]},
+        {"focus": "kitten", "do": "dance", "feel": "happy", "show": "bell", "lines": [
+          "Your own voice is special, too,",
+          "Special, too, special, too,",
+          "So sing your sound out loud and proud!",
+          "Woof! Meow! Hooray!"]}
+      ],
+      "ending": {"who": "puppy", "say": "Woof woof! I love my woof!", "do": "jump"},
+      "next": "Let's play a sound game!"
+    },
+    {
+      "name": "Guess the Sound!",
+      "song_title": "Animal Sounds Song",
+      "place": "farm",
+      "weather": null,
+      "clears": false,
+      "melody": "farmer",
+      "cast": ["cow", "duck", "chick"],
+      "props": [],
+      "hook": [
+        {"who": "dino", "say": "Let's play a game! Listen and guess who it is!", "feel": "happy", "do": "clap"}
+      ],
+      "verses": [
+        {"focus": "dino", "do": "clap", "feel": "happy", "lines": [
+          "Listen, listen, my friends,",
+          "Who is that? Can you guess?",
+          "Listen, what is that sound?",
+          "Shout it out, who is it?"]},
+        {"focus": "cow", "do": "jump", "feel": "happy", "talk": [{"who": "cow", "sound": true}], "lines": [
+          "Who is saying moo, moo?",
+          "Who is saying moo, moo?",
+          "It is the cow, hooray!",
+          "The cow says moo, moo, moo!"]},
+        {"focus": "duck", "do": "flap", "feel": "happy", "talk": [{"who": "duck", "sound": true}], "lines": [
+          "Who is saying quack, quack?",
+          "Who is saying quack, quack?",
+          "It is the duck, hooray!",
+          "The duck says quack, quack, quack!"]},
+        {"focus": "chick", "do": "hop", "feel": "happy", "talk": [{"who": "chick", "sound": true}], "lines": [
+          "Who is saying peep, peep?",
+          "Who is saying peep, peep?",
+          "It is the chick, hooray!",
+          "The chick says peep, peep, peep!"]},
+        {"focus": "dino", "do": "dance", "feel": "happy", "lines": [
+          "Moo, moo, quack, quack, peep, peep,",
+          "Woof, woof, meow, meow,",
+          "All the friends sing along,",
+          "What a happy farm song!"]}
+      ],
+      "ending": {"who": "dino", "say": "Hooray! You guessed them all!", "do": "hug"}
+    }
+  ],
+  "goodbye": "Bye bye, friends! See you next time!"
+}
