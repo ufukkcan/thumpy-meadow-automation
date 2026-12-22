@@ -202,7 +202,7 @@
       "cast": ["lamb", "piglet", "duck"],
       "props": ["bathtub"],
       "hook": [
-        {"who": "lamb", "say": "Let's wash with lots of bubbles!", "feel": "happy", "do": "clap"}
+        {"who": "dino", "say": "Let's wash with lots of bubbles!", "feel": "happy", "do": "clap"}
       ],
       "verses": [
         {"focus": "lamb", "do": "dance", "feel": "happy", "show": "soap", "lines": [
