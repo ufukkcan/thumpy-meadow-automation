@@ -1,0 +1,157 @@
+BASLIK: Yummy Carrot, Bunny! Vegetable Song | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 120 adet bulundu
+Olcum yapilamadi (bolume uyan gercek sorgu secilemedi); Claude'un basligi kaldi.
+Tahmini sure: ~9.9 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: Yummy Carrot, Bunny! -- yer: farm, melodi: Old MacDonald, kadro: Dino + bunny, cow ===
+  [sahnede: carrot]
+  [sorunda: bunny (sad), 3. kitada kurtulur]
+- bunny: Oh no! My carrot will not come out!
+  ~ Kita 1 (odak: bunny, hareket: stomp)
+    Bunny has a big carrot,
+    E I E I O
+    But it is stuck down in the ground,
+    E I E I O
+    With a pull pull here and a pull pull there,
+    Here a pull, there a pull, everywhere a pull pull,
+    Bunny has a big carrot,
+    E I E I O
+  ~ Kita 2 (odak: cow, hareket: march)
+    Cow comes over, moo moo moo,
+    E I E I O
+    She holds on tight and pulls and pulls,
+    E I E I O
+    With a tug tug here and a tug tug there,
+    Here a tug, there a tug, everywhere a tug tug,
+    But the carrot will not move,
+    E I E I O
+  ~ Kita 3 (odak: dino, hareket: jump, gorunur: carrot)
+    Dino helps his friends to pull,
+    E I E I O
+    They pull so hard and pop, it's out!
+    E I E I O
+    With a pop pop here and a pop pop there,
+    Here a pop, there a pop, everywhere a pop pop,
+    What a big and yummy treat,
+    E I E I O
+  ~ Kita 4 (odak: bunny, hareket: dance, gorunur: carrot)
+    Bunny shares her big carrot,
+    E I E I O
+    And all her friends can have a bite,
+    E I E I O
+    With a crunch crunch here and a crunch crunch there,
+    Here a crunch, there a crunch, everywhere a crunch crunch,
+    Carrots make us big and strong,
+    E I E I O
+- bunny: Crunch crunch! Carrots are yummy!  [hep birlikte: jump]
+- dino: Oh! Kitten does not want to eat!  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Try the Corn, Kitten! -- yer: home, melodi: Mary Had a Little Lamb, kadro: Dino + kitten, chick ===
+  [sahnede: corn]
+  [sorunda: kitten (scared), 4. kitada kurtulur]
+- kitten: Corn? No, no! I do not want it!
+  ~ Kita 1 (odak: kitten, hareket: look, gorunur: corn)
+    Kitten sees the yellow corn,
+    Yellow corn, yellow corn,
+    Kitten says, No, I will not try!
+    No, no, not for me!
+  ~ Kita 2 (odak: chick, hareket: hop)
+    Little Chick comes hopping in,
+    Hopping in, hopping in,
+    Chick says, Can you try a small bite?
+    It is so yummy!
+  ~ Kita 3 (odak: dino, hareket: laugh, gorunur: corn)
+    Dino takes a little bite,
+    Crunch, crunch, crunch, crunch, crunch, crunch,
+    Dino smiles and says, It's so sweet!
+    Come try it, Kitten!
+  ~ Kita 4 (odak: kitten, hareket: look, gorunur: corn)
+    Kitten takes a tiny bite,
+    Tiny bite, tiny bite,
+    Kitten says, Oh wow, I like it!
+    Yum, yum, yummy corn!
+  ~ Kita 5 (odak: kitten, hareket: dance)
+    Trying new food can be fun,
+    Can be fun, can be fun,
+    Just take a little bite and see,
+    It can be yummy!
+- kitten: Meow! I like corn now!  [hep birlikte: jump]
+- dino: Oh! Who has a rumbly tummy?  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Rainbow Fruit Salad! -- yer: meadow, melodi: Twinkle Twinkle, kadro: Dino + duck, piglet ===
+  [sahnede: apple, banana]
+  [sorunda: duck (sad), 3. kitada kurtulur]
+- duck: Oh, my tummy is rumbling! I am so hungry!
+  ~ Kita 1 (odak: duck, hareket: look)
+    Little Duck is hungry now,
+    Her tummy rumbles, oh wow!
+    What is good for Duck to eat?
+    Something yummy, something sweet!
+    Little Duck is hungry now,
+    Who can help her? Tell me how!
+  ~ Kita 2 (odak: piglet, hareket: point, gorunur: apple)
+    Red apple, crunchy and sweet,
+    Yellow banana, a treat,
+    Orange orange, round and bright,
+    Green pear, juicy, what a bite!
+    Purple grapes, a bunch to share,
+    Fruit is yummy everywhere!
+  ~ Kita 3 (odak: dino, hareket: dance, gorunur: banana)
+    Dino mixes, round and round,
+    Fruits all jumping up and down,
+    Red and yellow, green and blue,
+    Purple grapes and berries, too!
+    Rainbow salad, look at that!
+    Duck says, Yummy! Quack, quack, quack!
+  ~ Kita 4 (odak: duck, hareket: flap)
+    Little Duck eats bite by bite,
+    Crunchy, juicy, sweet and bright,
+    Eat a rainbow, yum yum yay!
+    Healthy food helps us to play!
+    Little Duck eats bite by bite,
+    Thank you, friends! It tastes just right!
+- duck: Quack! My tummy is happy now!  [hep birlikte: hug]
+- dino: Let's grow a garden!  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Grow, Little Garden! -- yer: farm, hava: rain, melodi: London Bridge, kadro: Dino + lamb, puppy, cow ===
+  [sahnede: carrot, corn]
+- dino: Let's grow a garden together!
+  ~ Kita 1 (odak: lamb, hareket: point)
+    Lamb puts seeds into the ground,
+    In the ground, in the ground,
+    Lamb puts seeds into the ground,
+    Little seeds, grow!
+  ~ Kita 2 (odak: puppy, hareket: jump)
+    Drip, drop, drip, drop, here comes rain,
+    Here comes rain, here comes rain,
+    Puppy splashes in the rain,
+    Drink, little seeds!
+  ~ Kita 3 (odak: cow, hareket: look)
+    Now the sun comes out to shine,
+    Out to shine, out to shine,
+    Look, a rainbow, oh so fine!
+    Grow, grow, grow, grow!
+  ~ Kita 4 (odak: dino, hareket: point, gorunur: carrot)
+    Look, the carrots popping up,
+    Popping up, popping up,
+    Orange carrots popping up,
+    Hip hip hooray!
+  ~ Kita 5 (odak: lamb, hareket: hop, gorunur: corn)
+    Yellow corn is growing tall,
+    Growing tall, growing tall,
+    Yellow corn is growing tall,
+    Let's pick it all!
+  ~ Kita 6 (odak: puppy, hareket: dance)
+    Vegetables are good to eat,
+    Good to eat, good to eat,
+    Carrots, corn and peas, so sweet!
+    Yum, yum, yum, yum!
+- dino: Hooray! We love our garden!  [hep birlikte: hug]
+
+- dino: Bye bye, friends! See you next time!
+
+ETIKETLER: vegetable song, vegetable song for kids, healthy food song, healthy eating for kids, fruit song, colors song, toddler songs, nursery rhymes, preschool learning, old macdonald, mary had a little lamb, twinkle twinkle, london bridge, kids cartoon, bunny kitten duck lamb, Thumpy Meadow
+HASHTAG: #VegetableSong #KidsSongs #ThumpyMeadow
+DIL BASLIKLARI: es: Zanahoria Rica, Conejito! Cancion de Verduras | Thumpy Meadow | pt: Cenoura Gostosa, Coelhinho! Musica dos Legumes | Thumpy Meadow | tr: Nefis Havuc, Tavsan! Sebze Sarkisi | Thumpy Meadow | id: Wortel Enak, Kelinci! Lagu Sayuran | Thumpy Meadow
