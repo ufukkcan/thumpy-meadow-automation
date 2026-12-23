@@ -242,23 +242,50 @@ def _scene_time(P, S):
     return s["start"] + min(2.0, s["dur"] * 0.25), None
 
 
+def _boxes(S, t):
+    """Sahnedeki her ogenin yatay araligi: {ad: (sol, sag)} (karakter, kenar objesi, gosterilen obje)."""
+    import story
+    b = {}
+    for name in S.cast:
+        x = S.xs[name]
+        hw = 200 if name == "dino" else 0.45 * story.cr.height(name, story.CRIT_S)
+        b[name] = (x - hw, x + hw)
+    for j, name in enumerate(S.props):
+        x, hw = (1790, 120)[j], story.BIG_PROPS.get(name, 190) / 2
+        b["prop:" + name] = (x - hw, x + hw)
+    for t0, name, who in S.shows:
+        if t >= t0 and who in S.xs:
+            x = S.xs[who] + (150 if S.xs[who] < 1500 else -150)
+            b["show:" + name] = (x - 110, x + 110)
+    return b
+
+
 def scene(P, S, path, spr, places):
-    """Bolumun kendi sahnesi: sorundaki hayvan + Dino (+ gosterilen obje / buyuk obje) yakin kadraj, yazisiz."""
+    """Bolumun kendi sahnesi: Dino + sorundaki hayvan (+ gosterilen obje) siki kadraj, yazisiz.
+    Kadrajin kenarinda yarim kalan oge olursa o oge de tamamen kadraja alinir (12-23, E29)."""
     import story
     t, shower = _scene_time(P, S)
     hero = S.trouble[0] if S.trouble else next((n for n in S.cast if n != "dino"), "dino")
-    xs = [S.xs["dino"], S.xs.get(hero, 960)]
-    if shower in S.xs:                                  # gosterilen obje karakterin 150 px yaninda belirir
-        xs.append(S.xs[shower] + (150 if S.xs[shower] < 1500 else -150))
-    for j, name in enumerate(S.props):
-        if name in BIG_FIT:
-            xs.append((1790, 120)[j])
+    box = _boxes(S, t)
+    keep = {"dino", hero} & set(box)
+    keep |= {k for k in box if k.startswith("show:")}
+    hx = S.xs.get(hero, 960)
+    keep |= {k for k in box if k.startswith("prop:") and k[5:] in BIG_FIT and abs(sum(box[k]) / 2 - hx) < 700}
+    for _ in range(6):
+        a = min(box[k][0] for k in keep) - 50
+        b = max(box[k][1] for k in keep) + 50
+        cx, _cy, z = story._cam(("fit", a, b), S)
+        L, R = cx - r.W / 2 / z, cx + r.W / 2 / z
+        cut = {k for k, (ea, eb) in box.items() if k not in keep and ea < R - 2 and eb > L + 2 and (ea < L or eb > R)}
+        if not cut:
+            break
+        keep |= cut
+    print(f"afis {path}: kadraj {sorted(keep)} zum {z:.2f}")
     surf = r.new_surface()
     c = surf.getCanvas()
-    story.draw(c, t, P, places, spr, int(t * story.FPS), hud=False, shot=("fit", min(xs) - 60, max(xs) + 60))
+    story.draw(c, t, P, places, spr, int(t * story.FPS), hud=False, shot=("fit", a, b))
     logo(c)
     return _finish(surf, path, S.place == "night", vignette=True)
-
 
 def make_three(P, out_prefix):
     """Sahne afisleri: A = 1. hikaye, B = 2. hikaye, C = 3. hikaye (her biri kendi sorun ani).

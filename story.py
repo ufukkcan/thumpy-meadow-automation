@@ -291,7 +291,7 @@ def mix(tl, P, total):
 def _cam(spec, S, fw=r.W, fh=r.H, dy=0.0):
     """dy: yakin plandaki karakter karda gomuluyse kamera o kadar asagi (yuzu altyazinin ustunde kalsin)."""
     if spec[0] == "fit":                                             # sahne afisi: [xa, xb] araligi kadrajda
-        cx, cy, z = (spec[1] + spec[2]) / 2, FEET - 300, min(1.5, max(1.0, r.W / (spec[2] - spec[1] + 760)))
+        cx, cy, z = (spec[1] + spec[2]) / 2, FEET - 210, min(1.9, max(1.0, r.W / (spec[2] - spec[1])))
     elif spec[0] == "face" and spec[1] in S.xs:                     # kucuk resim: yuz yakin plani
         cx, cy, z = S.xs[spec[1]] + 120, FEET - 300, 2.0
     elif spec[0] == "char" and spec[1] in S.xs:
