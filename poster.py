@@ -222,30 +222,53 @@ def trio(S, path, spr, xmas, bg="blue"):
     return _finish(surf, path, False, vignette=False)
 
 
-def ep_style(P):
-    """Bolume ozgu (deterministik) zemin renkleri ve yon: A, B, C uc farkli renk; C, A'nin tersi yonde."""
-    import zlib
-    key = (P.title or "") + "|" + "|".join(S.name for S in P.stories)
-    h = zlib.crc32(key.encode("utf-8"))
-    i = h % len(PALETTE)
-    cols = [PALETTE[(i + d) % len(PALETTE)] for d in (0, 3, 6)]
-    mirror = bool((h >> 3) & 1)                           # renk h%8 (bit 0-2); yon bagimsiz bit 3
-    return cols, mirror
+# ---------------- sahne afisi (12-23, kullanici secimi: "bolumun kendi sahnesi") ----------------
+# Cikartma kalibi (duz zemin + sasirmis Dino + hayvan + obje) renk/yon degisse de her bolumde ayni gorundu
+# (kullanici 12-23: "3 bolumdur aynisini dondurup duruyosun"). Simdi afis = bolumun kendi sahnesinden sorun ani:
+# mekan, hava, obje ve karakterler bolumden gelir -> her bolumde dogal olarak farkli. Yazi yok, logo var.
+BIG_FIT = {"bathtub", "train", "tractor", "bicycle", "boat", "sled", "snowman", "christmas_tree", "bed"}
+
+
+def _scene_time(P, S):
+    """Sorun ani: sorun penceresindeki bir sarki kitasi; kitada gosterilen obje varsa obje ekrandayken."""
+    songs = [s for s in P.segs if s["kind"] == "song" and s.get("story") == S.k]
+    tr = S.trouble
+    ok = (lambda s: True) if not tr else (lambda s: tr[2] <= s["start"] and s["end"] <= tr[3])
+    cand = [s for s in songs if ok(s)] or songs
+    for t0, _name, _who in S.shows:
+        if any(s["start"] <= t0 < s["end"] for s in cand):
+            return t0 + 1.2, _who
+    s = cand[0]
+    return s["start"] + min(2.0, s["dur"] * 0.25), None
+
+
+def scene(P, S, path, spr, places):
+    """Bolumun kendi sahnesi: sorundaki hayvan + Dino (+ gosterilen obje / buyuk obje) yakin kadraj, yazisiz."""
+    import story
+    t, shower = _scene_time(P, S)
+    hero = S.trouble[0] if S.trouble else next((n for n in S.cast if n != "dino"), "dino")
+    xs = [S.xs["dino"], S.xs.get(hero, 960)]
+    if shower in S.xs:                                  # gosterilen obje karakterin 150 px yaninda belirir
+        xs.append(S.xs[shower] + (150 if S.xs[shower] < 1500 else -150))
+    for j, name in enumerate(S.props):
+        if name in BIG_FIT:
+            xs.append((1790, 120)[j])
+    surf = r.new_surface()
+    c = surf.getCanvas()
+    story.draw(c, t, P, places, spr, int(t * story.FPS), hud=False, shot=("fit", min(xs) - 60, max(xs) + 60))
+    logo(c)
+    return _finish(surf, path, S.place == "night", vignette=True)
 
 
 def make_three(P, out_prefix):
-    """v3 cikartma: A (yuklenen) = 1. hikayenin sorun ani (Noel'de sarki adi); B = nese; C = 2. hikayenin sorun
-    ani. Renk/yon bolume ozgu (ep_style). Donus: ([yol x3], telefon_onizleme_yolu)."""
+    """Sahne afisleri: A = 1. hikaye, B = 2. hikaye, C = 3. hikaye (her biri kendi sorun ani).
+    Donus: ([yol x3], telefon_onizleme_yolu)."""
+    import story
     spr = r.Sprites(outline=14)
+    places = story.show.Places()
     st = P.stories
-    ep_x = is_xmas(st)
-    s0, s1 = st[0], st[1 % len(st)]
-    x0, x1 = ep_x and _story_xmas(s0), ep_x and _story_xmas(s1)   # yalnizca gosterilen hikaye Noel ise
     paths = [f"{out_prefix}_{k}.jpg" for k in "ABC"]
-    cols, mir = ep_style(P)
-    ims = [problem(s0, paths[0], spr, x0, word=SONG_WORD.get(s0.melody) if x0 else None, bg=cols[0], mirror=mir),
-           trio(s0, paths[1], spr, x0, bg=cols[1]),
-           problem(s1, paths[2], spr, x1, bg=cols[2], mirror=not mir)]
+    ims = [scene(P, st[i % len(st)], p, spr, places) for i, p in enumerate(paths)]
     prev = Image.new("RGB", (3 * 220, 128), "white")
     for k, im in enumerate(ims):
         prev.paste(im.resize((210, 118), Image.LANCZOS), (5 + k * 220, 5))

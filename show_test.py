@@ -50,8 +50,33 @@ def title_only():
     print("\n".join(rep))
 
 
+def thumbs_only(files):
+    """Hizli mod (THUMBS_ONLY=1, 12-23): ses/render yok; sessiz zaman cizelgesi (estimate) + sahne afisleri.
+    THUMB_SET: virgulle senaryo dosyalari. Cikti: thumb_<bolum>_A/B/C.jpg + hepsi yan yana thumb_grid.jpg."""
+    import poster
+    import story
+    from PIL import Image
+    rows, rep = [], []
+    for f in files:
+        raw = json.loads(Path(f).read_text(encoding="utf-8"))
+        ep = gen.generate_story_script({"working_title": raw.get("title_rest", "")}, raw=raw)
+        P = story.build(ep, OUT / "work", estimate=True)
+        paths, _ = poster.make_three(P, str(OUT / f"thumb_{Path(f).stem}"))
+        rows.append(paths)
+        rep.append(f"{Path(f).stem}: " + ", ".join(Path(p).name for p in paths))
+    grid = Image.new("RGB", (3 * 430 + 10, len(rows) * 245 + 10), "white")
+    for i, paths in enumerate(rows):
+        for j, p in enumerate(paths):
+            grid.paste(Image.open(p).resize((420, 236), Image.LANCZOS), (10 + j * 430, 10 + i * 245))
+    grid.save(OUT / "thumb_grid.jpg", quality=90)
+    (OUT / "rapor.txt").write_text("Afis modu\n" + "\n".join(rep) + "\n", encoding="utf-8")
+    print("\n".join(rep))
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    if os.environ.get("THUMBS_ONLY") == "1":
+        return thumbs_only([x.strip() for x in os.environ.get("THUMB_SET", "").split(",") if x.strip()])
     if os.environ.get("TITLE_ONLY") == "1":
         return title_only()
     if os.environ.get("SHORTS_ONLY") == "1":
