@@ -1,0 +1,22 @@
+Ham hikaye senaryosu dosyadan (API'siz): senaryo/2026-12-23_christmas_morning.json
+Sarki sorunlari: []
+Baslik: Sharing Song for Kids | Share Your Gift, Puppy! | Thumpy Meadow
+Gercek aranan sorgu: 120 adet bulundu
+Tekrar engeli atlandi (RSS okunamadi: HTTP Error 503: Service Unavailable)
+- "sharing song for kids": ilk 10 medyan izlenme 6.2M, medyan abone 2.6M
+- "thank you song for kids": ilk 10 medyan izlenme 14.5M, medyan abone 3.4M
+SECILEN: "sharing song for kids" (gercek aranan, rekabet en dusuk)
+Tahmini sure: 9.20 dk
+cow (BigSoundBank #2383): 1 cagri, sureler 1.52
+duck (BigSoundBank #0276): 6 cagri, sureler 0.47, 0.27, 0.34, 0.30, 0.28, 0.30
+dog (BigSoundBank #2352): 1 cagri, sureler 0.26
+cat (BigSoundBank #1890): 1 cagri, sureler 0.40
+sheep (BigSoundBank #2343): 1 cagri, sureler 0.57
+rooster (BigSoundBank #0283): 1 cagri, sureler 2.16
+horse (BigSoundBank #0863): 1 cagri, sureler 0.87
+frog (BigSoundBank #0819): 6 cagri, sureler 0.31, 0.32, 0.32, 0.28, 0.26, 0.31
+chick (BigSoundBank #0430): 6 cagri, sureler 0.23, 0.25, 0.25, 0.25, 0.26, 0.25
+owl (BigSoundBank #1763): 1 cagri, sureler 1.00
+bird (BigSoundBank #1667): 1 cagri, sureler 0.47
+Uretim: 37.8 dk; gercek sure 9.19 dk (tahmin 9.20)
+Bolumler: 0:00 Share Your Gift, Puppy! | 2:15 Open the Gift, Lamb! | 4:25 Gift for the Snowman! | 7:03 Thank You Party!

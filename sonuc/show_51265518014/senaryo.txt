@@ -1,0 +1,153 @@
+BASLIK: Sharing Song for Kids | Share Your Gift, Puppy! | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 120 adet bulundu
+Tekrar engeli atlandi (RSS okunamadi: HTTP Error 503: Service Unavailable)
+- "sharing song for kids": ilk 10 medyan izlenme 6.2M, medyan abone 2.6M
+- "thank you song for kids": ilk 10 medyan izlenme 14.5M, medyan abone 3.4M
+SECILEN: "sharing song for kids" (gercek aranan, rekabet en dusuk)
+Tahmini sure: ~9.2 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: Share Your Gift, Puppy! -- yer: home, melodi: London Bridge, kadro: Dino + puppy, bunny ===
+  [sahnede: christmas_tree, gift]
+  [sorunda: bunny (sad), 4. kitada kurtulur]
+- puppy: This is my train! Only mine!
+- bunny: Can I play too?
+  ~ Kita 1 (odak: puppy, hareket: jump, gorunur: train)
+    Puppy has a brand new train,
+    Round the big Christmas tree,
+    Puppy has a brand new train,
+    Only for me!
+  ~ Kita 2 (odak: bunny, hareket: look)
+    Bunny wants to play with it,
+    Play with it, play with it,
+    Bunny asks, Can I play too?
+    Puppy says no.
+  ~ Kita 3 (odak: dino, hareket: point)
+    Dino says, Let's take turns now,
+    Take turns now, take turns now,
+    You go first and then your friend,
+    Sharing is fun!
+  ~ Kita 4 (odak: puppy, hareket: clap, gorunur: train)
+    Puppy gives the train a push,
+    Bunny gets a turn now,
+    Round and round the little train,
+    Bunny is glad!
+  ~ Kita 5 (odak: dino, hareket: dance, gorunur: gift)
+    Sharing toys on Christmas Day,
+    Christmas Day, Christmas Day,
+    Sharing toys on Christmas Day,
+    Merry Christmas!
+- bunny: Yay! Thank you, Puppy!  [hep birlikte: hug]
+- dino: Oh! Whose big gift is that?  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Open the Gift, Lamb! -- yer: home, melodi: Frere Jacques, kadro: Dino + lamb, duck ===
+  [sahnede: christmas_tree, gift]
+  [sorunda: lamb (sad), 4. kitada kurtulur]
+- lamb: Oh no! I can't open my big gift!
+  ~ Kita 1 (odak: lamb, hareket: look, gorunur: gift)
+    Big, big present! Big, big present!
+    Little Lamb pulls and pulls,
+    The bow is tight, the bow is tight, it will not go,
+    Oh no, what can she do?
+  ~ Kita 2 (odak: duck, hareket: flap)
+    Duck says, Let me! Duck says, Let me!
+    Tug, tug, tug with her beak,
+    Pull it this way, pull it that way, it will not go,
+    Oh no, the bow is stuck!
+  ~ Kita 3 (odak: dino, hareket: think)
+    Dino thinks hard, Dino thinks hard,
+    What, oh what can we do?
+    Let us pull it all together, ready, set, pull!
+    Everybody pull now!
+  ~ Kita 4 (odak: lamb, hareket: jump, gorunur: kite)
+    Pop! It opens! Pop! It opens!
+    Look inside, look inside!
+    A kite, a pretty kite, a kite to fly up high,
+    Thank you, thank you, my friends!
+  ~ Kita 5 (odak: dino, hareket: dance)
+    Friends together, friends together,
+    We can help, we can help,
+    When a job is too hard, we do it together,
+    Merry Christmas, my friends!
+- lamb: Hooray! I love my kite!  [hep birlikte: jump]
+- dino: Look! The snowman looks so cold!  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Gift for the Snowman! -- yer: snow, hava: snow, melodi: Jingle Bells, kadro: Dino + duck, bunny ===
+  [sahnede: snowman]
+  [sorunda: duck (sad), 3. kitada kurtulur]
+- duck: Oh no! The snowman is cold!
+  ~ Kita 1 (odak: duck, hareket: look)
+    Jingle bells, jingle bells,
+    Snowman in the snow,
+    He has no scarf and he has no hat,
+    Poor snowman is so cold!
+    Jingle bells, jingle bells,
+    Duck is sad to see,
+    Let us find a Christmas gift for him,
+    Something warm and new!
+  ~ Kita 2 (odak: bunny, hareket: run, gorunur: gloves)
+    Jingle bells, jingle bells,
+    Bunny hops away,
+    She comes back with something soft and warm,
+    Gloves and scarf, warm and red!
+    Jingle bells, jingle bells,
+    Wrap the gift up now,
+    Tie a ribbon round it, nice and neat,
+    Off we go, let's go!
+  ~ Kita 3 (odak: duck, hareket: jump, gorunur: scarf)
+    Jingle bells, jingle bells,
+    Here's a gift for you!
+    Duck puts on the scarf, and Bunny, gloves,
+    Now the snowman is warm!
+    Jingle bells, jingle bells,
+    Look, the snowman smiles!
+    All the friends are happy in the snow,
+    Merry Christmas, all!
+  ~ Kita 4 (odak: dino, hareket: dance)
+    Jingle bells, jingle bells,
+    Dancing in the snow,
+    Snowman, Duck and Bunny, round and round,
+    Oh, what a happy day!
+    Jingle bells, jingle bells,
+    Giving gifts is fun,
+    Giving makes your heart so warm inside,
+    Hip hip hip hooray!
+- duck: Hooray! The snowman is warm now!  [hep birlikte: dance]
+- dino: What do we say for our gifts?  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Thank You Party! -- yer: home, melodi: The Farmer in the Dell, kadro: Dino + puppy, lamb, bunny ===
+  [sahnede: christmas_tree, gift]
+- dino: Let's say thank you to our friends!
+  ~ Kita 1 (odak: puppy, hareket: clap, gorunur: train)
+    Thank you for the toy train,
+    Thank you for the toy train,
+    Puppy says, Thank you, friends!
+    Thank you for the toy train!
+  ~ Kita 2 (odak: lamb, hareket: jump, gorunur: kite)
+    Thank you for the big kite,
+    Thank you for the big kite,
+    Lamb says, Thank you, my friends!
+    Thank you for the big kite!
+  ~ Kita 3 (odak: bunny, hareket: wave)
+    Thank you for my turn now,
+    Thank you for my turn now,
+    Bunny says, Thank you, friends!
+    Thank you for my turn now!
+  ~ Kita 4 (odak: dino, hareket: clap, gorunur: heart)
+    Thank you for all your help,
+    Thank you for all your help,
+    Dino says, Thank you, friends!
+    Thank you for all your help!
+  ~ Kita 5 (odak: dino, hareket: dance, gorunur: gift)
+    Merry Christmas, my friends,
+    Merry Christmas, my friends,
+    Thank you, thank you, hooray!
+    Merry Christmas, my friends!
+- dino: Thank you, friends! We love you!  [hep birlikte: hug]
+
+- dino: Bye bye, friends! Merry Christmas!
+
+ETIKETLER: christmas morning song, sharing song for kids, taking turns song, thank you song for kids, christmas song for kids, christmas songs for toddlers, jingle bells for kids, snowman song, good manners for kids, nursery rhymes, toddler songs, preschool learning, kids cartoon, puppy lamb bunny duck, Thumpy Meadow
+HASHTAG: #SharingSong #KidsSongs #ThumpyMeadow
+DIL BASLIKLARI: es: Comparte tu Regalo, Perrito! Cancion de la Manana de Navidad | Thumpy Meadow | pt: Divida seu Presente, Cachorrinho! Cancao da Manha de Natal | Thumpy Meadow | tr: Hediyeni Paylas, Kopekcik! Yilbasi Sabahi Sarkisi | Thumpy Meadow | id: Ayo Berbagi Hadiah, Anak Anjing! Lagu Pagi Natal | Thumpy Meadow

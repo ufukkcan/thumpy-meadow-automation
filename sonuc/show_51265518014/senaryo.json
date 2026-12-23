@@ -1,0 +1,463 @@
+{
+  "title": "Sharing Song for Kids | Share Your Gift, Puppy! | Thumpy Meadow",
+  "title_phrases": [
+    "christmas morning song for kids",
+    "sharing song for kids",
+    "thank you song for kids",
+    "christmas songs for toddlers",
+    "taking turns song for kids"
+  ],
+  "title_rest": "Share Your Gift, Puppy!",
+  "description_intro": "On Christmas morning Dino and his friends open their gifts: Puppy learns to take turns with his new train, everyone helps Lamb open a big present and the friends make a warm gift for the snowman. Sing along with Puppy, Lamb, Bunny and Duck and say thank you!",
+  "learning_points": [
+    "Sharing and taking turns with toys",
+    "Working together to open a big gift",
+    "Giving a gift to make someone happy",
+    "Saying thank you",
+    "Christmas words: train, kite, gift, scarf, gloves"
+  ],
+  "tags": [
+    "christmas morning song",
+    "sharing song for kids",
+    "taking turns song",
+    "thank you song for kids",
+    "christmas song for kids",
+    "christmas songs for toddlers",
+    "jingle bells for kids",
+    "snowman song",
+    "good manners for kids",
+    "nursery rhymes",
+    "toddler songs",
+    "preschool learning",
+    "kids cartoon",
+    "puppy lamb bunny duck",
+    "Thumpy Meadow"
+  ],
+  "hashtags": [
+    "SharingSong",
+    "KidsSongs",
+    "ThumpyMeadow"
+  ],
+  "thumbnail_texts": [
+    "",
+    "",
+    ""
+  ],
+  "localizations": {
+    "es": {
+      "title": "Comparte tu Regalo, Perrito! Cancion de la Manana de Navidad | Thumpy Meadow",
+      "description": "En la manana de Navidad, Dino y sus amigos abren sus regalos: Perrito aprende a tomar turnos con su tren nuevo y todos ayudan a Corderito a abrir un regalo grande. Canta con Perrito, Corderito, Conejito y Patito y di gracias!"
+    },
+    "pt": {
+      "title": "Divida seu Presente, Cachorrinho! Cancao da Manha de Natal | Thumpy Meadow",
+      "description": "Na manha de Natal, Dino e seus amigos abrem os presentes: Cachorrinho aprende a esperar a vez com seu trem novo e todos ajudam Cordeirinho a abrir um presente grande. Cante com Cachorrinho, Cordeirinho, Coelhinho e Patinho e diga obrigado!"
+    },
+    "tr": {
+      "title": "Hediyeni Paylas, Kopekcik! Yilbasi Sabahi Sarkisi | Thumpy Meadow",
+      "description": "Yilbasi sabahi Dino ve arkadaslari hediyelerini aciyor: Kopek yeni trenini sirayla paylasmayi ogreniyor, herkes Kuzu'nun kocaman hediyesini acmasina yardim ediyor. Kopek, Kuzu, Tavsan ve Ordek ile birlikte soyle ve tesekkur et!"
+    },
+    "id": {
+      "title": "Ayo Berbagi Hadiah, Anak Anjing! Lagu Pagi Natal | Thumpy Meadow",
+      "description": "Di pagi Natal, Dino dan teman-temannya membuka hadiah: Anjing belajar bergiliran dengan kereta barunya dan semua membantu Domba membuka hadiah besar. Bernyanyilah bersama Anjing, Domba, Kelinci dan Bebek dan ucapkan terima kasih!"
+    }
+  },
+  "stories": [
+    {
+      "name": "Share Your Gift, Puppy!",
+      "song_title": "Taking Turns Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "london",
+      "cast": [
+        "puppy",
+        "bunny"
+      ],
+      "props": [
+        "christmas_tree",
+        "gift"
+      ],
+      "hook": [
+        {
+          "who": "puppy",
+          "say": "This is my train! Only mine!",
+          "feel": "happy",
+          "do": "jump"
+        },
+        {
+          "who": "bunny",
+          "say": "Can I play too?",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Puppy has a brand new train,",
+            "Round the big Christmas tree,",
+            "Puppy has a brand new train,",
+            "Only for me!"
+          ],
+          "focus": "puppy",
+          "do": "jump",
+          "feel": "happy",
+          "show": "train"
+        },
+        {
+          "lines": [
+            "Bunny wants to play with it,",
+            "Play with it, play with it,",
+            "Bunny asks, Can I play too?",
+            "Puppy says no."
+          ],
+          "focus": "bunny",
+          "do": "look",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Dino says, Let's take turns now,",
+            "Take turns now, take turns now,",
+            "You go first and then your friend,",
+            "Sharing is fun!"
+          ],
+          "focus": "dino",
+          "do": "point",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Puppy gives the train a push,",
+            "Bunny gets a turn now,",
+            "Round and round the little train,",
+            "Bunny is glad!"
+          ],
+          "focus": "puppy",
+          "do": "clap",
+          "feel": "happy",
+          "show": "train"
+        },
+        {
+          "lines": [
+            "Sharing toys on Christmas Day,",
+            "Christmas Day, Christmas Day,",
+            "Sharing toys on Christmas Day,",
+            "Merry Christmas!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy",
+          "show": "gift"
+        }
+      ],
+      "ending": {
+        "who": "bunny",
+        "say": "Yay! Thank you, Puppy!",
+        "feel": "neutral",
+        "do": "hug"
+      },
+      "trouble": {
+        "who": "bunny",
+        "look": "sad",
+        "until": 3
+      },
+      "next": "Oh! Whose big gift is that?"
+    },
+    {
+      "name": "Open the Gift, Lamb!",
+      "song_title": "Big Gift Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "jacques",
+      "cast": [
+        "lamb",
+        "duck"
+      ],
+      "props": [
+        "christmas_tree",
+        "gift"
+      ],
+      "hook": [
+        {
+          "who": "lamb",
+          "say": "Oh no! I can't open my big gift!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Big, big present! Big, big present!",
+            "Little Lamb pulls and pulls,",
+            "The bow is tight, the bow is tight, it will not go,",
+            "Oh no, what can she do?"
+          ],
+          "focus": "lamb",
+          "do": "look",
+          "feel": "sad",
+          "show": "gift"
+        },
+        {
+          "lines": [
+            "Duck says, Let me! Duck says, Let me!",
+            "Tug, tug, tug with her beak,",
+            "Pull it this way, pull it that way, it will not go,",
+            "Oh no, the bow is stuck!"
+          ],
+          "focus": "duck",
+          "do": "flap",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Dino thinks hard, Dino thinks hard,",
+            "What, oh what can we do?",
+            "Let us pull it all together, ready, set, pull!",
+            "Everybody pull now!"
+          ],
+          "focus": "dino",
+          "do": "think",
+          "feel": "think"
+        },
+        {
+          "lines": [
+            "Pop! It opens! Pop! It opens!",
+            "Look inside, look inside!",
+            "A kite, a pretty kite, a kite to fly up high,",
+            "Thank you, thank you, my friends!"
+          ],
+          "focus": "lamb",
+          "do": "jump",
+          "feel": "happy",
+          "show": "kite"
+        },
+        {
+          "lines": [
+            "Friends together, friends together,",
+            "We can help, we can help,",
+            "When a job is too hard, we do it together,",
+            "Merry Christmas, my friends!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "lamb",
+        "say": "Hooray! I love my kite!",
+        "feel": "neutral",
+        "do": "jump"
+      },
+      "trouble": {
+        "who": "lamb",
+        "look": "sad",
+        "until": 3
+      },
+      "next": "Look! The snowman looks so cold!"
+    },
+    {
+      "name": "Gift for the Snowman!",
+      "song_title": "Snowman Gift Song",
+      "place": "snow",
+      "weather": "snow",
+      "clears": false,
+      "melody": "jingle",
+      "cast": [
+        "duck",
+        "bunny"
+      ],
+      "props": [
+        "snowman"
+      ],
+      "hook": [
+        {
+          "who": "duck",
+          "say": "Oh no! The snowman is cold!",
+          "feel": "sad",
+          "do": "look"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Snowman in the snow,",
+            "He has no scarf and he has no hat,",
+            "Poor snowman is so cold!",
+            "Jingle bells, jingle bells,",
+            "Duck is sad to see,",
+            "Let us find a Christmas gift for him,",
+            "Something warm and new!"
+          ],
+          "focus": "duck",
+          "do": "look",
+          "feel": "sad"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Bunny hops away,",
+            "She comes back with something soft and warm,",
+            "Gloves and scarf, warm and red!",
+            "Jingle bells, jingle bells,",
+            "Wrap the gift up now,",
+            "Tie a ribbon round it, nice and neat,",
+            "Off we go, let's go!"
+          ],
+          "focus": "bunny",
+          "do": "run",
+          "feel": "happy",
+          "show": "gloves"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Here's a gift for you!",
+            "Duck puts on the scarf, and Bunny, gloves,",
+            "Now the snowman is warm!",
+            "Jingle bells, jingle bells,",
+            "Look, the snowman smiles!",
+            "All the friends are happy in the snow,",
+            "Merry Christmas, all!"
+          ],
+          "focus": "duck",
+          "do": "jump",
+          "feel": "happy",
+          "show": "scarf"
+        },
+        {
+          "lines": [
+            "Jingle bells, jingle bells,",
+            "Dancing in the snow,",
+            "Snowman, Duck and Bunny, round and round,",
+            "Oh, what a happy day!",
+            "Jingle bells, jingle bells,",
+            "Giving gifts is fun,",
+            "Giving makes your heart so warm inside,",
+            "Hip hip hip hooray!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy"
+        }
+      ],
+      "ending": {
+        "who": "duck",
+        "say": "Hooray! The snowman is warm now!",
+        "feel": "neutral",
+        "do": "dance"
+      },
+      "trouble": {
+        "who": "duck",
+        "look": "sad",
+        "until": 2
+      },
+      "next": "What do we say for our gifts?"
+    },
+    {
+      "name": "Thank You Party!",
+      "song_title": "Thank You Song",
+      "place": "home",
+      "weather": null,
+      "clears": false,
+      "melody": "farmer",
+      "cast": [
+        "puppy",
+        "lamb",
+        "bunny"
+      ],
+      "props": [
+        "christmas_tree",
+        "gift"
+      ],
+      "hook": [
+        {
+          "who": "dino",
+          "say": "Let's say thank you to our friends!",
+          "feel": "happy",
+          "do": "clap"
+        }
+      ],
+      "verses": [
+        {
+          "lines": [
+            "Thank you for the toy train,",
+            "Thank you for the toy train,",
+            "Puppy says, Thank you, friends!",
+            "Thank you for the toy train!"
+          ],
+          "focus": "puppy",
+          "do": "clap",
+          "feel": "happy",
+          "show": "train"
+        },
+        {
+          "lines": [
+            "Thank you for the big kite,",
+            "Thank you for the big kite,",
+            "Lamb says, Thank you, my friends!",
+            "Thank you for the big kite!"
+          ],
+          "focus": "lamb",
+          "do": "jump",
+          "feel": "happy",
+          "show": "kite"
+        },
+        {
+          "lines": [
+            "Thank you for my turn now,",
+            "Thank you for my turn now,",
+            "Bunny says, Thank you, friends!",
+            "Thank you for my turn now!"
+          ],
+          "focus": "bunny",
+          "do": "wave",
+          "feel": "happy"
+        },
+        {
+          "lines": [
+            "Thank you for all your help,",
+            "Thank you for all your help,",
+            "Dino says, Thank you, friends!",
+            "Thank you for all your help!"
+          ],
+          "focus": "dino",
+          "do": "clap",
+          "feel": "happy",
+          "show": "heart"
+        },
+        {
+          "lines": [
+            "Merry Christmas, my friends,",
+            "Merry Christmas, my friends,",
+            "Thank you, thank you, hooray!",
+            "Merry Christmas, my friends!"
+          ],
+          "focus": "dino",
+          "do": "dance",
+          "feel": "happy",
+          "show": "gift"
+        }
+      ],
+      "ending": {
+        "who": "dino",
+        "say": "Thank you, friends! We love you!",
+        "feel": "neutral",
+        "do": "hug"
+      }
+    }
+  ],
+  "goodbye": "Bye bye, friends! Merry Christmas!",
+  "song_issues": [],
+  "title_report": [
+    "Gercek aranan sorgu: 120 adet bulundu",
+    "Tekrar engeli atlandi (RSS okunamadi: HTTP Error 503: Service Unavailable)",
+    "- \"sharing song for kids\": ilk 10 medyan izlenme 6.2M, medyan abone 2.6M",
+    "- \"thank you song for kids\": ilk 10 medyan izlenme 14.5M, medyan abone 3.4M",
+    "SECILEN: \"sharing song for kids\" (gercek aranan, rekabet en dusuk)"
+  ]
+}
