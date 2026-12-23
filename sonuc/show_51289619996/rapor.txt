@@ -1,0 +1,8 @@
+Afis modu
+2026-12-21_christmas_tree: thumb_2026-12-21_christmas_tree_A.jpg, thumb_2026-12-21_christmas_tree_B.jpg, thumb_2026-12-21_christmas_tree_C.jpg
+2026-12-23_christmas_morning: thumb_2026-12-23_christmas_morning_A.jpg, thumb_2026-12-23_christmas_morning_B.jpg, thumb_2026-12-23_christmas_morning_C.jpg
+2026-12-25_boo_boo: thumb_2026-12-25_boo_boo_A.jpg, thumb_2026-12-25_boo_boo_B.jpg, thumb_2026-12-25_boo_boo_C.jpg
+2026-12-27_bath_time: thumb_2026-12-27_bath_time_A.jpg, thumb_2026-12-27_bath_time_B.jpg, thumb_2026-12-27_bath_time_C.jpg
+2026-12-29_yummy_carrot: thumb_2026-12-29_yummy_carrot_A.jpg, thumb_2026-12-29_yummy_carrot_B.jpg, thumb_2026-12-29_yummy_carrot_C.jpg
+2026-12-31_who_says_moo: thumb_2026-12-31_who_says_moo_A.jpg, thumb_2026-12-31_who_says_moo_B.jpg, thumb_2026-12-31_who_says_moo_C.jpg
+2027-01-02_all_aboard: thumb_2027-01-02_all_aboard_A.jpg, thumb_2027-01-02_all_aboard_B.jpg, thumb_2027-01-02_all_aboard_C.jpg
