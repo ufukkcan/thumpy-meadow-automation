@@ -87,7 +87,12 @@ def _finish(surf, path, night, vignette=True):
 # Sahne yok: doygun tek renk zemin + yarim ton noktalar; karakterler + dev obje kalin beyaz kesim kenari ve
 # golgeyle "kagittan kesilmis cikartma". Afis = video kurali (A12): yalnizca bolumdeki karakter, sorun ve obje.
 BG = {"yellow": [rgb(255, 232, 80), rgb(255, 170, 40)], "blue": [rgb(120, 210, 255), rgb(40, 110, 230)],
-      "pink": [rgb(255, 170, 205), rgb(240, 80, 140)]}
+      "pink": [rgb(255, 170, 205), rgb(240, 80, 140)], "green": [rgb(170, 240, 120), rgb(40, 170, 80)],
+      "purple": [rgb(205, 170, 255), rgb(120, 70, 220)], "orange": [rgb(255, 200, 120), rgb(245, 110, 40)],
+      "teal": [rgb(130, 240, 225), rgb(20, 160, 160)], "red": [rgb(255, 150, 140), rgb(220, 50, 60)]}
+# Afis tekilligi (12-22, kullanici: "her videoda farkli thumbnail"): sabit sari/mavi/pembe + ayni yerlesim iki
+# bolumde piksel ayni afis uretti (V0-xnR346pU = 6ynazdArqok). Zemin rengi ve yon bolume ozgu secilir.
+PALETTE = ("yellow", "blue", "pink", "green", "purple", "orange", "teal", "red")
 
 
 def _layer(fn):
@@ -158,14 +163,19 @@ def _hero(S):
 
 
 def _prop(S, xmas):
-    names = [p for p in S.all_props if p not in {"christmas_tree", "pine", "house", "snowman"}]
+    """Afisteki dev obje: hikayenin kendi objesi (props, yoksa kitalarda gosterilen). Hikayede obje yoksa None:
+    uydurma yedek yok (eskiden 'star'/'umbrella' -> hikayede olmayan obje, A12 ihlali)."""
+    big = {"christmas_tree", "pine", "house", "snowman"}
+    shown = [x[1] for x in getattr(S, "shows", [])]
+    names = [p for p in list(S.all_props) + shown if p not in big]
     if "bell" in S.all_props or (xmas and S.melody == "jingle"):
         return "bell"
-    return names[0] if names else ("bell" if xmas else ("umbrella" if S.weather == "rain" else "star"))
+    return names[0] if names else None
 
 
-def problem(S, path, spr, xmas, word=None, bg="yellow"):
-    """Sorun ani (cikartma): sasirmis Dino + sorundaki hayvan + dev obje; Noel'de sarki adi (obje yerine)."""
+def problem(S, path, spr, xmas, word=None, bg="yellow", mirror=False):
+    """Sorun ani (cikartma): sasirmis Dino + sorundaki hayvan + dev obje; Noel'de sarki adi (obje yerine).
+    mirror: figurler aynalanir (Dino sagda, hayvan solda); yazi ve logo yerinde kalir (yazi varken aynalanmaz)."""
     surf = r.new_surface()
     c = surf.getCanvas()
     sticker_bg(c, BG[bg])
@@ -174,7 +184,10 @@ def problem(S, path, spr, xmas, word=None, bg="yellow"):
     prop = "snowflake" if look == "stuck" and snowy else _prop(S, xmas)
 
     def fig(k):
-        if not word:                                    # dev obje sag ustte, kahramanin arkasinda kalmaz
+        if mirror and not word:
+            k.translate(W, 0)
+            k.scale(-1, 1)
+        if prop and not word:                           # dev obje sag ustte, kahramanin arkasinda kalmaz
             spr.draw(k, prop, 1720, 250, 420, rot=14)
         r.dino(k, 680, 600, s=2.6, expr="surprised", mouth=1.0, arms=(140, 150), look=1.0, hat=xmas)
         if word:                                        # yazi sag ustte: kahraman biraz kucuk ve asagida
@@ -199,7 +212,8 @@ def trio(S, path, spr, xmas, bg="blue"):
     big = "christmas_tree" if xmas else _prop(S, xmas)
 
     def fig(k):
-        spr.draw(k, big, 1640, 330, 560, rot=8)            # sag ustte: Dino'nun arkasinda kaybolmaz
+        if big:
+            spr.draw(k, big, 1640, 330, 560, rot=8)        # sag ustte: Dino'nun arkasinda kaybolmaz
         for name, x, arms in ((pals[0], 360, (150, 90)), (pals[1], 1580, (90, 150))):
             cr.draw(k, name, x, 1110, s=2.0, t=0.0, expr="happy", talk=0.95, blink=0.0, arms=arms, hat=xmas)
         r.dino(k, 960, 680, s=2.4, mouth=1.0, excited=True, arms=(150, 150), hat=xmas)
@@ -208,18 +222,30 @@ def trio(S, path, spr, xmas, bg="blue"):
     return _finish(surf, path, False, vignette=False)
 
 
+def ep_style(P):
+    """Bolume ozgu (deterministik) zemin renkleri ve yon: A, B, C uc farkli renk; C, A'nin tersi yonde."""
+    import zlib
+    key = (P.title or "") + "|" + "|".join(S.name for S in P.stories)
+    h = zlib.crc32(key.encode("utf-8"))
+    i = h % len(PALETTE)
+    cols = [PALETTE[(i + d) % len(PALETTE)] for d in (0, 3, 6)]
+    mirror = bool((h >> 3) & 1)                           # renk h%8 (bit 0-2); yon bagimsiz bit 3
+    return cols, mirror
+
+
 def make_three(P, out_prefix):
-    """v3 cikartma: A (yuklenen) = 1. hikayenin sorun ani, sari (Noel'de sarki adi); B = nese, mavi;
-    C = 2. hikayenin sorun ani, pembe. Donus: ([yol x3], telefon_onizleme_yolu)."""
+    """v3 cikartma: A (yuklenen) = 1. hikayenin sorun ani (Noel'de sarki adi); B = nese; C = 2. hikayenin sorun
+    ani. Renk/yon bolume ozgu (ep_style). Donus: ([yol x3], telefon_onizleme_yolu)."""
     spr = r.Sprites(outline=14)
     st = P.stories
     ep_x = is_xmas(st)
     s0, s1 = st[0], st[1 % len(st)]
     x0, x1 = ep_x and _story_xmas(s0), ep_x and _story_xmas(s1)   # yalnizca gosterilen hikaye Noel ise
     paths = [f"{out_prefix}_{k}.jpg" for k in "ABC"]
-    ims = [problem(s0, paths[0], spr, x0, word=SONG_WORD.get(s0.melody) if x0 else None, bg="yellow"),
-           trio(s0, paths[1], spr, x0, bg="blue"),
-           problem(s1, paths[2], spr, x1, bg="pink")]
+    cols, mir = ep_style(P)
+    ims = [problem(s0, paths[0], spr, x0, word=SONG_WORD.get(s0.melody) if x0 else None, bg=cols[0], mirror=mir),
+           trio(s0, paths[1], spr, x0, bg=cols[1]),
+           problem(s1, paths[2], spr, x1, bg=cols[2], mirror=not mir)]
     prev = Image.new("RGB", (3 * 220, 128), "white")
     for k, im in enumerate(ims):
         prev.paste(im.resize((210, 118), Image.LANCZOS), (5 + k * 220, 5))
