@@ -1,0 +1,20 @@
+Ham hikaye senaryosu dosyadan (API'siz): senaryo/2027-01-02_all_aboard.json
+Sarki sorunlari: []
+Baslik: Choo Choo Train Song | All Aboard, Puppy! | Thumpy Meadow
+Gercek aranan sorgu: 120 adet bulundu
+- "choo choo train song": ilk 10 medyan izlenme 30.7M, medyan abone 3.9M
+SECILEN: "choo choo train song" (gercek aranan, rekabet en dusuk)
+Tahmini sure: 9.75 dk
+cow (BigSoundBank #2383): 1 cagri, sureler 1.52
+duck (BigSoundBank #0276): 6 cagri, sureler 0.47, 0.27, 0.34, 0.30, 0.28, 0.30
+dog (BigSoundBank #2352): 1 cagri, sureler 0.26
+cat (BigSoundBank #1890): 1 cagri, sureler 0.40
+sheep (BigSoundBank #2343): 1 cagri, sureler 0.57
+rooster (BigSoundBank #0283): 1 cagri, sureler 2.16
+horse (BigSoundBank #0863): 1 cagri, sureler 0.87
+frog (BigSoundBank #0819): 6 cagri, sureler 0.31, 0.32, 0.32, 0.28, 0.26, 0.31
+chick (BigSoundBank #0430): 6 cagri, sureler 0.23, 0.25, 0.25, 0.25, 0.26, 0.25
+owl (BigSoundBank #1763): 1 cagri, sureler 1.00
+bird (BigSoundBank #1667): 1 cagri, sureler 0.47
+Uretim: 69.3 dk; gercek sure 9.64 dk (tahmin 9.75)
+Bolumler: 0:00 All Aboard, Puppy! | 2:21 Ride the Bike, Kitten! | 4:23 Row the Boat, Duck! | 6:42 Beep Beep Party!

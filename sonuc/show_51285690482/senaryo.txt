@@ -1,0 +1,153 @@
+BASLIK: Choo Choo Train Song | All Aboard, Puppy! | Thumpy Meadow
+BASLIK OLCUMU:
+Gercek aranan sorgu: 120 adet bulundu
+- "choo choo train song": ilk 10 medyan izlenme 30.7M, medyan abone 3.9M
+SECILEN: "choo choo train song" (gercek aranan, rekabet en dusuk)
+Tahmini sure: ~9.8 dakika
+Hikaye sayisi: 4
+
+=== Hikaye 1: All Aboard, Puppy! -- yer: meadow, melodi: Frere Jacques, kadro: Dino + puppy, bunny ===
+  [sahnede: train]
+  [sorunda: puppy (sad), 4. kitada kurtulur]
+- puppy: Oh no! The train is leaving without me!
+  ~ Kita 1 (odak: dino, hareket: point, gorunur: train)
+    There it goes, there it goes, choo choo!
+    Big red train, big red train,
+    All aboard, all aboard, friends are on the big train!
+    But where is Puppy now?
+  ~ Kita 2 (odak: puppy, hareket: run)
+    Puppy runs to catch the train now,
+    Wait for me! Wait for me!
+    But the train is going, going, far, far away!
+    Oh no! Puppy is sad!
+  ~ Kita 3 (odak: bunny, hareket: wave)
+    Bunny sees him from the window,
+    Stop the train! Stop the train!
+    Puppy is still waiting, let's go back and get him!
+    Toot, toot, toot! Let's go back!
+  ~ Kita 4 (odak: dino, hareket: point, gorunur: train)
+    Back it comes, back it comes, choo choo!
+    Here you are! Hop on board!
+    Puppy hops on and says, Thank you, my friend Bunny!
+    Choo, choo, choo, hip hooray!
+  ~ Kita 5 (odak: puppy, hareket: dance)
+    Riding on the train together,
+    Choo choo choo, choo choo choo,
+    Up the hill and through the tunnel, off we go now!
+    Toot toot toot, choo choo choo!
+- puppy: Woof! Thank you for waiting for me!  [hep birlikte: jump]
+- dino: Oh! Who has a new bike?  (siradaki hikayenin ipucu)
+
+=== Hikaye 2: Ride the Bike, Kitten! -- yer: forest, melodi: Mary Had a Little Lamb, kadro: Dino + kitten, lamb ===
+  [sahnede: bicycle, bell]
+  [sorunda: kitten (scared), 4. kitada kurtulur]
+- kitten: A new bike! But what if I fall down?
+  ~ Kita 1 (odak: kitten, hareket: look, gorunur: bicycle)
+    Kitten has a brand new bike,
+    Brand new bike, brand new bike,
+    But Kitten is too scared to ride,
+    What if I fall down?
+  ~ Kita 2 (odak: kitten, hareket: shiver)
+    Wobble, wobble, here we go,
+    Here we go, here we go,
+    Oops! Kitten tips from side to side,
+    Help me, please, help me!
+  ~ Kita 3 (odak: lamb, hareket: hug)
+    Lamb says, I will hold your bike,
+    Hold your bike, hold your bike,
+    Push the pedals, slow and steady,
+    I'm right here with you!
+  ~ Kita 4 (odak: kitten, hareket: run, gorunur: bell)
+    Look at Kitten, she can ride!
+    She can ride, she can ride,
+    Lamb lets go and Kitten zooms off!
+    Ring, ring, ring, hooray!
+  ~ Kita 5 (odak: kitten, hareket: dance)
+    Try again, you can do it,
+    Yes, yes, you can do it,
+    Little by little, you will learn,
+    Kitten rides, hooray!
+- kitten: Ring ring! I can ride my bike!  [hep birlikte: jump]
+- dino: Oh! Who wants to cross the pond?  (siradaki hikayenin ipucu)
+
+=== Hikaye 3: Row the Boat, Duck! -- yer: pond, melodi: Twinkle Twinkle, kadro: Dino + chick, duck ===
+  [sahnede: boat]
+  [sorunda: chick (sad), 3. kitada kurtulur]
+- chick: I want to play over there, but I can not swim!
+  ~ Kita 1 (odak: chick, hareket: look)
+    Little Chick wants to go play,
+    On the other side today,
+    But the pond is big and wide,
+    How can Chick get to the side?
+    Little Chick can't swim, oh no!
+    Who can help the Chick to go?
+  ~ Kita 2 (odak: duck, hareket: flap, gorunur: boat)
+    Duck says, Quack! I have a boat!
+    Come aboard and we will float!
+    Chick hops in and holds on tight,
+    Everybody sit just right!
+    Duck says, Quack! I have a boat!
+    Come aboard and we will float!
+  ~ Kita 3 (odak: dino, hareket: wave, gorunur: boat)
+    Row, row, row across the pond,
+    Gently, gently, on and on,
+    Splash, splash, little fishes play,
+    Chick says, What a happy day!
+    Row, row, row across the pond,
+    Look, we're almost there! Go on!
+  ~ Kita 4 (odak: chick, hareket: dance)
+    Here we are, the other side,
+    Thank you, Duck, for such a ride!
+    Now we play and run and hop,
+    Chick is happy, hip hip hop!
+    Here we are, the other side,
+    Thank you, Duck, for such a ride!
+- chick: Peep peep! Thank you, Duck!  [hep birlikte: jump]
+- dino: Let's all go for a ride!  (siradaki hikayenin ipucu)
+
+=== Hikaye 4: Beep Beep Party! -- yer: farm, melodi: Old MacDonald, kadro: Dino + cow, piglet, bunny ===
+  [sahnede: car, tractor]
+- dino: Let's all go for a ride! Beep beep!
+  ~ Kita 1 (odak: dino, hareket: march, gorunur: car)
+    Dino drives a little car,
+    E I E I O
+    And on the road it goes beep beep,
+    E I E I O
+    With a beep beep here and a beep beep there,
+    Here a beep, there a beep, everywhere a beep beep,
+    Dino drives a little car,
+    E I E I O
+  ~ Kita 2 (odak: cow, hareket: march, gorunur: tractor)
+    Cow is on the big tractor,
+    E I E I O
+    And on the farm it goes putt putt,
+    E I E I O
+    With a putt putt here and a putt putt there,
+    Here a putt, there a putt, everywhere a putt putt,
+    Cow is on the big tractor,
+    E I E I O
+  ~ Kita 3 (odak: piglet, hareket: jump, gorunur: train)
+    Piglet rides the choo choo train,
+    E I E I O
+    And on the tracks it goes choo choo,
+    E I E I O
+    With a choo choo here and a choo choo there,
+    Here a choo, there a choo, everywhere a choo choo,
+    Piglet rides the choo choo train,
+    E I E I O
+  ~ Kita 4 (odak: bunny, hareket: dance)
+    All the friends go for a ride,
+    E I E I O
+    And off we go with zoom, zoom, zoom,
+    E I E I O
+    With a zoom zoom here and a zoom zoom there,
+    Here a zoom, there a zoom, everywhere a zoom zoom,
+    Beep beep! Choo choo! Hip hooray!
+    E I E I O
+- dino: Hooray! What a fun ride!  [hep birlikte: hug]
+
+- dino: Bye bye, friends! See you next time!
+
+ETIKETLER: train song, choo choo train, vehicles song for kids, transportation song, car song, tractor song, bicycle song, boat song, toddler songs, nursery rhymes, preschool learning, frere jacques, old macdonald, kids cartoon, puppy kitten duck chick, Thumpy Meadow
+HASHTAG: #TrainSong #KidsSongs #ThumpyMeadow
+DIL BASLIKLARI: es: Todos a Bordo, Perrito! Cancion del Tren Chu Chu | Thumpy Meadow | pt: Todos a Bordo, Cachorrinho! Musica do Trem Piui | Thumpy Meadow | tr: Herkes Trene, Kopek! Cuf Cuf Tren Sarkisi | Thumpy Meadow | id: Ayo Naik, Anjing! Lagu Kereta Tut Tut | Thumpy Meadow
