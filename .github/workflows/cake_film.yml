@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   ciz:
-    runs-on: windows-latest              # yazi tipi (Arial Black) onaylanan videodakiyle ayni olsun
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: true
@@ -24,22 +24,20 @@ jobs:
         aralik: ["0 30", "30 58", "58 95", "95 121", "121 145", "145 170"]
     env:
       PYTHONIOENCODING: utf-8
-      PYTHONPATH: ${{ github.workspace }}\cake_film;${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/cake_film:${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1
       - run: pip install -q av==19.1.0 numpy==2.5.5 pillow==13.0.0 skia-python==144.1
-      - name: Yazi tipi
-        working-directory: cake_film
-        run: python -c "import film; n = film.TF.getFamilyName(); print(n); assert n == 'Arial Black', n"
       - name: Ciz
         shell: bash
         working-directory: cake_film
         run: |
           mkdir -p parca
-          python bolum.py render parca ${{ matrix.aralik }}
+          python bolum.py render parca ${{ matrix.aralik }} 2>&1 | tee ../log.txt || { echo "::error title=cizim::$(tail -n 6 ../log.txt | tr '\n' ' ')"; exit 1; }
           ls parca | wc -l
       - name: Parca adi
         id: ad
@@ -55,16 +53,17 @@ jobs:
 
   birlestir:
     needs: ciz
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
       PYTHONIOENCODING: utf-8
-      PYTHONPATH: ${{ github.workspace }}\cake_film;${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/cake_film:${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libfontconfig1
       - run: pip install -q av==19.1.0 numpy==2.5.5 pillow==13.0.0 skia-python==144.1
       - uses: actions/download-artifact@v4
         with:
@@ -73,7 +72,10 @@ jobs:
           merge-multiple: true
       - name: Birlestir ve onaylanan videoyla karsilastir
         working-directory: cake_film
-        run: python birlestir.py parca film.mp4
+        shell: bash
+        run: |
+          python birlestir.py parca film.mp4 2>&1 | tee ../log.txt || { echo "::error title=karsilastirma::$(tail -n 6 ../log.txt | tr '\n' ' ')"; exit 1; }
+          echo "::notice title=karsilastirma::$(tail -n 3 ../log.txt | tr '\n' ' ')"
       - uses: actions/upload-artifact@v4
         with:
           name: film

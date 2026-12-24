@@ -9,7 +9,19 @@ from toon import C, fill, pen, ov, path, part, lerp, cl, ease, out, back, seg, w
 
 W, H, FPS, VR = 1920, 1080, 24, 10
 rnd = lambda k, s=0: random.Random(k * 7919 + s * 104729).random()
-TF = skia.Typeface("Arial Black", skia.FontStyle.Bold())
+TF = None
+import json
+from pathlib import Path
+_Y = {k: (w, path(*[tuple(q) for q in p if q[0] != "Z"], close=False)) for k, (w, p) in json.loads((Path(__file__).parent / "yazilar.json").read_text(encoding="utf-8")).items()}
+
+
+class Yazi:
+    """hazir yazi sekilleri (yazi tipi gerekmez)"""
+    def __init__(s, _, z): s.z = z
+    def measureText(s, x): return _Y[x][0] * s.z / 100
+
+    def ciz(s, c, x, X, Y, p):
+        q = skia.Path(_Y[x][1]); q.transform(skia.Matrix().setScale(s.z / 100, s.z / 100)); q.offset(X, Y); c.drawPath(q, p)
 
 
 def grad(y0, y1, *cols):
@@ -206,11 +218,11 @@ def word(c, s, x, y, size, col, line=0x5a1f4a, rot=0, w=26):
     c.save()
     c.translate(x, y)
     c.rotate(rot)
-    f = skia.Font(TF, size)
+    f = Yazi(TF, size)
     tw = f.measureText(s)
-    c.drawString(s, -tw / 2 + 8, size * .36 + 10, f, pen(C(line), w))
-    c.drawString(s, -tw / 2, size * .36, f, pen(C(line), w))
-    c.drawString(s, -tw / 2, size * .36, f, fill(C(col)))
+    f.ciz(c, s, -tw / 2 + 8, size * .36 + 10, pen(C(line), w))
+    f.ciz(c, s, -tw / 2, size * .36, pen(C(line), w))
+    f.ciz(c, s, -tw / 2, size * .36, fill(C(col)))
     c.restore()
 
 

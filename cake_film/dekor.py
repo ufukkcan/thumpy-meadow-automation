@@ -5,7 +5,7 @@ import skia
 import toon as T
 from toon import C, fill, pen, ov, path, part, lerp, cl, ease, out, back, seg, wob, blend, EXP as E
 from film import (W, H, FPS, rnd, grad, sky, sun, cloud, hills, hy, tree, strip, grass, path_road, fence, flags, balloon, cottage,
-                  dust, speed, burst, rays, word, confetti, cam, ride, w_yol, w_tepe, w_momo, flowerbed, fg, BAHCE, TARLA, CAMAS, lerp2, sock, shorts, TF)
+                  dust, speed, burst, rays, word, confetti, cam, ride, w_yol, w_tepe, w_momo, flowerbed, fg, BAHCE, TARLA, CAMAS, lerp2, sock, shorts, TF, Yazi)
 
 P2 = math.pi * 2
 E = {**E, "duz": dict(smile=.35, op=0, low=0, lid=0), "gul": dict(smile=1, op=.7, low=.3, browh=10), "merak": dict(smile=.15, op=0, big=1.08, browh=14, brow=-6),
@@ -158,9 +158,9 @@ def abone(c, x, y, s=1.0, bas=0.0, parla=0):
         c.drawPath(rr(-196, -62, 196, 50, 52), fill(C(0xfff3a8), .5 * parla))
     part(c, rr(-182, -48, 182, 36, 40), C(0xff2d3f), C(0xd8182e), ln, 8, (0, 10))
     c.drawPath(rr(-150, -38, 60, -26, 6), fill(C(0xffffff), .55))
-    f = skia.Font(TF, 48)
+    f = Yazi(TF, 48)
     t = "SUBSCRIBE"
-    c.drawString(t, -f.measureText(t) / 2, 13, f, fill(C(0xffffff)))
+    f.ciz(c, t, -f.measureText(t) / 2, 13, fill(C(0xffffff)))
     c.restore(); c.restore()
 
 
@@ -210,8 +210,8 @@ def kirik(c, x, y, s=1.0, ak=1.0):
 def un(c, x, y, s=1.0, rot=0):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     part(c, path(("M", -60, 0), ("L", -66, -130), ("Q", -30, -146, 0, -132), ("Q", 30, -146, 66, -130), ("L", 60, 0)), C(0xf7e3bd), C(0xe0c391), C(0x7a5a3a), 6, (12, 4))
-    f = skia.Font(TF, 34)
-    c.drawString("FLOUR", -f.measureText("FLOUR") / 2, -54, f, fill(C(0x7a5a3a)))
+    f = Yazi(TF, 34)
+    f.ciz(c, "FLOUR", -f.measureText("FLOUR") / 2, -54, fill(C(0x7a5a3a)))
     c.restore()
 
 
@@ -263,8 +263,8 @@ def kahkaha(c, x, y, f, s=1.0):
         a = -.9 + .9 * k
         u = (f * .09 + k * .33) % 1
         c.save(); c.translate(x + 150 * s * math.sin(a) * (1 + .5 * u), y - 210 * s - 90 * s * u * math.cos(a)); c.rotate(math.degrees(a) * .6)
-        fo = skia.Font(TF, 50 * s)
-        c.drawString("hee!", -50 * s, 0, fo, pen(C(0x43276e), 12 * s)); c.drawString("hee!", -50 * s, 0, fo, fill(C(0xffffff)))
+        fo = Yazi(TF, 50 * s)
+        fo.ciz(c, "hee!", -50 * s, 0, pen(C(0x43276e), 12 * s)); fo.ciz(c, "hee!", -50 * s, 0, fill(C(0xffffff)))
         c.restore()
 
 
