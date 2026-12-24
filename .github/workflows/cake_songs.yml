@@ -1,0 +1,47 @@
+name: H21 sarki vokalleri (yukleme YOK)
+
+# Yalnizca runaway-cake dalina bu dosyalar push edilince calisir. YouTube/Telegram'a dokunmaz, secret kullanmaz.
+# Sonuc ayni dala sonuc/ses/ altina yazilir. Ses bankasi repoya/artifact'a konmaz (ToU), yalniz actions/cache.
+on:
+  push:
+    branches: [runaway-cake]
+    paths: ["cake_songs.py", "cake_songs.json", ".github/workflows/cake_songs.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Bagimliliklar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt -r requirements-vocal.txt
+          pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Ses bankasi (ASLA artifact yapilmaz -- ToU)
+        uses: actions/cache@v4
+        with:
+          path: voicebank_cache/hanami_v1.0.zip
+          key: hanami-diffsinger-v1.0
+      - name: BigVGAN agirliklari
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: bigvgan-v2-44k-95a9d1d
+      - name: Vokaller
+        run: python -X faulthandler cake_songs.py
+      - name: Sonucu dala yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sonuc/ses
+          git commit -q -m "H21 sarki vokalleri"
+          git push -q origin HEAD:runaway-cake

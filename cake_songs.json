@@ -1,0 +1,142 @@
+[
+ {
+  "ad": "mix",
+  "key": "jacques",
+  "bpm": 120,
+  "ses": "Root",
+  "kitalar": [
+   [
+    "Mix the batter, mix the batter",
+    "Stir, stir, stir! Stir, stir, stir!",
+    "Sprinkle in the sugar, sprinkle in the sugar",
+    "Yum, yum, yum! Yum, yum, yum!"
+   ],
+   [
+    "Crack the egg now, crack the egg now",
+    "Oops, oops, oops! Oops, oops, oops!",
+    "Egg is on your big nose, egg is on your big nose",
+    "Wipe, wipe, wipe! Wipe, wipe, wipe!"
+   ],
+   [
+    "Keep it quiet, keep it quiet",
+    "Tip, tip, toe! Tip, tip, toe!",
+    "Momo must not see it, Momo must not see it",
+    "Here we go! Here we go!"
+   ]
+  ]
+ },
+ {
+  "ad": "stop",
+  "key": "farmer",
+  "bpm": 144,
+  "ses": "Root",
+  "kitalar": [
+   [
+    "The cake is rolling down",
+    "The cake is rolling down",
+    "Stop, stop, oh stop that cake!",
+    "The cake is rolling down"
+   ],
+   [
+    "It's rolling past the socks",
+    "It's rolling past the socks",
+    "Stop, stop, oh stop that cake!",
+    "It's rolling past the socks"
+   ],
+   [
+    "It's rolling through the mud",
+    "It's rolling through the mud",
+    "Stop, stop, oh stop that cake!",
+    "It's rolling through the mud"
+   ],
+   [
+    "It's rolling on the bridge",
+    "It's rolling on the bridge",
+    "Stop, stop, oh stop that cake!",
+    "It's rolling on the bridge"
+   ]
+  ]
+ },
+ {
+  "ad": "box",
+  "key": "mary",
+  "bpm": 126,
+  "ses": "Root",
+  "kitalar": [
+   [
+    "There's a box that hops around",
+    "Hop, hop, hop! Hop, hop, hop!",
+    "There's a box that hops and giggles",
+    "What is in the box?"
+   ],
+   [
+    "Now it's hiding in the tree",
+    "Hop, hop, hop! Hop, hop, hop!",
+    "Now it's hiding, now it's jumping",
+    "What is in the box?"
+   ],
+   [
+    "Now it's dancing on the roof",
+    "Hop, hop, hop! Hop, hop, hop!",
+    "Catch it, Thumpy! Catch it, Momo!",
+    "What is in the box?"
+   ]
+  ]
+ },
+ {
+  "ad": "up",
+  "key": "twinkle",
+  "bpm": 100,
+  "ses": "Nectar",
+  "kitalar": [
+   [
+    "Up, up, up and up we go",
+    "See the meadow down below",
+    "Little house and little tree",
+    "Little friends who wave to me",
+    "Up, up, up and up we go",
+    "See the meadow down below"
+   ],
+   [
+    "Pop, pop, pop and down we go",
+    "Soft and light and nice and slow",
+    "Hold my wing and hold on tight",
+    "We'll be home before the night",
+    "Pop, pop, pop and down we go",
+    "Friends are waiting down below"
+   ]
+  ]
+ },
+ {
+  "ad": "best",
+  "key": "london",
+  "bpm": 132,
+  "ses": "Root",
+  "kitalar": [
+   [
+    "Thumpy, Thumpy, jump up high",
+    "Jump up high, jump up high",
+    "Thumpy, Thumpy, jump up high",
+    "Best cake ever!"
+   ],
+   [
+    "Little Pip, now flap your wings",
+    "Flap your wings, flap your wings",
+    "Little Pip, now flap your wings",
+    "Best cake ever!"
+   ],
+   [
+    "Momo, Momo, turn around",
+    "Turn around, turn around",
+    "Momo, Momo, turn around",
+    "Best cake ever!"
+   ],
+   [
+    "Everybody, jump, jump, jump",
+    "Jump, jump, jump! Jump, jump, jump!",
+    "Everybody, jump, jump, jump",
+    "Best day ever!"
+   ]
+  ]
+ }
+]
