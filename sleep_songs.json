@@ -1,0 +1,21 @@
+[
+ {"ad":"pajama","bpm":132,"ses":"Root","key":"mulberry","hece":[8,6,8,7],"kitalar":[
+  ["This is the way I brush my teeth","Brush my teeth, brush my teeth","This is the way I brush my teeth","At my pajama party"],
+  ["This is the way I wash my face","Wash my face, wash my face","This is the way I wash my face","At my pajama party"],
+  ["This is the way I dance in socks","Dance in socks, dance in socks","This is the way I dance in socks","At my pajama party"]]},
+ {"ad":"cant","bpm":108,"ses":"Root","key":"jacques","hece":[8,6,12,6],"kitalar":[
+  ["I can't sleep now, I can't sleep now","Toss and turn, toss and turn","Pillow on my belly, pillow on my belly","Still awake! Still awake!"],
+  ["Count the sheep now, count the sheep now","One, one, one! One, one, one!","There is only Momo, there is only Momo","That's no fun! That's no fun!"],
+  ["Are you sleeping? Are you sleeping?","Blip says snore! Blip says snore!","Something's on the wall now, something's on the wall now","What is that? What is that?"]]},
+ {"ad":"pop","bpm":126,"ses":"Root","key":"weasel","hece":[8,6,7,5],"kitalar":[
+  ["Something's standing next to the wall","Very big and hairy","Tip and toe and tip and toe","Pop! It's a big coat!"],
+  ["Something's hiding under the bed","It has shiny eyes now","Tip and toe and tip and toe","Pop! Bunny slippers!"],
+  ["Something's cooking, who can it be?","Clank and clank and bubble","Tip and toe and tip and toe","Pop! Blip is snoring!"]]},
+ {"ad":"brave","bpm":120,"ses":"Root","key":"london","hece":[7,6,7,4],"kitalar":[
+  ["Hold my hand, we're not alone","Not alone, not alone","Hold my hand, we're not alone","Brave together!"],
+  ["I am scared, but I can go","I can go, I can go","I am scared, but I can go","Brave together!"],
+  ["Big feet, small feet, all of us","All of us, all of us","Big feet, small feet, all of us","Brave together!"]]},
+ {"ad":"light","bpm":92,"ses":"Root","key":"twinkle","hece":[7,7,7,7,7,7],"kitalar":[
+  ["Little light, shine in the night","Warm and soft and small and bright","Moon is up and stars are near","All your friends are sleeping here","Little light, shine in the night","Close your eyes and sleep, good night"],
+  ["Big ones can be frightened too","Hold my hand, I'll stay with you","Dark is just the day asleep","Stars are lamps the night will keep","Little light, shine in the night","Close your eyes and sleep, good night"]]}
+]

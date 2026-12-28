@@ -121,6 +121,31 @@ MELODIES = {
         "chords": [[F, F, F, F], [C, C, F, F], [F, (58, 62, 65), F, F], [C, C, F, F]],
         "bpm": 120,
     },
+    # Here We Go Round the Mulberry Bush -- ezgi 18. yy ("Nancy Dawson"), soz Halliwell 1840'lar. F majorde.
+    # Nota: Wikipedia'daki 6/8 yazimi; noktali dortluk = 2 vurus.
+    "mulberry": {
+        "name": "Mulberry Bush melody",
+        "lines": [
+            [(65, 1), (65, 0.5), (65, 0.5), (65, 1.5), (69, 0.5), (72, 1.5), (69, 0.5), (65, 2)],
+            [(67, 1.5), (67, 0.5), (67, 2), (64, 1.5), (62, 0.5), (60, 2)],
+            [(65, 1), (65, 0.5), (65, 0.5), (65, 1.5), (69, 0.5), (72, 1.5), (69, 0.5), (65, 2)],
+            [(67, 1), (67, 0.5), (67, 0.5), (60, 1.5), (60, 0.5), (65, 2), (65, 2)],
+        ],
+        "chords": [[F, F, F, F], [C, C, C, C], [F, F, F, F], [C, C, F, F]],
+        "bpm": 132,
+    },
+    # Pop Goes the Weasel -- 1853 (British Library, Library of Congress notalari). C majorde.
+    "weasel": {
+        "name": "Pop Goes the Weasel melody",
+        "lines": [
+            [(60, 1.5), (60, 0.5), (62, 1.5), (62, 0.5), (64, 1), (67, 0.5), (64, 0.5), (60, 2)],
+            [(60, 1.5), (60, 0.5), (62, 1.5), (62, 0.5), (64, 2), (60, 2)],
+            [(60, 1.5), (60, 0.5), (62, 1.5), (62, 0.5), (64, 1.5), (64, 0.5), (60, 2)],
+            [(69, 2), (62, 1.5), (65, 0.5), (64, 2), (60, 2)],
+        ],
+        "chords": [[C, G, C, C], [C, G, C, C], [C, G, C, C], [F, G, C, C]],
+        "bpm": 126,
+    },
 }
 STORY_MELODIES = ["oldmac", "farmer", "london", "mary", "twinkle", "jacques", "jingle"]   # jingle: Noel donemi
 
