@@ -56,5 +56,13 @@
     "run_id": 0,
     "thumbnail": "cake_film/afis.jpg",
     "thumb_dhash": "2e360f8fd8dc9c0e"
+  },
+  "2026-12-28-cant-sleep": {
+    "video_id": "RqO9pYw3J6g",
+    "publish_at": "2026-12-28T20:30:00Z",
+    "title": "I Can't Sleep! Who's Stomping in the Dark? | Dinosaur Cartoon with Songs",
+    "run_id": 0,
+    "thumbnail": "sleep_film/afis.jpg",
+    "thumb_dhash": "934666e4f6de2e3e"
   }
 }
