@@ -146,6 +146,33 @@ MELODIES = {
         "chords": [[C, G, C, C], [C, G, C, C], [C, G, C, C], [F, G, C, C]],
         "bpm": 126,
     },
+    # Der Deitcher's Dog ("Oh where, oh where has my little dog gone") -- Septimus Winner, Philadelphia 1864.
+    # Nota 1864 baskisinin taramasindan okundu (Mi bemol, 3/8 -> F majore tasindi; bir olcu = 2 vurus).
+    # Eksik olcu ("Oh") onceki satirin sonunda: guclu vurus davulla ayni yere duser.
+    "dog": {
+        "name": "Der Deitcher's Dog melody",
+        "lines": [
+            [(72, 1.5), (69, 0.5), (65, 1), (65, 0.5), (69, 0.5), (67, 1), (67, 0.5), (64, 0.5), (60, 1.5), (72, 0.5)],
+            [(74, 1.5), (72, 0.5), (70, 1), (69, 0.5), (67, 0.5), (72, 3), (69, 0.5), (69, 0.5)],
+            [(72, 1.5), (69, 0.5), (65, 1), (65, 0.5), (69, 0.5), (67, 1.5), (64, 0.5), (60, 1.5), (72, 0.5)],
+            [(74, 1.5), (72, 0.5), (70, 1), (69, 0.5), (67, 0.5), (65, 4)],
+        ],
+        "chords": [[F, F, C, C], [C, C, F, F], [F, F, C, C], [C, C, F, F]],
+        "bpm": 104,
+    },
+    # Rain, Rain -- KENDI ezgimiz (2026-12-29). Sozun ilk iki satiri 17. yy; bilinen ezginin 1929 oncesi notasi
+    # bulunamadigi icin kullanilmadi (K-25).
+    "rainrain": {
+        "name": "Rain Rain (original Thumpy Meadow melody)",
+        "lines": [
+            [(65, 2), (72, 2), (70, 1), (67, 1), (69, 2)],
+            [(69, 1), (69, 1), (70, 1), (69, 1), (67, 1), (65, 1), (67, 2)],
+            [(70, 1), (70, 1), (72, 1), (70, 1), (69, 1), (67, 1), (69, 2)],
+            [(72, 2), (74, 2), (72, 1), (67, 1), (65, 2)],
+        ],
+        "chords": [[F, F, C, F], [F, (58, 62, 65), C, C], [(58, 62, 65), C, F, F], [F, (58, 62, 65), C, F]],
+        "bpm": 126,
+    },
 }
 STORY_MELODIES = ["oldmac", "farmer", "london", "mary", "twinkle", "jacques", "jingle"]   # jingle: Noel donemi
 

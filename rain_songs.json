@@ -1,0 +1,21 @@
+[
+ {"ad":"rain","bpm":126,"ses":"Root","key":"rainrain","hece":[5,7,7,5],"kitalar":[
+  ["Rain, rain, go away","Come again another day","Thumpy wants to go and play","Rain, rain, go away"],
+  ["Rain, rain, go away","I can hide beneath the hay","Can you see me? No? Hooray!","Rain, rain, go away"],
+  ["Rain, rain, go away","I'm a tree, I like to sway","Little cloud, please float away","Rain, rain, go away"]]},
+ {"ad":"house","bpm":120,"ses":"Root","key":"farmer","hece":[6,6,6,6],"kitalar":[
+  ["It's raining in the house","It's raining in the house","Oh no, oh no, oh no!","It's raining in the house"],
+  ["It's raining on my bread","It's raining on my bread","Oh no, oh no, oh no!","It's soup for lunch instead"],
+  ["It's raining in my boots","It's raining in my boots","Oh no, oh no, oh no!","And Blip is in my boots"]]},
+ {"ad":"where","bpm":104,"ses":"Root","key":"dog","hece":[10,8,9,6],"kitalar":[
+  ["Where, oh where has my little cloud gone? Oh","where, oh where can he be? Now the","sky is blue and the sun is hot, oh","where, oh where can he be?"],
+  ["Where, oh where has my little cloud gone? Oh","where, oh where can he be? With a","drip drop here and a drip drop there, come","back, come back home to me"]]},
+ {"ad":"seed","bpm":112,"ses":"Root","key":"mary","hece":[7,6,8,5],"kitalar":[
+  ["Thumpy had a little seed","Little seed, little seed","Thumpy had a little seed, it","did not want to grow"],
+  ["Little cloud was raining down","Raining down, raining down","Little cloud was raining down to","help the flower grow"],
+  ["We were wrong, we're sorry now","Sorry now, sorry now","We were wrong, we're sorry, so please","come with us and play"]]},
+ {"ad":"play","bpm":132,"ses":"Root","key":"rainrain","hece":[5,7,7,5],"kitalar":[
+  ["Rain, rain, come and play","Make a rainbow for today","We will splash and dance all day","Rain, rain, come and play"],
+  ["Drip, drop, boots are wet","Biggest puddle we have met","Don't you stop, we're not done yet","Drip, drop, boots are wet"],
+  ["Rain, rain, you can stay","Watch the flowers grow and sway","Come again another day","Rain, rain, you can stay"]]}
+]
