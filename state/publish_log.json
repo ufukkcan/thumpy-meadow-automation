@@ -146,6 +146,13 @@
       "day_type": "weekday",
       "slot": "fixed",
       "views_48h": null
+    },
+    {
+      "video_id": "G9bTR_qmK4Q",
+      "publish_at": "2026-12-30T20:30:00Z",
+      "day_type": "weekday",
+      "slot": "fixed",
+      "views_48h": null
     }
   ]
 }
