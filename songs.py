@@ -173,6 +173,18 @@ MELODIES = {
         "chords": [[F, F, C, F], [F, (58, 62, 65), C, C], [(58, 62, 65), C, F, F], [F, (58, 62, 65), C, F]],
         "bpm": 126,
     },
+    # Lollipop -- KENDI ezgimiz ve sozumuz (2026-12-31, H24). Hazir bir lolipop sarkisindan alinmadi (K-25).
+    "lollipop": {
+        "name": "Who Took My Lollipop (original Thumpy Meadow melody)",
+        "lines": [
+            [(72, 2), (70, 1), (69, 1), (72, 1), (69, 1), (65, 2)],
+            [(74, 2), (72, 1), (70, 1), (74, 1), (70, 1), (67, 2)],
+            [(69, 1), (69, 1), (70, 1), (70, 1), (72, 1), (72, 1), (74, 2)],
+            [(72, 2), (72, 1), (69, 1), (70, 1), (67, 1), (65, 2)],
+        ],
+        "chords": [[F, F, F, F], [(58, 62, 65), (58, 62, 65), (58, 62, 65), C], [F, (58, 62, 65), F, (58, 62, 65)], [F, F, C, F]],
+        "bpm": 126,
+    },
 }
 STORY_MELODIES = ["oldmac", "farmer", "london", "mary", "twinkle", "jacques", "jingle"]   # jingle: Noel donemi
 

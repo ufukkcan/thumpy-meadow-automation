@@ -1,0 +1,21 @@
+[
+ {"ad":"who","bpm":126,"ses":"Root","key":"lollipop","hece":[6,6,7,6],"kitalar":[
+  ["Who took my lollipop?","Who took my lollipop?","It was here and now it's not!","Who took my lollipop?"],
+  ["Is it behind the tree?","Is it behind the tree?","No, it's only Blip and me!","Who took my lollipop?"],
+  ["Is it inside the shoe?","Is it inside the shoe?","Phew! A very stinky shoe!","Who took my lollipop?"]]},
+ {"ad":"was","bpm":112,"ses":"Root","key":"jacques","hece":[8,6,12,6],"kitalar":[
+  ["Was it Thumpy? Was it Thumpy?","No, not me! No, not me!","I was eating jelly, I was eating jelly","Wobble, see? Wobble, see?"],
+  ["Was it you, Blip? Was it you, Blip?","No, not me! No, not me!","I was catching bubbles, I was catching bubbles","Pop, pop, pop! Pop, pop, pop!"],
+  ["Was it Momo? Was it Momo?","No, not me! No, not me!","I was knitting mittens, I was knitting mittens","Look and see! Look and see!"]]},
+ {"ad":"dots","bpm":124,"ses":"Root","key":"london","hece":[7,6,7,4],"kitalar":[
+  ["Sticky dots go up the hill","Up the hill, up the hill","Sticky dots go up the hill","Follow the dots!"],
+  ["Sticky dots go through the log","Through the log, through the log","Sticky dots go through the log","Who's in the log?"],
+  ["Sticky dots go hop, hop, hop","Hop, hop, hop, hop, hop, hop","Sticky dots go round the pond","Where do they stop?"]]},
+ {"ad":"round","bpm":120,"ses":"Root","key":"mulberry","hece":[8,6,8,7],"kitalar":[
+  ["Around, around, around we go","Round we go, round we go","Around, around, around we go","Rainbow, rainbow, turning slow"],
+  ["The baby laughs, the baby sings","Hold on tight, hold on tight","We fly around on candy wings","Spinning, spinning in the light"]]},
+ {"ad":"share","bpm":132,"ses":"Root","key":"lollipop","hece":[6,6,7,6],"kitalar":[
+  ["Come share my lollipop","Come share my lollipop","One for you and one for me","Come share my lollipop"],
+  ["Red, yellow, green and blue","One little piece for you","Everybody gets one too","Come share my lollipop"],
+  ["Ask, ask before you take","Say please before you take","Sharing is the best, hooray!","Come share my lollipop"]]}
+]
